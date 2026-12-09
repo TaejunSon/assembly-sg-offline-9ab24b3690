@@ -1,0 +1,648 @@
+{
+ "schema": "asg-frames.v0",
+ "id": "pinnig",
+ "category": "Shelf",
+ "title": "PINNIG",
+ "page_size": [
+  595.28,
+  841.89
+ ],
+ "pages": {
+  "1": "examples/pinnig/p1.jpg",
+  "2": "examples/pinnig/p2.jpg",
+  "3": "examples/pinnig/p3.jpg",
+  "4": "examples/pinnig/p4.jpg",
+  "5": "examples/pinnig/p5.jpg",
+  "6": "examples/pinnig/p6.jpg",
+  "7": "examples/pinnig/p7.jpg"
+ },
+ "nodes": [
+  {
+   "id": "P0",
+   "kind": "part",
+   "label": "P0",
+   "sub": "",
+   "shape": "",
+   "same_shape": [],
+   "x": 391.3,
+   "y": 390.0
+  },
+  {
+   "id": "P1",
+   "kind": "part",
+   "label": "P1",
+   "sub": "",
+   "shape": "",
+   "same_shape": [],
+   "x": 251.7,
+   "y": 161.0
+  },
+  {
+   "id": "P2",
+   "kind": "part",
+   "label": "P2",
+   "sub": "",
+   "shape": "",
+   "same_shape": [],
+   "x": 402.2,
+   "y": 246.9
+  },
+  {
+   "id": "P3",
+   "kind": "part",
+   "label": "P3",
+   "sub": "",
+   "shape": "",
+   "same_shape": [],
+   "x": 495.7,
+   "y": 158.5
+  },
+  {
+   "id": "P4",
+   "kind": "part",
+   "label": "P4",
+   "sub": "",
+   "shape": "",
+   "same_shape": [],
+   "x": 362.3,
+   "y": 230.1
+  },
+  {
+   "id": "P5",
+   "kind": "part",
+   "label": "P5",
+   "sub": "",
+   "shape": "",
+   "same_shape": [],
+   "x": 264.3,
+   "y": 283.4
+  },
+  {
+   "id": "P6",
+   "kind": "part",
+   "label": "P6",
+   "sub": "",
+   "shape": "",
+   "same_shape": [],
+   "x": 346.7,
+   "y": 102.9
+  },
+  {
+   "id": "H100193",
+   "kind": "hardware",
+   "label": "100193",
+   "sub": "×12",
+   "mark": 1,
+   "x": 545.0,
+   "y": 335.2
+  },
+  {
+   "id": "H110907",
+   "kind": "hardware",
+   "label": "110907",
+   "sub": "×4",
+   "mark": 2,
+   "x": 55.0,
+   "y": 45.0
+  },
+  {
+   "id": "H100001",
+   "kind": "hardware",
+   "label": "100001",
+   "sub": "×1",
+   "mark": 3,
+   "x": 80.0,
+   "y": 470,
+   "lonely": true
+  },
+  {
+   "id": "H100002",
+   "kind": "hardware",
+   "label": "100002",
+   "sub": "×1",
+   "mark": 4,
+   "x": 520.0,
+   "y": 470,
+   "lonely": true
+  }
+ ],
+ "edges": [
+  {
+   "id": "E:P1-P5",
+   "a": "P1",
+   "b": "P5",
+   "kind": "joined",
+   "step": 1
+  },
+  {
+   "id": "E:P1-P6",
+   "a": "P1",
+   "b": "P6",
+   "kind": "joined",
+   "step": 1
+  },
+  {
+   "id": "F:H110907-P1",
+   "a": "H110907",
+   "b": "P1",
+   "kind": "fastens",
+   "step": 1,
+   "qty": 4
+  },
+  {
+   "id": "E:P1-P2",
+   "a": "P1",
+   "b": "P2",
+   "kind": "joined",
+   "step": 2
+  },
+  {
+   "id": "E:P2-P5",
+   "a": "P2",
+   "b": "P5",
+   "kind": "joined",
+   "step": 2
+  },
+  {
+   "id": "E:P2-P6",
+   "a": "P2",
+   "b": "P6",
+   "kind": "joined",
+   "step": 2
+  },
+  {
+   "id": "F:H100193-P2",
+   "a": "H100193",
+   "b": "P2",
+   "kind": "fastens",
+   "step": 2,
+   "qty": 2
+  },
+  {
+   "id": "E:P0-P2",
+   "a": "P0",
+   "b": "P2",
+   "kind": "joined",
+   "step": 3
+  },
+  {
+   "id": "E:P2-P3",
+   "a": "P2",
+   "b": "P3",
+   "kind": "joined",
+   "step": 3
+  },
+  {
+   "id": "E:P0-P4",
+   "a": "P0",
+   "b": "P4",
+   "kind": "joined",
+   "step": 4
+  },
+  {
+   "id": "E:P1-P4",
+   "a": "P1",
+   "b": "P4",
+   "kind": "joined",
+   "step": 4
+  },
+  {
+   "id": "E:P3-P4",
+   "a": "P3",
+   "b": "P4",
+   "kind": "joined",
+   "step": 4
+  },
+  {
+   "id": "E:P4-P5",
+   "a": "P4",
+   "b": "P5",
+   "kind": "joined",
+   "step": 4
+  },
+  {
+   "id": "E:P4-P6",
+   "a": "P4",
+   "b": "P6",
+   "kind": "joined",
+   "step": 4
+  },
+  {
+   "id": "F:H100193-P4",
+   "a": "H100193",
+   "b": "P4",
+   "kind": "fastens",
+   "step": 4,
+   "qty": 6
+  }
+ ],
+ "frames": [
+  {
+   "page": 1,
+   "region": [
+    30,
+    30,
+    565.3,
+    801.9
+   ],
+   "label": "표지",
+   "title": "표지 — PINNIG",
+   "info": {
+    "제품명 (OCR)": "PINNIG",
+    "주 부품 (IKEA-Manual)": "7개 — 모두 분리된 상태 G0",
+    "같은 모양 묶음": "없음"
+   },
+   "add_nodes": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "add_edges": [],
+   "status": {
+    "P0": "loose",
+    "P1": "loose",
+    "P2": "loose",
+    "P3": "loose",
+    "P4": "loose",
+    "P5": "loose",
+    "P6": "loose"
+   },
+   "marks": []
+  },
+  {
+   "page": 2,
+   "region": [
+    32.8,
+    33.6,
+    560.1,
+    583.2
+   ],
+   "label": "안내",
+   "title": "안내 — 공구 · 주의 픽토그램",
+   "info": {
+    "공구 · 2인 작업 · 바닥 보호": "Decisions API 단계 (키 만료로 대기)",
+    "영역": "p.2 상단"
+   },
+   "add_nodes": [],
+   "add_edges": [],
+   "status": {},
+   "marks": []
+  },
+  {
+   "page": 2,
+   "region": [
+    47.7,
+    599.4,
+    409.9,
+    767.2
+   ],
+   "label": "부품표",
+   "title": "부품표 — 하드웨어 4종 (OCR)",
+   "info": {
+    "항목": "[1] 100193 ×12 · [2] 110907 ×4 · [3] 100001 ×1 · [4] 100002 ×1",
+    "주 부품": "부품표에 없음 (단계 그림에만 등장)"
+   },
+   "add_nodes": [
+    "H100193",
+    "H110907",
+    "H100001",
+    "H100002"
+   ],
+   "add_edges": [],
+   "status": {
+    "H100193": "loose",
+    "H110907": "loose",
+    "H100001": "loose",
+    "H100002": "loose"
+   },
+   "marks": [
+    {
+     "n": 1,
+     "bbox": [
+      47.7,
+      599.4,
+      97.7,
+      766.8
+     ]
+    },
+    {
+     "n": 2,
+     "bbox": [
+      140.2,
+      636.8,
+      181.6,
+      766.8
+     ]
+    },
+    {
+     "n": 3,
+     "bbox": [
+      221.6,
+      640.1,
+      306.9,
+      767.2
+     ]
+    },
+    {
+     "n": 4,
+     "bbox": [
+      320.9,
+      634.3,
+      409.9,
+      767.2
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "region": [
+    12,
+    38.8,
+    583.3,
+    813.9
+   ],
+   "label": "단계 1",
+   "title": "단계 1 — p.3",
+   "info": {
+    "콜아웃 (OCR)": "110907×4",
+    "주 부품 결합 (IKEA-Manual)": "P1–P5 · P1–P6",
+    "동작 · 공구": "Decisions API 단계 (키 만료로 대기)",
+    "수량 없이 보인 품번": "100001 · 100193"
+   },
+   "add_nodes": [],
+   "add_edges": [
+    "E:P1-P5",
+    "E:P1-P6",
+    "F:H110907-P1"
+   ],
+   "status": {
+    "P1": "joined",
+    "P5": "joined",
+    "P6": "joined",
+    "H110907": "used"
+   },
+   "marks": []
+  },
+  {
+   "page": 4,
+   "region": [
+    12,
+    38.8,
+    583.3,
+    813.9
+   ],
+   "label": "단계 2",
+   "title": "단계 2 — p.4",
+   "info": {
+    "콜아웃 (OCR)": "100193×2",
+    "주 부품 결합 (IKEA-Manual)": "P1–P2 · P2–P5 · P2–P6",
+    "동작 · 공구": "Decisions API 단계 (키 만료로 대기)",
+    "수량 없이 보인 품번": "100002"
+   },
+   "add_nodes": [],
+   "add_edges": [
+    "E:P1-P2",
+    "E:P2-P5",
+    "E:P2-P6",
+    "F:H100193-P2"
+   ],
+   "status": {
+    "P1": "joined",
+    "P2": "joined",
+    "P5": "joined",
+    "P6": "joined",
+    "H100193": "used"
+   },
+   "marks": []
+  },
+  {
+   "page": 5,
+   "region": [
+    12,
+    38.8,
+    583.3,
+    813.9
+   ],
+   "label": "단계 3",
+   "title": "단계 3 — p.5",
+   "info": {
+    "콜아웃 (OCR)": "100193×4",
+    "주 부품 결합 (IKEA-Manual)": "P0–P2 · P2–P3",
+    "동작 · 공구": "Decisions API 단계 (키 만료로 대기)",
+    "수량 없이 보인 품번": "100002"
+   },
+   "add_nodes": [],
+   "add_edges": [
+    "E:P0-P2",
+    "E:P2-P3"
+   ],
+   "status": {
+    "P0": "joined",
+    "P2": "joined",
+    "P3": "joined",
+    "H100193": "used"
+   },
+   "marks": []
+  },
+  {
+   "page": 6,
+   "region": [
+    12,
+    38.8,
+    583.3,
+    813.9
+   ],
+   "label": "단계 4",
+   "title": "단계 4 — p.6",
+   "info": {
+    "콜아웃 (OCR)": "100193×6",
+    "주 부품 결합 (IKEA-Manual)": "P0–P4 · P1–P4 · P3–P4 · P4–P5 · P4–P6",
+    "동작 · 공구": "Decisions API 단계 (키 만료로 대기)",
+    "수량 없이 보인 품번": "100002"
+   },
+   "add_nodes": [],
+   "add_edges": [
+    "E:P0-P4",
+    "E:P1-P4",
+    "E:P3-P4",
+    "E:P4-P5",
+    "E:P4-P6",
+    "F:H100193-P4"
+   ],
+   "status": {
+    "P0": "joined",
+    "P4": "joined",
+    "P1": "joined",
+    "P3": "joined",
+    "P5": "joined",
+    "P6": "joined",
+    "H100193": "used"
+   },
+   "marks": []
+  },
+  {
+   "page": 7,
+   "region": [
+    12,
+    38.8,
+    583.3,
+    813.9
+   ],
+   "label": "단계 5",
+   "title": "단계 5 — p.7",
+   "info": {
+    "콜아웃 (OCR)": "품번?×12",
+    "주 부품 결합 (IKEA-Manual)": "없음 (하드웨어만 쓰는 단계)",
+    "동작 · 공구": "Decisions API 단계 (키 만료로 대기)",
+    "수량 없이 보인 품번": "100002"
+   },
+   "add_nodes": [],
+   "add_edges": [],
+   "status": {},
+   "marks": []
+  }
+ ],
+ "alignment": [
+  {
+   "gt_step": 0,
+   "page": 3,
+   "mask_bbox": [
+    120.0,
+    333.6,
+    494.8,
+    514.3
+   ],
+   "manual_step": 1,
+   "pairs": [
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "overlap": 1.0
+  },
+  {
+   "gt_step": 1,
+   "page": 4,
+   "mask_bbox": [
+    149.9,
+    105.7,
+    556.3,
+    392.8
+   ],
+   "manual_step": 2,
+   "pairs": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "overlap": 1.0
+  },
+  {
+   "gt_step": 2,
+   "page": 5,
+   "mask_bbox": [
+    94.5,
+    215.2,
+    553.3,
+    583.3
+   ],
+   "manual_step": 3,
+   "pairs": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "overlap": 1.0
+  },
+  {
+   "gt_step": 3,
+   "page": 6,
+   "mask_bbox": [
+    34.5,
+    357.6,
+    555.5,
+    772.9
+   ],
+   "manual_step": 4,
+   "pairs": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "overlap": 1.0
+  }
+ ],
+ "sources": {
+  "parts + part-part edges": "IKEA-Manual GT (main_data.json)",
+  "hardware nodes, callouts, steps, regions": "manual.json (PDF + RapidOCR + rules)",
+  "verbs, tools, hardware class": "Decisions API — pending (key expired)"
+ },
+ "checks": {
+  "n_steps": 5,
+  "qty_balance": {
+   "100193": [
+    12,
+    12
+   ],
+   "110907": [
+    4,
+    4
+   ],
+   "100001": [
+    0,
+    1
+   ],
+   "100002": [
+    0,
+    1
+   ]
+  },
+  "unused_hardware": [
+   "100001",
+   "100002"
+  ],
+  "hardware_missing_qty": [],
+  "hardware_missing_code": []
+ }
+}

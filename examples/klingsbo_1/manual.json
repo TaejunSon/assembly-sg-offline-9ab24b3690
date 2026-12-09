@@ -1,0 +1,256 @@
+{
+ "schema": "manual.v0",
+ "source": {
+  "pdf": "klingsbo_1/0.pdf",
+  "pages": 4,
+  "page_size_pt": [
+   595.28,
+   841.89
+  ]
+ },
+ "product": {
+  "name": "KLINGSBO",
+  "cover_page": 1,
+  "category": null
+ },
+ "advice": {
+  "page": 2,
+  "bbox": [
+   32.8,
+   33.6,
+   560.8,
+   470.8
+  ],
+  "tools": null,
+  "two_person": null,
+  "protect_floor": null
+ },
+ "inventory": {
+  "pages": [
+   2
+  ],
+  "bbox": [
+   31.1,
+   475.9,
+   406.0,
+   561.3
+  ]
+ },
+ "hardware": [
+  {
+   "code": "118597",
+   "qty": 8,
+   "page": 2,
+   "bbox": [
+    31.1,
+    489.9,
+    81.9,
+    560.9
+   ],
+   "ocr": {
+    "code_score": 0.796,
+    "qty_score": 0.663
+   },
+   "mark": 1
+  },
+  {
+   "code": "118577",
+   "qty": 4,
+   "page": 2,
+   "bbox": [
+    70.0,
+    475.9,
+    141.7,
+    561.3
+   ],
+   "ocr": {
+    "code_score": 0.788,
+    "qty_score": 0.665
+   },
+   "mark": 2
+  },
+  {
+   "code": "100092",
+   "qty": 1,
+   "page": 2,
+   "bbox": [
+    190.9,
+    501.8,
+    235.2,
+    561.3
+   ],
+   "ocr": {
+    "code_score": 0.787,
+    "qty_score": 0.639
+   },
+   "mark": 3
+  },
+  {
+   "code": "118578",
+   "qty": 4,
+   "page": 2,
+   "bbox": [
+    345.8,
+    502.9,
+    406.0,
+    560.9
+   ],
+   "ocr": {
+    "code_score": 0.845,
+    "qty_score": 0.635
+   },
+   "mark": 4
+  }
+ ],
+ "steps": [
+  {
+   "no": 1,
+   "page": 3,
+   "anchor_bbox": [
+    53.3,
+    45.4,
+    61.9,
+    67.7
+   ],
+   "bbox": [
+    12,
+    37.4,
+    583.3,
+    419.0
+   ],
+   "callouts": [
+    {
+     "code": "118577",
+     "qty": 4
+    }
+   ],
+   "mentioned_codes": [
+    "118597"
+   ],
+   "verbs": null,
+   "tools": null,
+   "flags": null,
+   "no_api": null
+  },
+  {
+   "no": 2,
+   "page": 3,
+   "anchor_bbox": [
+    50.4,
+    427.0,
+    68.4,
+    450.0
+   ],
+   "bbox": [
+    12,
+    419.0,
+    583.3,
+    813.9
+   ],
+   "callouts": [
+    {
+     "code": "118597",
+     "qty": 8
+    }
+   ],
+   "mentioned_codes": [
+    "100092"
+   ],
+   "verbs": null,
+   "tools": null,
+   "flags": null,
+   "no_api": null
+  },
+  {
+   "no": 3,
+   "page": 4,
+   "anchor_bbox": [
+    49.0,
+    45.4,
+    67.0,
+    69.8
+   ],
+   "bbox": [
+    12,
+    37.4,
+    583.3,
+    419.0
+   ],
+   "callouts": [
+    {
+     "code": null,
+     "qty": 4
+    }
+   ],
+   "mentioned_codes": [
+    "100092"
+   ],
+   "verbs": null,
+   "tools": null,
+   "flags": null,
+   "no_api": null
+  },
+  {
+   "no": 4,
+   "page": 4,
+   "anchor_bbox": [
+    49.0,
+    427.0,
+    67.7,
+    449.3
+   ],
+   "bbox": [
+    12,
+    419.0,
+    583.3,
+    813.9
+   ],
+   "callouts": [
+    {
+     "code": "118578",
+     "qty": 4
+    }
+   ],
+   "mentioned_codes": [],
+   "verbs": null,
+   "tools": null,
+   "flags": null,
+   "no_api": null
+  }
+ ],
+ "checks": {
+  "n_steps": 4,
+  "qty_balance": {
+   "118597": [
+    8,
+    8
+   ],
+   "118577": [
+    4,
+    4
+   ],
+   "100092": [
+    0,
+    1
+   ],
+   "118578": [
+    4,
+    4
+   ]
+  },
+  "unused_hardware": [
+   "100092"
+  ],
+  "hardware_missing_qty": [],
+  "hardware_missing_code": []
+ },
+ "meta": {
+  "ocr_and_layout_s": 0.08,
+  "total_s": 0.12,
+  "api": "not requested",
+  "field_sources": {
+   "code": "PDF render + vector + RapidOCR + rules",
+   "api": "Decisions API (category, tools, hardware class, verbs, flags, step-number check)"
+  }
+ }
+}
