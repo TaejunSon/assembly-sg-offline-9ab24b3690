@@ -1,5 +1,5 @@
 {
- "schema": "manual.v0",
+ "schema": "manual.v1",
  "source": {
   "pdf": "pinnig/0.pdf",
   "pages": 8,
@@ -11,7 +11,20 @@
  "product": {
   "name": "PINNIG",
   "cover_page": 1,
-  "category": null
+  "category": {
+   "value": "shelf",
+   "p": 1.0,
+   "probs": {
+    "chair": 0.0,
+    "table": 0.0,
+    "bench": 0.0,
+    "desk": 0.0,
+    "shelf": 1.0,
+    "storage": 0.0,
+    "bed": 0.0,
+    "other": 0.0
+   }
+  }
  },
  "advice": {
   "page": 2,
@@ -21,16 +34,20 @@
    560.1,
    583.2
   ],
-  "tools": null,
-  "two_person": null,
-  "protect_floor": null
+  "tool_flat_screwdriver": 0.0,
+  "tool_phillips_screwdriver": 0.1,
+  "tool_hammer": 0.77,
+  "tool_drill": 0.27,
+  "two_person": 1.0,
+  "protect_floor": 1.0,
+  "contact_store": 1.0
  },
  "inventory": {
   "pages": [
    2
   ],
   "bbox": [
-   47.7,
+   47.0,
    599.4,
    409.9,
    767.2
@@ -42,16 +59,35 @@
    "qty": 12,
    "page": 2,
    "bbox": [
-    47.7,
+    47.0,
     599.4,
-    97.7,
+    97.0,
     766.8
    ],
    "ocr": {
     "code_score": 0.767,
     "qty_score": 0.647
    },
-   "mark": 1
+   "mark": 1,
+   "class": {
+    "value": "bolt",
+    "p": 0.82,
+    "probs": {
+     "screw": 0.125,
+     "bolt": 0.82,
+     "dowel": 0.01,
+     "barrel_nut": 0.0,
+     "sleeve_nut": 0.01,
+     "cam_lock": 0.0,
+     "washer": 0.005,
+     "spacer": 0.0,
+     "pad": 0.005,
+     "nail": 0.0,
+     "bracket": 0.005,
+     "allen_key": 0.01,
+     "other": 0.01
+    }
+   }
   },
   {
    "code": "110907",
@@ -67,7 +103,26 @@
     "code_score": 0.772,
     "qty_score": 0.532
    },
-   "mark": 2
+   "mark": 2,
+   "class": {
+    "value": "screw",
+    "p": 0.48,
+    "probs": {
+     "screw": 0.48,
+     "bolt": 0.095,
+     "dowel": 0.015,
+     "barrel_nut": 0.07,
+     "sleeve_nut": 0.215,
+     "cam_lock": 0.01,
+     "washer": 0.005,
+     "spacer": 0.015,
+     "pad": 0.01,
+     "nail": 0.005,
+     "bracket": 0.005,
+     "allen_key": 0.015,
+     "other": 0.06
+    }
+   }
   },
   {
    "code": "100001",
@@ -83,7 +138,26 @@
     "code_score": 0.787,
     "qty_score": 0.556
    },
-   "mark": 3
+   "mark": 3,
+   "class": {
+    "value": "allen_key",
+    "p": 0.97,
+    "probs": {
+     "screw": 0.0,
+     "bolt": 0.0,
+     "dowel": 0.0,
+     "barrel_nut": 0.0,
+     "sleeve_nut": 0.0,
+     "cam_lock": 0.0,
+     "washer": 0.0,
+     "spacer": 0.0,
+     "pad": 0.005,
+     "nail": 0.0,
+     "bracket": 0.005,
+     "allen_key": 0.97,
+     "other": 0.02
+    }
+   }
   },
   {
    "code": "100002",
@@ -99,7 +173,26 @@
     "code_score": 0.856,
     "qty_score": 0.62
    },
-   "mark": 4
+   "mark": 4,
+   "class": {
+    "value": "allen_key",
+    "p": 0.92,
+    "probs": {
+     "screw": 0.0,
+     "bolt": 0.0,
+     "dowel": 0.01,
+     "barrel_nut": 0.0,
+     "sleeve_nut": 0.0,
+     "cam_lock": 0.0,
+     "washer": 0.0,
+     "spacer": 0.0,
+     "pad": 0.005,
+     "nail": 0.005,
+     "bracket": 0.01,
+     "allen_key": 0.92,
+     "other": 0.05
+    }
+   }
   }
  ],
  "steps": [
@@ -140,10 +233,58 @@
     "100001",
     "100193"
    ],
-   "verbs": null,
-   "tools": null,
-   "flags": null,
-   "no_api": null
+   "verbs": [
+    "screw",
+    "place"
+   ],
+   "tools": [
+    "100001"
+   ],
+   "flags": {
+    "two_person": 0.0,
+    "wrong_way_x": 0.99
+   },
+   "no_api": {
+    "value": "1",
+    "p": 1.0
+   },
+   "verb_probs": {
+    "insert": 0.42,
+    "screw": 1.0,
+    "tighten": 0.0,
+    "place": 0.52,
+    "slide": 0.05,
+    "rotate_assembly": 0.05,
+    "press": 0.1,
+    "lock": 0.0,
+    "hammer": 0.02
+   },
+   "main_verb": "screw",
+   "tool_probs": {
+    "allen_key": 1.0,
+    "screwdriver": 0.0,
+    "hammer": 0.0,
+    "hand_only": 0.0
+   },
+   "use_probs": {
+    "100001": 0.97,
+    "100193": 0.0,
+    "110907": 1.0
+   },
+   "crossed_probs": {
+    "100001": 0.0,
+    "100193": 1.0,
+    "110907": 0.0
+   },
+   "hardware_used": [
+    {
+     "code": "110907",
+     "qty": 4,
+     "src": "callout",
+     "p_used": 1.0,
+     "p_crossed": 0.0
+    }
+   ]
   },
   {
    "no": 2,
@@ -181,10 +322,55 @@
    "mentioned_codes": [
     "100002"
    ],
-   "verbs": null,
-   "tools": null,
-   "flags": null,
-   "no_api": null
+   "verbs": [
+    "screw"
+   ],
+   "tools": [
+    "100002"
+   ],
+   "flags": {
+    "two_person": 0.0,
+    "wrong_way_x": 0.99
+   },
+   "no_api": {
+    "value": "2",
+    "p": 1.0
+   },
+   "verb_probs": {
+    "insert": 0.1,
+    "screw": 1.0,
+    "tighten": 0.01,
+    "place": 0.31,
+    "slide": 0.21,
+    "rotate_assembly": 0.05,
+    "press": 0.16,
+    "lock": 0.05,
+    "hammer": 0.0
+   },
+   "main_verb": "screw",
+   "tool_probs": {
+    "allen_key": 1.0,
+    "screwdriver": 0.0,
+    "hammer": 0.0,
+    "hand_only": 0.0
+   },
+   "use_probs": {
+    "100002": 1.0,
+    "100193": 1.0
+   },
+   "crossed_probs": {
+    "100002": 0.0,
+    "100193": 0.0
+   },
+   "hardware_used": [
+    {
+     "code": "100193",
+     "qty": 2,
+     "src": "callout",
+     "p_used": 1.0,
+     "p_crossed": 0.0
+    }
+   ]
   },
   {
    "no": 3,
@@ -222,10 +408,56 @@
    "mentioned_codes": [
     "100002"
    ],
-   "verbs": null,
-   "tools": null,
-   "flags": null,
-   "no_api": null
+   "verbs": [
+    "rotate_assembly",
+    "screw"
+   ],
+   "tools": [
+    "100002"
+   ],
+   "flags": {
+    "two_person": 0.0,
+    "wrong_way_x": 0.96
+   },
+   "no_api": {
+    "value": "3",
+    "p": 1.0
+   },
+   "verb_probs": {
+    "insert": 0.04,
+    "screw": 0.75,
+    "tighten": 0.04,
+    "place": 0.02,
+    "slide": 0.14,
+    "rotate_assembly": 0.94,
+    "press": 0.16,
+    "lock": 0.04,
+    "hammer": 0.0
+   },
+   "main_verb": "screw",
+   "tool_probs": {
+    "allen_key": 1.0,
+    "screwdriver": 0.0,
+    "hammer": 0.0,
+    "hand_only": 0.0
+   },
+   "use_probs": {
+    "100002": 1.0,
+    "100193": 1.0
+   },
+   "crossed_probs": {
+    "100002": 0.0,
+    "100193": 0.0
+   },
+   "hardware_used": [
+    {
+     "code": "100193",
+     "qty": 4,
+     "src": "callout",
+     "p_used": 1.0,
+     "p_crossed": 0.0
+    }
+   ]
   },
   {
    "no": 4,
@@ -263,10 +495,57 @@
    "mentioned_codes": [
     "100002"
    ],
-   "verbs": null,
-   "tools": null,
-   "flags": null,
-   "no_api": null
+   "verbs": [
+    "screw",
+    "slide",
+    "press"
+   ],
+   "tools": [
+    "100002"
+   ],
+   "flags": {
+    "two_person": 0.05,
+    "wrong_way_x": 1.0
+   },
+   "no_api": {
+    "value": "4",
+    "p": 1.0
+   },
+   "verb_probs": {
+    "insert": 0.01,
+    "screw": 0.99,
+    "tighten": 0.0,
+    "place": 0.05,
+    "slide": 0.93,
+    "rotate_assembly": 0.05,
+    "press": 0.89,
+    "lock": 0.01,
+    "hammer": 0.0
+   },
+   "main_verb": "screw",
+   "tool_probs": {
+    "allen_key": 1.0,
+    "screwdriver": 0.0,
+    "hammer": 0.0,
+    "hand_only": 0.25
+   },
+   "use_probs": {
+    "100002": 1.0,
+    "100193": 1.0
+   },
+   "crossed_probs": {
+    "100002": 0.0,
+    "100193": 0.0
+   },
+   "hardware_used": [
+    {
+     "code": "100193",
+     "qty": 6,
+     "src": "callout",
+     "p_used": 1.0,
+     "p_crossed": 0.0
+    }
+   ]
   },
   {
    "no": 5,
@@ -304,12 +583,67 @@
    "mentioned_codes": [
     "100002"
    ],
-   "verbs": null,
-   "tools": null,
-   "flags": null,
-   "no_api": null
+   "verbs": [
+    "rotate_assembly",
+    "tighten",
+    "press",
+    "place"
+   ],
+   "tools": [
+    "100002"
+   ],
+   "flags": {
+    "two_person": 0.0,
+    "wrong_way_x": 0.0
+   },
+   "no_api": {
+    "value": "5",
+    "p": 1.0
+   },
+   "verb_probs": {
+    "insert": 0.04,
+    "screw": 0.0,
+    "tighten": 0.91,
+    "place": 0.66,
+    "slide": 0.14,
+    "rotate_assembly": 0.95,
+    "press": 0.73,
+    "lock": 0.08,
+    "hammer": 0.0
+   },
+   "main_verb": "tighten",
+   "tool_probs": {
+    "allen_key": 0.99,
+    "screwdriver": 0.0,
+    "hammer": 0.0,
+    "hand_only": 0.09
+   },
+   "use_probs": {
+    "100002": 1.0
+   },
+   "crossed_probs": {
+    "100002": 0.0
+   },
+   "hardware_used": []
   }
  ],
+ "meta": {
+  "ocr_and_layout_s": 0.17,
+  "api": {
+   "status": "ok",
+   "requests": 8,
+   "errors": [],
+   "api_wall_s": 0.4,
+   "latency_median_s": 0.35,
+   "input_tokens": 25172,
+   "total_s": 1.4
+  },
+  "field_sources": {
+   "code": "PDF render + vector + RapidOCR + rules",
+   "api": "Decisions API (category, advice, hardware class, step verbs/tools/flags, printed step number, per-step use of each parts-list item)"
+  },
+  "total_s": 1.65
+ },
  "checks": {
   "n_steps": 5,
   "qty_balance": {
@@ -330,20 +664,32 @@
     1
    ]
   },
-  "unused_hardware": [
-   "100001",
-   "100002"
-  ],
+  "unused_hardware": [],
   "hardware_missing_qty": [],
-  "hardware_missing_code": []
- },
- "meta": {
-  "ocr_and_layout_s": 0.17,
-  "total_s": 0.26,
-  "api": "not requested",
-  "field_sources": {
-   "code": "PDF render + vector + RapidOCR + rules",
-   "api": "Decisions API (category, tools, hardware class, verbs, flags, step-number check)"
+  "step_number_check": {
+   "api_read": [
+    [
+     1,
+     "1"
+    ],
+    [
+     2,
+     "2"
+    ],
+    [
+     3,
+     "3"
+    ],
+    [
+     4,
+     "4"
+    ],
+    [
+     5,
+     "5"
+    ]
+   ],
+   "mismatch": []
   }
  }
 }

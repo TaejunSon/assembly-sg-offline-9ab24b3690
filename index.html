@@ -83,12 +83,18 @@ figure.fig{margin:26px 0;padding:16px;border:1px solid var(--line);border-radius
 <a class="lv2" href="#8-예시-1-2-3-실제-ikea-설명서-scene-graph">8. 예시 1 · 2 · 3 — 실제 IKEA 설명서 → Scene Graph</a>
 <a class="lv3" href="#8-1-만든-방법">8.1 만든 방법</a>
 <a class="lv3" href="#8-2-결과">8.2 결과</a>
+<a class="lv2" href="#9-하나의-시스템-input-system-output-decisions-api-연결">9. 하나의 시스템 — Input → System → Output (Decisions API 연결)</a>
+<a class="lv3" href="#9-1-input-system-output">9.1 Input · System · Output</a>
+<a class="lv3" href="#9-2-decisions-api에-묻는-것-구현된-버전">9.2 Decisions API에 묻는 것 (구현된 버전)</a>
+<a class="lv3" href="#9-3-결과">9.3 결과</a>
+<a class="lv3" href="#9-4-api를-붙이며-바뀐-것">9.4 API를 붙이며 바뀐 것</a>
+<a class="lv3" href="#9-5-남은-한계">9.5 남은 한계</a>
 <a class="lv2" href="#참고문헌">참고문헌</a></nav>
 <main><h1>조립 설명서 → Assembly Scene Graph</h1>
 <p class="subtitle">오프라인 단계 설계 — 매뉴얼 분석 · 정보 추출 · 구조화</p>
 <p class="meta">작성 2026-12-09 · 범위: 제안서의 ① 제품 매뉴얼 PDF 분석 → ② 주요 부품·기능·사용 절차 정보 추출 (+ JSON 구조화) · 제품당 1회, 헤드셋 없이 PC에서 실행</p>
 <blockquote><strong>한 문장 요약</strong> — 조립 설명서 PDF를 읽어, 부품 카탈로그와 <strong>&quot;단계마다 장면 그래프가 어떻게 바뀌는가&quot;</strong> 의 시퀀스(G0 → G1 → … → GN)로 바꾼다. 각 단계의 변화량 Δt가 곧 온라인 단계에서 보여줄 가이드이자 다음 단계로 넘어갈 조건이 된다.</blockquote>
-<div class="tw"><table><thead><tr><th></th><th>한 줄 정의</th></tr></thead><tbody><tr><td><strong>Input</strong></td><td>조립 설명서 PDF 한 부 (벡터 선화 우선, 스캔본 허용) → 페이지마다 래스터·벡터·텍스트·이미지 4채널로 정규화</td></tr><tr><td><strong>Output</strong></td><td><strong>ASG (Assembly Scene Graph)</strong> — L1 부품 카탈로그 + L2 인스턴스·포트 + L3 상태 그래프 시퀀스와 단계별 편집 Δt, 모든 항목에 L0 근거(page·bbox)와 confidence</td></tr><tr><td><strong>Method</strong></td><td>그림 기호는 PDF 벡터에서 기하로 직접 읽고(S4), 부품은 카탈로그에서 고르게 하고(S5), 이전 상태 G(t−1)을 조건으로 VLM이 편집 Δt를 추론(S6), 그래프 규칙으로 검증·재질의(S8)</td></tr><tr><td><strong>예시</strong></td><td>실제 IKEA 설명서 3부(의자 · 테이블 · 선반)를 넘기며 SG 변화를 보는 뷰어 → <strong>§8</strong></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th></th><th>한 줄 정의</th></tr></thead><tbody><tr><td><strong>Input</strong></td><td>조립 설명서 PDF 한 부 (벡터 선화 우선, 스캔본 허용) → 페이지마다 래스터·벡터·텍스트·이미지 4채널로 정규화</td></tr><tr><td><strong>Output</strong></td><td><strong>ASG (Assembly Scene Graph)</strong> — L1 부품 카탈로그 + L2 인스턴스·포트 + L3 상태 그래프 시퀀스와 단계별 편집 Δt, 모든 항목에 L0 근거(page·bbox)와 confidence</td></tr><tr><td><strong>Method</strong></td><td>그림 기호는 PDF 벡터에서 기하로 직접 읽고(S4), 부품은 카탈로그에서 고르게 하고(S5), 이전 상태 G(t−1)을 조건으로 VLM이 편집 Δt를 추론(S6), 그래프 규칙으로 검증·재질의(S8)</td></tr><tr><td><strong>예시</strong></td><td>실제 IKEA 설명서 3부(의자 · 테이블 · 선반)를 넘기며 SG 변화를 보는 뷰어 → <strong>§8</strong> · 한 줄 실행 시스템(Decisions API 연결) → <strong>§9</strong></td></tr></tbody></table></div>
 <hr/>
 <h2 id="0-범위와-원칙">0. 범위와 원칙</h2>
 <p>제안서의 5단계 중 <strong>① PDF 분석과 ② 부품·기능·절차 추출(+ 구조화)</strong> 이 오프라인이다. 제품당 한 번, PC에서, 헤드셋 없이 돈다. ③ 이후(AR 콘텐츠 생성·정합·시각화)는 이 결과를 읽기만 한다.</p>
@@ -626,7 +632,7 @@ figure.fig{margin:26px 0;padding:16px;border:1px solid var(--line);border-radius
 </ul>
 <div class="ifw"><iframe src="examples.html" loading="lazy" title="interactive example" style="width:100%;height:1060px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe><p style="margin:6px 0 0;font-size:13px"><a href="examples.html" target="_blank">새 창에서 크게 보기 →</a></p></div>
 <h3 id="8-1-만든-방법">8.1 만든 방법</h3>
-<div class="tw"><table><thead><tr><th>단계</th><th>내용</th><th>출처</th></tr></thead><tbody><tr><td>페이지 렌더 · 단계 위치</td><td>왼쪽 여백의 굵고 큰, 주변이 비어 있는 검은 덩어리 = 단계 번호. 번호 위치로 페이지를 단계 패널로 자른다</td><td>코드 (OpenCV)</td></tr><tr><td>숫자 읽기</td><td><code>Nx</code> 수량과 세로로 회전된 6자리 품번</td><td>RapidOCR (로컬, 200 dpi)</td></tr><tr><td>부품표 · 콜아웃</td><td>수량–품번 짝짓기. 콜아웃은 &quot;부품표 수량을 넘을 수 없다&quot;는 조건으로 짝을 고른다</td><td>코드 → <code>manual.json</code></td></tr><tr><td>주 부품 · 결합</td><td>IKEA-Manual 정답의 부품 마스크 위치로 각 정답 단계를 우리가 자른 패널에 정렬해 병합</td><td>IKEA-Manual → <code>asg.json</code></td></tr><tr><td>하드웨어 종류 · 단계 동작</td><td>Decisions API 닫힌 질문</td><td><strong>지금은 임시 수동 라벨</strong> — API 키가 만료돼 단계 그림을 보고 붙임 (<a href="examples/interim_labels.json" target="_blank" rel="noopener">임시 라벨 JSON</a>), 키 갱신 후 API 결과로 교체</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>단계</th><th>내용</th><th>출처</th></tr></thead><tbody><tr><td>페이지 렌더 · 단계 위치</td><td>왼쪽 여백의 굵고 큰, 주변이 비어 있는 검은 덩어리 = 단계 번호. 번호 위치로 페이지를 단계 패널로 자른다</td><td>코드 (OpenCV)</td></tr><tr><td>숫자 읽기</td><td><code>Nx</code> 수량과 세로로 회전된 6자리 품번</td><td>RapidOCR (로컬, 200 dpi)</td></tr><tr><td>부품표 · 콜아웃</td><td>수량–품번 짝짓기. 콜아웃은 &quot;부품표 수량을 넘을 수 없다&quot;는 조건으로 짝을 고른다</td><td>코드 → <code>manual.json</code></td></tr><tr><td>주 부품 · 결합</td><td>IKEA-Manual 정답의 부품 마스크 위치로 각 정답 단계를 우리가 자른 패널에 정렬해 병합</td><td>IKEA-Manual → <code>asg.json</code></td></tr><tr><td>하드웨어 종류 · 단계 동작 · 공구 · 단계별 사용</td><td>Decisions API 닫힌 질문 (§9)</td><td>Decisions API — 병렬 1회. 처음에는 API 키가 만료돼 임시 수동 라벨(<a href="examples/interim_labels.json" target="_blank" rel="noopener">JSON</a>)로 만들었고, 지금은 API 결과로 바꿨다</td></tr></tbody></table></div>
 <h3 id="8-2-결과">8.2 결과</h3>
 <div class="tw"><table><thead><tr><th></th><th>FALHOLMEN (의자)</th><th>KLINGSBO (테이블)</th><th>PINNIG (선반)</th></tr></thead><tbody><tr><td>페이지 / 검출한 단계</td><td>12 / 10</td><td>4 / 4</td><td>8 / 5</td></tr><tr><td>IKEA-Manual 정답 단계 → 패널 정렬</td><td>5 / 5 (겹침 1.0)</td><td>3 / 3 (1.0 · 1.0 · 0.94)</td><td>4 / 4 (1.0)</td></tr><tr><td>부품표 항목 (품번 + 수량)</td><td>9</td><td>4</td><td>4</td></tr><tr><td>단계 콜아웃 합 = 부품표 수량</td><td>2 / 4 품번</td><td><strong>3 / 3</strong></td><td><strong>2 / 2</strong></td></tr><tr><td>SG 노드 / 엣지 (하드웨어 개체 · 공구 포함)</td><td>30 / 17</td><td>24 / 41</td><td>25 / 36</td></tr><tr><td>OCR + 레이아웃 시간 (CPU)</td><td>22.1 s</td><td>12.4 s</td><td>23.0 s</td></tr></tbody></table></div>
 <ul>
@@ -635,6 +641,118 @@ figure.fig{margin:26px 0;padding:16px;border:1px solid var(--line);border-radius
 <li>OCR이 굵은 한 글자(단계 번호)는 못 읽어서, 번호 <strong>위치</strong>는 이미지에서 찾고 번호 값은 순서로 붙였다. 값 확인은 Decisions API의 보기 선택 질문으로 넘길 예정이다.</li>
 <li>속도는 설계 추정(3–5 s)보다 느리다. 시간은 대부분 200 dpi 전체 페이지 OCR에서 나오므로, 숫자가 있을 법한 영역만 OCR하거나 GPU를 쓰면 줄일 수 있다.</li>
 <li>JSON: <a href="examples/falholmen/manual.json" target="_blank" rel="noopener">FALHOLMEN manual</a> · <a href="examples/falholmen/asg.json" target="_blank" rel="noopener">asg</a> / <a href="examples/klingsbo_1/manual.json" target="_blank" rel="noopener">KLINGSBO manual</a> · <a href="examples/klingsbo_1/asg.json" target="_blank" rel="noopener">asg</a> / <a href="examples/pinnig/manual.json" target="_blank" rel="noopener">PINNIG manual</a> · <a href="examples/pinnig/asg.json" target="_blank" rel="noopener">asg</a></li>
+</ul>
+<hr/>
+<h2 id="9-하나의-시스템-input-system-output-decisions-api-연결">9. 하나의 시스템 — Input → System → Output (Decisions API 연결)</h2>
+<p>§8의 예시는 이제 <strong>명령 한 줄</strong>로 만들어진다. PDF가 들어가면 OCR · 규칙 · Decisions API · 검증 · Scene Graph를 거쳐 JSON과 뷰어 데이터가 나온다.</p>
+<pre class="code" data-lang="text"><code>python -I m2sg.py Chair/falholmen:의자 Table/klingsbo_1:테이블 Shelf/pinnig:선반
+python -I m2sg.py --reuse-ocr ...      # OCR 결과를 캐시에서 다시 쓰기
+python -I m2sg.py --no-api ...         # API 없이 (종류 · 동작 · 사용 확인이 비어 있음)</code></pre>
+<figure class="fig"><svg style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 744" font-family="Malgun Gothic, Segoe UI, sans-serif">
+<rect x="0" y="0" width="1140" height="744" fill="#ffffff"/>
+<defs>
+<marker id="ah-figsystemiosvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2a4a"/></marker>
+<marker id="ahl-figsystemiosvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d2691e"/></marker>
+<marker id="ahb-figsystemiosvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fed"/></marker>
+</defs>
+<text x="20" y="30" font-size="17" font-weight="700" fill="#1b2a4a" text-anchor="start">Figure S1. 하나의 시스템 — Input → System (python -I m2sg.py) → Output</text>
+<text x="20" y="50" font-size="11" font-weight="400" fill="#5b6478" text-anchor="start">흰 상자 = 코드(결정적), 남색 = Decisions API(닫힌 질문만, 병렬 1회), 초록 = 출력 파일. 문자열 · 숫자 · 좌표는 전부 코드가 만든다.</text>
+<rect x="20" y="66" width="222" height="664" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="34" y="86" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">INPUT</text>
+<rect x="258" y="66" width="626" height="664" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="272" y="86" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">SYSTEM — python -I m2sg.py</text>
+<rect x="900" y="66" width="222" height="664" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="914" y="86" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">OUTPUT</text>
+<rect x="36" y="109" width="190" height="54" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="131" y="132" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">조립 설명서 PDF</text>
+<text x="131" y="149" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">벡터 PDF 1부</text>
+<rect x="36" y="389" width="190" height="54" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="131" y="412" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">Decisions API 키</text>
+<text x="131" y="429" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">로컬 파일 · 공개 저장소 밖</text>
+<rect x="36" y="659" width="190" height="54" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="131" y="682" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">IKEA-Manual 정답 (선택)</text>
+<text x="131" y="699" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">주 부품 · 결합 · 마스크</text>
+<rect x="360" y="113" width="420" height="46" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="570" y="132" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S0 렌더 + 벡터</text>
+<text x="570" y="149" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">페이지 200 dpi · 선 굵기 · 구분선</text>
+<rect x="360" y="173" width="420" height="46" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="570" y="192" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S1 숫자 OCR (RapidOCR)</text>
+<text x="570" y="209" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">Nx 수량 · 세로 6자리 품번 · 제품명</text>
+<rect x="360" y="233" width="420" height="46" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="570" y="252" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S2 구역 · 단계 패널</text>
+<text x="570" y="269" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">표지 → 안내 → 부품표 → 단계 (굵은 번호의 위치)</text>
+<rect x="360" y="293" width="420" height="46" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="570" y="312" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S3 부품표 · 콜아웃</text>
+<text x="570" y="329" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">수량–품번 짝짓기 (부품표 수량을 넘지 않게)</text>
+<rect x="340" y="372" width="460" height="88" rx="8" fill="#1b2a4a" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="570" y="395" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">S4 Decisions API — 병렬 1회 (~1 s)</text>
+<text x="570" y="412" font-size="11" font-weight="400" fill="#c8d4ea" text-anchor="middle">표지: 가구 종류 · 안내: 공구 · 픽토그램 · 부품표: 품번별 종류</text>
+<text x="570" y="428" font-size="11" font-weight="400" fill="#c8d4ea" text-anchor="middle">단계 ×N: 동작 · 공구 · X 표시 · 인쇄된 단계 번호</text>
+<text x="570" y="444" font-size="11" font-weight="400" fill="#c8d4ea" text-anchor="middle">+ 패널에 인쇄된 품번마다 '쓰는가' · 'X로 지웠는가'</text>
+<rect x="340" y="489" width="460" height="62" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="570" y="507.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S5 병합 · 검증 (코드)</text>
+<text x="570" y="524.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">사용 = 콜아웃 ∪ (인쇄 품번 ∧ 쓴다 ∧ X 아님)</text>
+<text x="570" y="540.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">검증: 인쇄 번호 = 순서 · 콜아웃 합 = 부품표 수량</text>
+<path d="M380,600 L500,569 L620,600 L500,631 Z" fill="#fffdf5" stroke="#1b2a4a" stroke-width="1.6"/>
+<text x="500" y="596.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">이 단계에</text>
+<text x="500" y="612.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">정답 결합?</text>
+<rect x="635" y="571" width="190" height="58" rx="8" fill="#fdeaea" stroke="#c0392b" stroke-width="1.4"/>
+<text x="730" y="587.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">추정 연결 (점선)</text>
+<text x="730" y="604.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">가장 가까운 결합 단계의</text>
+<text x="730" y="620.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">중심 부품에</text>
+<rect x="340" y="661" width="460" height="50" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="570" y="682" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S6 Scene Graph 프레임</text>
+<text x="570" y="699" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">개체별 노드 · 결합마다 배분 / 중심 부품 · 페이지별 Δ</text>
+<path d="M570,159 L570,171" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M570,219 L570,231" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M570,279 L570,291" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M570,339 L570,370" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M570,460 L570,487" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M570,551 L570,560 L500,567" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M500,631 L500,659" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<text x="512" y="649" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="start">Y</text>
+<path d="M620,600 L633,600" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<text x="626" y="592" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="middle">N</text>
+<path d="M730,629 L730,659" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M226,136 L356,136" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M226,416 L336,416" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M226,686 L336,686" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<rect x="916" y="289" width="190" height="70" rx="8" fill="#eaf6ee" stroke="#2e8b57" stroke-width="1.4"/>
+<text x="1011" y="311.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">manual.json</text>
+<text x="1011" y="328.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">품번 · 수량 · 위치 (OCR)</text>
+<text x="1011" y="344.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">종류 · 동작 · 사용 + 확률 (API)</text>
+<rect x="916" y="557" width="190" height="54" rx="8" fill="#eaf6ee" stroke="#2e8b57" stroke-width="1.4"/>
+<text x="1011" y="580" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">run_report.json</text>
+<text x="1011" y="597" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">시간 · 요청 · 토큰 · 검증</text>
+<rect x="916" y="659" width="190" height="54" rx="8" fill="#eaf6ee" stroke="#2e8b57" stroke-width="1.4"/>
+<text x="1011" y="682" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">asg.json + 뷰어</text>
+<text x="1011" y="699" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">examples.html · data.js</text>
+<path d="M804,520 L862,520 L862,324 L912,324" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M804,686 L912,686" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+<path d="M804,674 L886,674 L886,584 L912,584" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figsystemiosvg)"/>
+</svg>
+</figure>
+<h3 id="9-1-input-system-output">9.1 Input · System · Output</h3>
+<div class="tw"><table><thead><tr><th></th><th>내용</th></tr></thead><tbody><tr><td><strong>Input</strong></td><td>조립 설명서 PDF 1부 · Decisions API 키(로컬 파일, 공개 저장소 밖) · IKEA-Manual 정답(선택: 주 부품과 결합)</td></tr><tr><td><strong>System</strong></td><td>S0 렌더 + 벡터 → S1 숫자 OCR → S2 구역 · 단계 패널 → S3 부품표 · 콜아웃 → <strong>S4 Decisions API (병렬 1회)</strong> → S5 병합 · 검증 → S6 Scene Graph</td></tr><tr><td><strong>Output</strong></td><td><code>manual.json</code>(품번 · 수량 · 위치 + 종류 · 동작 · 사용과 각 확률) · <code>asg.json</code>(노드 · 엣지 · 페이지별 프레임) · <code>run_report.json</code>(시간 · 요청 · 토큰 · 검증) · 뷰어 데이터</td></tr></tbody></table></div>
+<h3 id="9-2-decisions-api에-묻는-것-구현된-버전">9.2 Decisions API에 묻는 것 (구현된 버전)</h3>
+<div class="tw"><table><thead><tr><th>요청</th><th>개수</th><th>이미지</th><th>질문</th></tr></thead><tbody><tr><td>표지</td><td>1</td><td>p.1</td><td>가구 종류 (choice, 보기 순서를 바꿔 두 번 묻고 평균)</td></tr><tr><td>안내</td><td>1</td><td>안내 영역</td><td>공구 4종 · 2인 작업 · 바닥 보호 · 매장 문의 (predicate)</td></tr><tr><td>부품표</td><td>1</td><td>부품표 영역 전체</td><td>품번마다 &quot;세로 품번 X가 붙은 항목은 어떤 하드웨어인가&quot; (choice ×2)</td></tr><tr><td>단계</td><td>N</td><td>단계 패널</td><td>동작 9종 · 공구 4종 · X 표시 · 2인 (predicate) + 인쇄된 단계 번호 (choice) + <strong>패널에 인쇄된 품번마다 &quot;쓰는가&quot; · &quot;X로 지웠는가&quot;</strong> (predicate)</td></tr></tbody></table></div>
+<p>품번 · 수량 · 좌표는 API에 묻지 않는다. API는 코드가 만든 후보 중에서 고르기만 한다.</p>
+<h3 id="9-3-결과">9.3 결과</h3>
+<div class="tw"><table><thead><tr><th></th><th>FALHOLMEN (의자)</th><th>KLINGSBO (테이블)</th><th>PINNIG (선반)</th></tr></thead><tbody><tr><td>API 요청 / 입력 토큰</td><td>13 / 51,442</td><td>7 / 19,607</td><td>8 / 25,172</td></tr><tr><td>API 시간 (병렬 1회)</td><td>1.5–1.8 s</td><td>0.5–0.9 s</td><td>0.4–0.6 s</td></tr><tr><td>처음부터 전체 (OCR 포함, CPU)</td><td>26.6 s</td><td>11.0 s</td><td>18.1 s</td></tr><tr><td>OCR 캐시로 다시 실행</td><td>3.6 s</td><td>1.6 s</td><td>1.8 s</td></tr><tr><td>인쇄된 단계 번호 = 검출 순서</td><td><strong>10 / 10</strong></td><td><strong>4 / 4</strong></td><td><strong>5 / 5</strong></td></tr><tr><td>나사류: 단계 사용 합 = 부품표 수량</td><td>6 / 8</td><td><strong>3 / 3</strong></td><td><strong>2 / 2</strong></td></tr><tr><td>하드웨어 종류 — 임시 수동 라벨과 일치</td><td>9 / 9</td><td>2 / 4</td><td>4 / 4</td></tr><tr><td>대표 동작 — 임시 수동 라벨과 일치</td><td>9 / 10</td><td>4 / 4</td><td>5 / 5</td></tr><tr><td>추정 연결 엣지 (정답 결합 없는 단계)</td><td>8</td><td>0</td><td>0</td></tr></tbody></table></div>
+<h3 id="9-4-api를-붙이며-바뀐-것">9.4 API를 붙이며 바뀐 것</h3>
+<ul>
+<li><strong>FALHOLMEN 볼트 117794가 2/6 → 6/6.</strong> 4·5단계처럼 <code>1x</code>가 옆 너트에 붙어 볼트는 품번만 인쇄된 경우를 API가 &quot;쓴다&quot;로 확인했다. 9단계의 <code>2x</code>는 볼트와 스페이서에 함께 적용했다.</li>
+<li><strong>X로 지운 항목 제외.</strong> 처음에는 부품표의 모든 항목에 &quot;이 단계에서 쓰는가&quot;만 물었는데, KLINGSBO 1단계의 &quot;어떤 나사&quot; 상자에서 X로 지운 118597까지 1.0으로 답해 수량이 13/8로 깨졌다. 그래서 <strong>패널에 인쇄된 품번에만</strong> 묻고 <strong>&quot;X로 지웠는가&quot;를 짝으로</strong> 붙였다. 지운 118597은 X 판정 1.0으로 빠진다.</li>
+<li><strong>결합 정답이 없는 단계의 하드웨어도 연결.</strong> FALHOLMEN 3단계의 볼트처럼, IKEA-Manual이 결합을 다음 단계에만 적어 둔 경우에는 하드웨어가 어디에도 연결되지 않아 안 쓴 것처럼 보였다. 이제 가장 가까운 결합 단계(같은 거리면 다음 단계)의 중심 부품에 <strong>점선(추정)</strong> 으로 잇고, 엣지 라벨에 <code>추정(단계 4 결합)</code>처럼 표시한다.</li>
+<li><strong>단계 번호는 위치는 코드, 값은 API.</strong> OCR은 굵은 한 글자를 읽지 못했지만 API는 19개 단계 번호를 모두 p 1.0으로 읽었다. 검출 순서와 전부 일치한다.</li>
+</ul>
+<h3 id="9-5-남은-한계">9.5 남은 한계</h3>
+<ul>
+<li>나사와 볼트 구분이 흔들린다(p 0.37–0.53). 패드를 &quot;other&quot;로 본다.</li>
+<li>안내 페이지 공구 오탐: 공구 그림이 없는 KLINGSBO에서 십자 드라이버 · 드릴이 0.55–0.63. 뷰어에는 0.7 이상만 보인다.</li>
+<li>추정 연결은 규칙이다. 어느 볼트가 정확히 어느 구멍에 가는지는 설명서에 없다.</li>
+<li>FALHOLMEN 배럴너트 3/4 · 와셔 0/2는 단계 안의 품번을 OCR이 못 읽은 경우다.</li>
+<li>시간의 대부분은 200 dpi 전체 페이지 OCR(페이지당 약 2 s)이다. API는 1–2 s.</li>
 </ul>
 <hr/>
 <h2 id="참고문헌">참고문헌</h2>

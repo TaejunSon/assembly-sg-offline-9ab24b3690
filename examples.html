@@ -81,6 +81,7 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
       <span><i style="width:12px;height:12px;border-radius:50%;background:#2a9d8f;border:2px solid #2a9d8f"></i>하드웨어 1개 = 원 1개 (색 = 품번, 숫자 = 몇 번째, 채움 = 사용됨)</span>
       <span><i style="width:22px;height:0;border-top:3px solid #1b2a4a"></i>부품–부품 결합</span>
       <span><i style="width:22px;height:0;border-top:2px dashed #2a9d8f"></i>하드웨어 체결</span>
+      <span><i style="width:22px;height:0;border-top:2px dotted #2a9d8f"></i>추정 체결 (정답 결합 없는 단계)</span>
       <span><i style="width:22px;height:0;border-top:3px solid #d2691e"></i>이번에 생긴 것</span>
       <span><i style="width:13px;height:13px;border-radius:50%;border:1.2px solid #7b8396;font-size:8.5px;font-style:normal;text-align:center;line-height:12px">A</i>같은 모양 묶음</span>
     </div>
@@ -228,8 +229,11 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
       const attrs = {x1: a.x, y1: a.y, x2: b.x, y2: b.y,
         stroke: isNew && e.kind === "joined" ? "#d2691e" : base,
         "stroke-width": isNew ? 3.4 : (e.kind === "joined" ? 2.4 : 1.9)};
-      if (e.kind === "fastens") attrs["stroke-dasharray"] = isNew ? len : "6 3";
-      if (isNew) { if (e.kind === "joined") attrs["stroke-dasharray"] = len; attrs.class = "newedge"; attrs.style = "--len:" + len; }
+      const inferred = e.assign === "inferred-nearest-join";
+      if (e.kind === "fastens") attrs["stroke-dasharray"] = isNew ? len : (inferred ? "1.5 4" : "6 3");
+      if (inferred) { attrs["stroke-linecap"] = "round"; attrs["stroke-opacity"] = isNew ? 0.95 : 0.7; }
+      if (isNew && !inferred) { if (e.kind === "joined") attrs["stroke-dasharray"] = len; attrs.class = "newedge"; attrs.style = "--len:" + len; }
+      if (isNew && inferred) attrs["stroke-dasharray"] = "1.5 4";
       el("line", attrs, gE);
       if (e.label && (isNew || showAll)) {
         const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
@@ -277,17 +281,21 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
     if (nS && !nN) parts.push("상태 변경 " + nS);
     let h = '<div class="t">' + esc(f.title) + "</div>";
     h += '<div class="delta">Δ ' + (parts.join(" · ") || "변화 없음") + "</div>";
-    if ((f.verbs || []).length && ex.labels_interim) h += '<span class="tmp">동작 · 종류 = 임시 수동 라벨 (API 키 만료)</span>';
+    if (ex.source === "Decisions API") h += '<span class="tmp" style="background:#e6f4ea;color:#1e6b3a">종류 · 동작 · 공구 · 사용 = Decisions API</span>';
+    else if ((f.verbs || []).length && ex.labels_interim) h += '<span class="tmp">동작 · 종류 = 임시 수동 라벨</span>';
     h += "<dl>";
     for (const key in f.info) h += "<dt>" + esc(key) + "</dt><dd>" + esc(f.info[key]) + "</dd>";
     $("info").innerHTML = h + "</dl>";
   }
 
   function drawFoot(ex) {
-    let h = "<b>만든 방법</b> — 단계 위치 · 패널 · 부품표 · 콜아웃은 PDF 렌더 + RapidOCR + 규칙(<code>manual.json</code>), " +
-      "주 부품(P0…)과 부품–부품 결합은 IKEA-Manual 정답을 마스크 위치로 각 단계에 정렬해 병합(<code>asg.json</code>). " +
-      "하드웨어 종류와 단계 동작(엣지 라벨)은 원래 Decisions API가 채울 값인데 API 키가 만료돼, 지금은 단계 그림을 보고 붙인 <b>임시 수동 라벨</b>이다. " +
-      "하드웨어 엣지 라벨은 종류에서 규칙으로 정한다(나사·볼트 → screw, 목심·너트 → insert, 와셔·패드 → place). " +
+    const r = ex.run || {}, t = r.time_s || {}, a = r.api || {};
+    let h = "<b>시스템</b> — <code>python -I m2sg.py</code> 한 번: PDF → 렌더 · 숫자 OCR · 단계/부품표 규칙 → <b>Decisions API</b>(닫힌 질문, 병렬 1회) → 병합 · 검증 → Scene Graph. " +
+      "종류 · 동작 · 공구 · 단계별 사용 하드웨어는 API, 품번 · 수량 · 위치는 OCR과 규칙, 주 부품 결합은 IKEA-Manual 정답(마스크 위치로 단계에 정렬). " +
+      "정답 결합이 없는 단계에서 쓴 하드웨어는 가장 가까운 결합 단계의 중심 부품에 <b>점선(추정)</b>으로 잇는다. " +
+      (t.total !== undefined ? "<br><b>이번 실행</b> — API 요청 " + a.requests + "개 · 입력 " + a.input_tokens + " 토큰 · API " + t.api_wall + " s · " +
+        "OCR/레이아웃 " + t.ocr_layout + " s(캐시) · 장면 그래프 " + t.scene_graph + " s · 단계 번호 확인 " +
+        ((r.checks || {}).step_number_mismatch && r.checks.step_number_mismatch.length ? "불일치 " + r.checks.step_number_mismatch.join(",") : "전부 일치") + ". " : "") +
       'JSON: <a href="examples/' + ex.id + '/manual.json" target="_blank">manual.json</a> · ' +
       '<a href="examples/' + ex.id + '/asg.json" target="_blank">asg.json</a>';
     const qb = ex.checks.qty_balance || {};

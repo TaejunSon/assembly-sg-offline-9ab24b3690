@@ -1,5 +1,5 @@
 {
- "schema": "asg-frames.v1",
+ "schema": "asg-frames.v2",
  "id": "falholmen",
  "category": "Chair",
  "title": "FALHOLMEN",
@@ -25,6 +25,7 @@
    "code": "128833",
    "qty": 2,
    "class": "dowel",
+   "class_p": 0.805,
    "tool": false,
    "verb": "insert",
    "color": "#2a9d8f",
@@ -41,6 +42,7 @@
    "code": "150685",
    "qty": 2,
    "class": "washer",
+   "class_p": 0.87,
    "tool": false,
    "verb": "place",
    "color": "#e63946",
@@ -57,6 +59,7 @@
    "code": "150684",
    "qty": 2,
    "class": "spacer",
+   "class_p": 0.685,
    "tool": false,
    "verb": "place",
    "color": "#8e44ad",
@@ -73,6 +76,7 @@
    "code": "117853",
    "qty": 4,
    "class": "barrel_nut",
+   "class_p": 0.865,
    "tool": false,
    "verb": "insert",
    "color": "#2e8b57",
@@ -89,14 +93,15 @@
    "code": "117794",
    "qty": 6,
    "class": "bolt",
+   "class_p": 0.96,
    "tool": false,
    "verb": "screw",
    "color": "#c9a227",
    "page": 2,
    "bbox": [
-    36.5,
+    36.2,
     571.3,
-    88.7,
+    88.4,
     774.0
    ]
   },
@@ -105,6 +110,7 @@
    "code": "105089",
    "qty": 2,
    "class": "bolt",
+   "class_p": 0.935,
    "tool": false,
    "verb": "screw",
    "color": "#e75480",
@@ -121,6 +127,7 @@
    "code": "119459",
    "qty": 2,
    "class": "bolt",
+   "class_p": 0.74,
    "tool": false,
    "verb": "screw",
    "color": "#8d6e63",
@@ -137,6 +144,7 @@
    "code": "124404",
    "qty": 2,
    "class": "sleeve_nut",
+   "class_p": 0.495,
    "tool": false,
    "verb": "insert",
    "color": "#0096c7",
@@ -153,6 +161,7 @@
    "code": "100001",
    "qty": 2,
    "class": "allen_key",
+   "class_p": 0.99,
    "tool": true,
    "verb": null,
    "color": "#455a64",
@@ -173,8 +182,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 378.3,
-   "y": 225.3
+   "x": 248.8,
+   "y": 251.5
   },
   {
    "id": "P1",
@@ -183,8 +192,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 208.2,
-   "y": 161.3
+   "x": 298.8,
+   "y": 108.1
   },
   {
    "id": "P2",
@@ -196,8 +205,8 @@
     "P2",
     "P6"
    ],
-   "x": 486.4,
-   "y": 40.0
+   "x": 206.3,
+   "y": 400.0
   },
   {
    "id": "P3",
@@ -206,8 +215,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 241.6,
-   "y": 279.0
+   "x": 366.6,
+   "y": 172.3
   },
   {
    "id": "P4",
@@ -216,8 +225,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 130.6,
-   "y": 322.6
+   "x": 462.3,
+   "y": 108.1
   },
   {
    "id": "P5",
@@ -226,8 +235,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 266.4,
-   "y": 400.0
+   "x": 441.8,
+   "y": 231.6
   },
   {
    "id": "P6",
@@ -239,8 +248,8 @@
     "P2",
     "P6"
    ],
-   "x": 550.0,
-   "y": 300.8
+   "x": 50.0,
+   "y": 265.1
   },
   {
    "id": "H128833#1",
@@ -251,8 +260,8 @@
    "mark": 1,
    "color": "#2a9d8f",
    "class": "dowel",
-   "x": 312.8,
-   "y": 221.9
+   "x": 302.9,
+   "y": 212.2
   },
   {
    "id": "H128833#2",
@@ -263,8 +272,8 @@
    "mark": 1,
    "color": "#2a9d8f",
    "class": "dowel",
-   "x": 332.9,
-   "y": 302.8
+   "x": 327.3,
+   "y": 231.2
   },
   {
    "id": "H150685#1",
@@ -301,9 +310,8 @@
    "mark": 3,
    "color": "#8e44ad",
    "class": "spacer",
-   "x": 214,
-   "y": 466,
-   "lonely": true
+   "x": 253.9,
+   "y": 47.7
   },
   {
    "id": "H150684#2",
@@ -314,9 +322,8 @@
    "mark": 3,
    "color": "#8e44ad",
    "class": "spacer",
-   "x": 235,
-   "y": 466,
-   "lonely": true
+   "x": 237.7,
+   "y": 125.7
   },
   {
    "id": "H117853#1",
@@ -327,8 +334,8 @@
    "mark": 4,
    "color": "#2e8b57",
    "class": "barrel_nut",
-   "x": 50.0,
-   "y": 382.6
+   "x": 524.6,
+   "y": 143.5
   },
   {
    "id": "H117853#2",
@@ -339,9 +346,8 @@
    "mark": 4,
    "color": "#2e8b57",
    "class": "barrel_nut",
-   "x": 336,
-   "y": 466,
-   "lonely": true
+   "x": 484.0,
+   "y": 49.5
   },
   {
    "id": "H117853#3",
@@ -352,9 +358,8 @@
    "mark": 4,
    "color": "#2e8b57",
    "class": "barrel_nut",
-   "x": 357,
-   "y": 466,
-   "lonely": true
+   "x": 214.6,
+   "y": 96.2
   },
   {
    "id": "H117853#4",
@@ -365,7 +370,7 @@
    "mark": 4,
    "color": "#2e8b57",
    "class": "barrel_nut",
-   "x": 378,
+   "x": 214,
    "y": 466,
    "lonely": true
   },
@@ -378,9 +383,8 @@
    "mark": 5,
    "color": "#c9a227",
    "class": "bolt",
-   "x": 92,
-   "y": 500,
-   "lonely": true
+   "x": 524.6,
+   "y": 59.5
   },
   {
    "id": "H117794#2",
@@ -391,9 +395,8 @@
    "mark": 5,
    "color": "#c9a227",
    "class": "bolt",
-   "x": 113,
-   "y": 500,
-   "lonely": true
+   "x": 545.5,
+   "y": 85.9
   },
   {
    "id": "H117794#3",
@@ -404,9 +407,8 @@
    "mark": 5,
    "color": "#c9a227",
    "class": "bolt",
-   "x": 134,
-   "y": 500,
-   "lonely": true
+   "x": 550.0,
+   "y": 116.6
   },
   {
    "id": "H117794#4",
@@ -417,9 +419,8 @@
    "mark": 5,
    "color": "#c9a227",
    "class": "bolt",
-   "x": 155,
-   "y": 500,
-   "lonely": true
+   "x": 273.4,
+   "y": 301.0
   },
   {
    "id": "H117794#5",
@@ -430,9 +431,8 @@
    "mark": 5,
    "color": "#c9a227",
    "class": "bolt",
-   "x": 176,
-   "y": 500,
-   "lonely": true
+   "x": 348.9,
+   "y": 79.7
   },
   {
    "id": "H117794#6",
@@ -443,9 +443,8 @@
    "mark": 5,
    "color": "#c9a227",
    "class": "bolt",
-   "x": 197,
-   "y": 500,
-   "lonely": true
+   "x": 328.4,
+   "y": 47.6
   },
   {
    "id": "H105089#1",
@@ -456,8 +455,8 @@
    "mark": 6,
    "color": "#e75480",
    "class": "bolt",
-   "x": 196.7,
-   "y": 41.6
+   "x": 227.3,
+   "y": 67.6
   },
   {
    "id": "H105089#2",
@@ -468,8 +467,8 @@
    "mark": 6,
    "color": "#e75480",
    "class": "bolt",
-   "x": 125.4,
-   "y": 101.1
+   "x": 289.9,
+   "y": 40.0
   },
   {
    "id": "H119459#1",
@@ -480,9 +479,8 @@
    "mark": 7,
    "color": "#8d6e63",
    "class": "bolt",
-   "x": 298,
-   "y": 500,
-   "lonely": true
+   "x": 208.2,
+   "y": 333.5
   },
   {
    "id": "H119459#2",
@@ -493,9 +491,8 @@
    "mark": 7,
    "color": "#8d6e63",
    "class": "bolt",
-   "x": 319,
-   "y": 500,
-   "lonely": true
+   "x": 136.3,
+   "y": 252.1
   },
   {
    "id": "H124404#1",
@@ -506,9 +503,8 @@
    "mark": 8,
    "color": "#0096c7",
    "class": "sleeve_nut",
-   "x": 420,
-   "y": 500,
-   "lonely": true
+   "x": 238.1,
+   "y": 339.6
   },
   {
    "id": "H124404#2",
@@ -519,9 +515,8 @@
    "mark": 8,
    "color": "#0096c7",
    "class": "sleeve_nut",
-   "x": 441,
-   "y": 500,
-   "lonely": true
+   "x": 138.8,
+   "y": 274.8
   },
   {
    "id": "T100001",
@@ -532,8 +527,8 @@
    "color": "#455a64",
    "class": "allen_key",
    "code": "100001",
-   "x": 542,
-   "y": 500,
+   "x": 315,
+   "y": 466,
    "lonely": true
   }
  ],
@@ -555,6 +550,7 @@
    "step": 1,
    "verb": "insert",
    "assign": "per-join",
+   "src": "callout",
    "color": "#2a9d8f",
    "label": "insert ×2"
   },
@@ -566,6 +562,7 @@
    "step": 1,
    "verb": "insert",
    "assign": "per-join",
+   "src": "callout",
    "color": "#2a9d8f",
    "label": ""
   },
@@ -577,6 +574,7 @@
    "step": 1,
    "verb": "insert",
    "assign": "per-join",
+   "src": "callout",
    "color": "#2a9d8f",
    "label": ""
   },
@@ -588,6 +586,7 @@
    "step": 1,
    "verb": "insert",
    "assign": "per-join",
+   "src": "callout",
    "color": "#2a9d8f",
    "label": ""
   },
@@ -597,8 +596,8 @@
    "b": "P5",
    "kind": "joined",
    "step": 2,
-   "verb": "insert",
-   "label": "insert · 단계 2"
+   "verb": "slide",
+   "label": "slide · 단계 2"
   },
   {
    "id": "E:P3-P5",
@@ -606,8 +605,20 @@
    "b": "P5",
    "kind": "joined",
    "step": 2,
-   "verb": "insert",
+   "verb": "slide",
    "label": ""
+  },
+  {
+   "id": "F:H117794#1-P4",
+   "a": "H117794#1",
+   "b": "P4",
+   "kind": "fastens",
+   "step": 3,
+   "verb": "screw",
+   "assign": "inferred-nearest-join",
+   "src": "callout",
+   "color": "#c9a227",
+   "label": "screw ×1 · 추정(단계 4 결합)"
   },
   {
    "id": "E:P3-P4",
@@ -635,8 +646,57 @@
    "step": 4,
    "verb": "insert",
    "assign": "hub",
+   "src": "callout",
    "color": "#2e8b57",
    "label": "insert ×1"
+  },
+  {
+   "id": "F:H117794#2-P4",
+   "a": "H117794#2",
+   "b": "P4",
+   "kind": "fastens",
+   "step": 4,
+   "verb": "screw",
+   "assign": "hub",
+   "src": "api (qty 1 assumed)",
+   "color": "#c9a227",
+   "label": "screw ×1"
+  },
+  {
+   "id": "F:H117853#2-P4",
+   "a": "H117853#2",
+   "b": "P4",
+   "kind": "fastens",
+   "step": 5,
+   "verb": "insert",
+   "assign": "inferred-nearest-join",
+   "src": "callout",
+   "color": "#2e8b57",
+   "label": "insert ×1 · 추정(단계 4 결합)"
+  },
+  {
+   "id": "F:H117794#3-P4",
+   "a": "H117794#3",
+   "b": "P4",
+   "kind": "fastens",
+   "step": 5,
+   "verb": "screw",
+   "assign": "inferred-nearest-join",
+   "src": "api (qty 1 assumed)",
+   "color": "#c9a227",
+   "label": "screw ×1 · 추정(단계 4 결합)"
+  },
+  {
+   "id": "F:H117794#4-P0",
+   "a": "H117794#4",
+   "b": "P0",
+   "kind": "fastens",
+   "step": 6,
+   "verb": "screw",
+   "assign": "inferred-nearest-join",
+   "src": "callout",
+   "color": "#c9a227",
+   "label": "screw ×1 · 추정(단계 7 결합)"
   },
   {
    "id": "E:P0-P2",
@@ -654,6 +714,102 @@
    "kind": "joined",
    "step": 7,
    "verb": "screw",
+   "label": ""
+  },
+  {
+   "id": "F:H119459#1-P0",
+   "a": "H119459#1",
+   "b": "P0",
+   "kind": "fastens",
+   "step": 7,
+   "verb": "screw",
+   "assign": "per-join",
+   "src": "api + unpaired count",
+   "color": "#8d6e63",
+   "label": "screw ×2"
+  },
+  {
+   "id": "F:H119459#1-P2",
+   "a": "H119459#1",
+   "b": "P2",
+   "kind": "fastens",
+   "step": 7,
+   "verb": "screw",
+   "assign": "per-join",
+   "src": "api + unpaired count",
+   "color": "#8d6e63",
+   "label": ""
+  },
+  {
+   "id": "F:H119459#2-P0",
+   "a": "H119459#2",
+   "b": "P0",
+   "kind": "fastens",
+   "step": 7,
+   "verb": "screw",
+   "assign": "per-join",
+   "src": "api + unpaired count",
+   "color": "#8d6e63",
+   "label": ""
+  },
+  {
+   "id": "F:H119459#2-P6",
+   "a": "H119459#2",
+   "b": "P6",
+   "kind": "fastens",
+   "step": 7,
+   "verb": "screw",
+   "assign": "per-join",
+   "src": "api + unpaired count",
+   "color": "#8d6e63",
+   "label": ""
+  },
+  {
+   "id": "F:H124404#1-P0",
+   "a": "H124404#1",
+   "b": "P0",
+   "kind": "fastens",
+   "step": 7,
+   "verb": "insert",
+   "assign": "per-join",
+   "src": "api + unpaired count",
+   "color": "#0096c7",
+   "label": "insert ×2"
+  },
+  {
+   "id": "F:H124404#1-P2",
+   "a": "H124404#1",
+   "b": "P2",
+   "kind": "fastens",
+   "step": 7,
+   "verb": "insert",
+   "assign": "per-join",
+   "src": "api + unpaired count",
+   "color": "#0096c7",
+   "label": ""
+  },
+  {
+   "id": "F:H124404#2-P0",
+   "a": "H124404#2",
+   "b": "P0",
+   "kind": "fastens",
+   "step": 7,
+   "verb": "insert",
+   "assign": "per-join",
+   "src": "api + unpaired count",
+   "color": "#0096c7",
+   "label": ""
+  },
+  {
+   "id": "F:H124404#2-P6",
+   "a": "H124404#2",
+   "b": "P6",
+   "kind": "fastens",
+   "step": 7,
+   "verb": "insert",
+   "assign": "per-join",
+   "src": "api + unpaired count",
+   "color": "#0096c7",
    "label": ""
   },
   {
@@ -691,6 +847,7 @@
    "step": 8,
    "verb": "screw",
    "assign": "hub",
+   "src": "callout",
    "color": "#e75480",
    "label": "screw ×2"
   },
@@ -702,7 +859,68 @@
    "step": 8,
    "verb": "screw",
    "assign": "hub",
+   "src": "callout",
    "color": "#e75480",
+   "label": ""
+  },
+  {
+   "id": "F:H117853#3-P1",
+   "a": "H117853#3",
+   "b": "P1",
+   "kind": "fastens",
+   "step": 8,
+   "verb": "insert",
+   "assign": "hub",
+   "src": "api (qty 1 assumed)",
+   "color": "#2e8b57",
+   "label": "insert ×1"
+  },
+  {
+   "id": "F:H117794#5-P1",
+   "a": "H117794#5",
+   "b": "P1",
+   "kind": "fastens",
+   "step": 9,
+   "verb": "screw",
+   "assign": "inferred-nearest-join",
+   "src": "api + unpaired count",
+   "color": "#c9a227",
+   "label": "screw ×2 · 추정(단계 8 결합)"
+  },
+  {
+   "id": "F:H117794#6-P1",
+   "a": "H117794#6",
+   "b": "P1",
+   "kind": "fastens",
+   "step": 9,
+   "verb": "screw",
+   "assign": "inferred-nearest-join",
+   "src": "api + unpaired count",
+   "color": "#c9a227",
+   "label": ""
+  },
+  {
+   "id": "F:H150684#1-P1",
+   "a": "H150684#1",
+   "b": "P1",
+   "kind": "fastens",
+   "step": 9,
+   "verb": "place",
+   "assign": "inferred-nearest-join",
+   "src": "api + unpaired count",
+   "color": "#8e44ad",
+   "label": "place ×2 · 추정(단계 8 결합)"
+  },
+  {
+   "id": "F:H150684#2-P1",
+   "a": "H150684#2",
+   "b": "P1",
+   "kind": "fastens",
+   "step": 9,
+   "verb": "place",
+   "assign": "inferred-nearest-join",
+   "src": "api + unpaired count",
+   "color": "#8e44ad",
    "label": ""
   }
  ],
@@ -719,6 +937,7 @@
    "title": "표지 — FALHOLMEN",
    "info": {
     "제품명 (OCR)": "FALHOLMEN",
+    "종류 (API)": "chair (1.00)",
     "주 부품 (IKEA-Manual)": "7개 — 모두 분리된 상태 G0",
     "같은 모양 묶음": "A: P2 · P6"
    },
@@ -758,8 +977,7 @@
    "label": "안내",
    "title": "안내 — 공구 · 주의 픽토그램",
    "info": {
-    "공구 · 2인 작업 · 바닥 보호": "Decisions API 단계 (키 만료로 대기)",
-    "영역": "p.2 상단"
+    "API가 본 것 (p ≥ 0.7)": "tool_flat_screwdriver 0.99 · contact_store 0.95"
    },
    "add_nodes": [],
    "add_edges": [],
@@ -773,15 +991,15 @@
   {
    "page": 2,
    "region": [
-    36.5,
+    36.2,
     401.7,
     541.3,
     774.4
    ],
    "label": "부품표",
-   "title": "부품표 — 하드웨어 9종 (OCR)",
+   "title": "부품표 — 하드웨어 9종",
    "info": {
-    "항목": "[1] 128833 ×2 dowel · [2] 150685 ×2 washer · [3] 150684 ×2 spacer · [4] 117853 ×4 barrel_nut · [5] 117794 ×6 bolt · [6] 105089 ×2 bolt · [7] 119459 ×2 bolt · [8] 124404 ×2 sleeve_nut · [9] 100001 ×2 allen_key",
+    "항목 (품번 · 수량: OCR / 종류: API)": "[1] 128833 ×2 dowel 0.81 · [2] 150685 ×2 washer 0.87 · [3] 150684 ×2 spacer 0.69 · [4] 117853 ×4 barrel_nut 0.86 · [5] 117794 ×6 bolt 0.96 · [6] 105089 ×2 bolt 0.94 · [7] 119459 ×2 bolt 0.74 · [8] 124404 ×2 sleeve_nut 0.49 · [9] 100001 ×2 allen_key 0.99",
     "주 부품": "부품표에 없음 (단계 그림에만 등장)"
    },
    "add_nodes": [
@@ -879,9 +1097,9 @@
     {
      "n": 5,
      "bbox": [
-      36.5,
+      36.2,
       571.3,
-      88.7,
+      88.4,
       774.0
      ],
      "color": "#c9a227"
@@ -943,10 +1161,12 @@
    "label": "단계 1",
    "title": "단계 1 — p.3",
    "info": {
-    "동작 (임시 라벨)": "insert(끼우기)",
-    "콜아웃 (OCR)": "128833×2",
+    "동작 (API)": "insert(끼우기) 0.96",
+    "대표 동작": "insert (끼우기)",
+    "사용 하드웨어": "128833×2 [callout]",
     "주 부품 결합 (IKEA-Manual)": "P0–P3",
-    "공구": "없음"
+    "공구": "없음",
+    "단계 번호 확인 (API)": "인쇄된 번호 1 (p 1.00) 일치"
    },
    "add_nodes": [],
    "add_edges": [
@@ -995,11 +1215,12 @@
    "label": "단계 2",
    "title": "단계 2 — p.3",
    "info": {
-    "동작 (임시 라벨)": "insert(끼우기)",
-    "콜아웃 (OCR)": "없음",
+    "동작 (API)": "slide(밀어 넣기) 0.89 · press(누르기) 0.86 · tighten(다시 조이기) 0.74",
+    "대표 동작": "slide (밀어 넣기)",
+    "사용 하드웨어": "없음",
     "주 부품 결합 (IKEA-Manual)": "P0–P5 · P3–P5",
     "공구": "없음",
-    "메모 (임시 라벨)": "rail pressed into the slot by hand"
+    "단계 번호 확인 (API)": "인쇄된 번호 2 (p 1.00) 일치"
    },
    "add_nodes": [],
    "add_edges": [
@@ -1016,7 +1237,9 @@
    "tools_now": [],
    "callout_marks": [],
    "verbs": [
-    "insert"
+    "slide",
+    "press",
+    "tighten"
    ]
   },
   {
@@ -1030,13 +1253,18 @@
    "label": "단계 3",
    "title": "단계 3 — p.4",
    "info": {
-    "동작 (임시 라벨)": "screw(나사 조이기)",
-    "콜아웃 (OCR)": "117794×1",
-    "주 부품 결합 (IKEA-Manual)": "없음 (하드웨어만 쓰는 단계)",
-    "공구": "없음"
+    "동작 (API)": "screw(나사 조이기) 0.65 · press(누르기) 0.54",
+    "대표 동작": "screw (나사 조이기)",
+    "사용 하드웨어": "117794×1 [callout]",
+    "주 부품 결합 (IKEA-Manual)": "정답 결합 없음 → 하드웨어는 가장 가까운 결합(단계 4)의 중심 부품에 추정 연결",
+    "공구": "없음",
+    "단계 번호 확인 (API)": "인쇄된 번호 3 (p 1.00) 일치",
+    "X 표시": "있음 — 잘못된 방법·부품을 지운 그림 (1.00)"
    },
    "add_nodes": [],
-   "add_edges": [],
+   "add_edges": [
+    "F:H117794#1-P4"
+   ],
    "status": {
     "H117794#1": "used"
    },
@@ -1059,7 +1287,8 @@
     }
    ],
    "verbs": [
-    "screw"
+    "screw",
+    "press"
    ]
   },
   {
@@ -1073,26 +1302,32 @@
    "label": "단계 4",
    "title": "단계 4 — p.5",
    "info": {
-    "동작 (임시 라벨)": "insert(끼우기) · screw(나사 조이기)",
-    "콜아웃 (OCR)": "117853×1",
+    "동작 (API)": "screw(나사 조이기) 0.96",
+    "대표 동작": "screw (나사 조이기)",
+    "사용 하드웨어": "117853×1 [callout] · 117794×1 [api (qty 1 assumed)]",
     "주 부품 결합 (IKEA-Manual)": "P3–P4 · P4–P5",
-    "공구": "없음"
+    "공구": "없음",
+    "단계 번호 확인 (API)": "인쇄된 번호 4 (p 1.00) 일치",
+    "X 표시": "있음 — 잘못된 방법·부품을 지운 그림 (1.00)"
    },
    "add_nodes": [],
    "add_edges": [
     "E:P3-P4",
     "E:P4-P5",
-    "F:H117853#1-P4"
+    "F:H117853#1-P4",
+    "F:H117794#2-P4"
    ],
    "status": {
     "P3": "joined",
     "P4": "joined",
     "P5": "joined",
-    "H117853#1": "used"
+    "H117853#1": "used",
+    "H117794#2": "used"
    },
    "marks": [],
    "used_now": {
-    "117853": 1
+    "117853": 1,
+    "117794": 1
    },
    "tools_now": [],
    "callout_marks": [
@@ -1109,7 +1344,6 @@
     }
    ],
    "verbs": [
-    "insert",
     "screw"
    ]
   },
@@ -1124,19 +1358,27 @@
    "label": "단계 5",
    "title": "단계 5 — p.6",
    "info": {
-    "동작 (임시 라벨)": "rotate_assembly(뒤집기·돌리기) · insert(끼우기) · screw(나사 조이기)",
-    "콜아웃 (OCR)": "117853×1",
-    "주 부품 결합 (IKEA-Manual)": "없음 (하드웨어만 쓰는 단계)",
-    "공구": "없음"
+    "동작 (API)": "rotate_assembly(뒤집기·돌리기) 0.96 · screw(나사 조이기) 0.81",
+    "대표 동작": "screw (나사 조이기)",
+    "사용 하드웨어": "117853×1 [callout] · 117794×1 [api (qty 1 assumed)]",
+    "주 부품 결합 (IKEA-Manual)": "정답 결합 없음 → 하드웨어는 가장 가까운 결합(단계 4)의 중심 부품에 추정 연결",
+    "공구": "없음",
+    "단계 번호 확인 (API)": "인쇄된 번호 5 (p 1.00) 일치",
+    "X 표시": "있음 — 잘못된 방법·부품을 지운 그림 (1.00)"
    },
    "add_nodes": [],
-   "add_edges": [],
+   "add_edges": [
+    "F:H117853#2-P4",
+    "F:H117794#3-P4"
+   ],
    "status": {
-    "H117853#2": "used"
+    "H117853#2": "used",
+    "H117794#3": "used"
    },
    "marks": [],
    "used_now": {
-    "117853": 1
+    "117853": 1,
+    "117794": 1
    },
    "tools_now": [],
    "callout_marks": [
@@ -1154,7 +1396,6 @@
    ],
    "verbs": [
     "rotate_assembly",
-    "insert",
     "screw"
    ]
   },
@@ -1169,15 +1410,20 @@
    "label": "단계 6",
    "title": "단계 6 — p.7",
    "info": {
-    "동작 (임시 라벨)": "screw(나사 조이기)",
-    "콜아웃 (OCR)": "117794×1",
-    "주 부품 결합 (IKEA-Manual)": "없음 (하드웨어만 쓰는 단계)",
-    "공구": "없음"
+    "동작 (API)": "screw(나사 조이기) 0.96",
+    "대표 동작": "screw (나사 조이기)",
+    "사용 하드웨어": "117794×1 [callout]",
+    "주 부품 결합 (IKEA-Manual)": "정답 결합 없음 → 하드웨어는 가장 가까운 결합(단계 7)의 중심 부품에 추정 연결",
+    "공구": "없음",
+    "단계 번호 확인 (API)": "인쇄된 번호 6 (p 1.00) 일치",
+    "X 표시": "있음 — 잘못된 방법·부품을 지운 그림 (1.00)"
    },
    "add_nodes": [],
-   "add_edges": [],
+   "add_edges": [
+    "F:H117794#4-P0"
+   ],
    "status": {
-    "H117794#2": "used"
+    "H117794#4": "used"
    },
    "marks": [],
    "used_now": {
@@ -1212,25 +1458,42 @@
    "label": "단계 7",
    "title": "단계 7 — p.8",
    "info": {
-    "동작 (임시 라벨)": "screw(나사 조이기)",
-    "콜아웃 (OCR)": "품번?×2",
+    "동작 (API)": "screw(나사 조이기) 0.99 · press(누르기) 0.87",
+    "대표 동작": "screw (나사 조이기)",
+    "사용 하드웨어": "119459×2 [api + unpaired count] · 124404×2 [api + unpaired count]",
     "주 부품 결합 (IKEA-Manual)": "P0–P2 · P0–P6",
     "공구": "100001 (allen_key)",
-    "메모 (임시 라벨)": "armrests: bolt 119459 + sleeve nut 124404"
+    "단계 번호 확인 (API)": "인쇄된 번호 7 (p 1.00) 일치",
+    "X 표시": "있음 — 잘못된 방법·부품을 지운 그림 (0.98)"
    },
    "add_nodes": [],
    "add_edges": [
     "E:P0-P2",
-    "E:P0-P6"
+    "E:P0-P6",
+    "F:H119459#1-P0",
+    "F:H119459#1-P2",
+    "F:H119459#2-P0",
+    "F:H119459#2-P6",
+    "F:H124404#1-P0",
+    "F:H124404#1-P2",
+    "F:H124404#2-P0",
+    "F:H124404#2-P6"
    ],
    "status": {
     "P0": "joined",
     "P2": "joined",
     "P6": "joined",
+    "H119459#1": "used",
+    "H119459#2": "used",
+    "H124404#1": "used",
+    "H124404#2": "used",
     "T100001": "used"
    },
    "marks": [],
-   "used_now": {},
+   "used_now": {
+    "119459": 2,
+    "124404": 2
+   },
    "tools_now": [
     "100001"
    ],
@@ -1248,7 +1511,8 @@
     }
    ],
    "verbs": [
-    "screw"
+    "screw",
+    "press"
    ]
   },
   {
@@ -1262,10 +1526,13 @@
    "label": "단계 8",
    "title": "단계 8 — p.9",
    "info": {
-    "동작 (임시 라벨)": "insert(끼우기) · screw(나사 조이기)",
-    "콜아웃 (OCR)": "105089×2",
+    "동작 (API)": "screw(나사 조이기) 0.95",
+    "대표 동작": "screw (나사 조이기)",
+    "사용 하드웨어": "105089×2 [callout] · 117853×1 [api (qty 1 assumed)]",
     "주 부품 결합 (IKEA-Manual)": "P0–P1 · P1–P3 · P1–P4",
-    "공구": "없음"
+    "공구": "100001 (allen_key)",
+    "단계 번호 확인 (API)": "인쇄된 번호 8 (p 1.00) 일치",
+    "X 표시": "있음 — 잘못된 방법·부품을 지운 그림 (0.99)"
    },
    "add_nodes": [],
    "add_edges": [
@@ -1273,7 +1540,8 @@
     "E:P1-P3",
     "E:P1-P4",
     "F:H105089#1-P1",
-    "F:H105089#2-P1"
+    "F:H105089#2-P1",
+    "F:H117853#3-P1"
    ],
    "status": {
     "P0": "joined",
@@ -1281,13 +1549,18 @@
     "P3": "joined",
     "P4": "joined",
     "H105089#1": "used",
-    "H105089#2": "used"
+    "H105089#2": "used",
+    "H117853#3": "used",
+    "T100001": "used"
    },
    "marks": [],
    "used_now": {
-    "105089": 2
+    "105089": 2,
+    "117853": 1
    },
-   "tools_now": [],
+   "tools_now": [
+    "100001"
+   ],
    "callout_marks": [
     {
      "bbox": [
@@ -1302,7 +1575,6 @@
     }
    ],
    "verbs": [
-    "insert",
     "screw"
    ]
   },
@@ -1317,18 +1589,32 @@
    "label": "단계 9",
    "title": "단계 9 — p.10",
    "info": {
-    "동작 (임시 라벨)": "screw(나사 조이기)",
-    "콜아웃 (OCR)": "품번?×2",
-    "주 부품 결합 (IKEA-Manual)": "없음 (하드웨어만 쓰는 단계)",
-    "공구": "100001 (allen_key)"
+    "동작 (API)": "screw(나사 조이기) 0.97",
+    "대표 동작": "screw (나사 조이기)",
+    "사용 하드웨어": "117794×2 [api + unpaired count] · 150684×2 [api + unpaired count]",
+    "주 부품 결합 (IKEA-Manual)": "정답 결합 없음 → 하드웨어는 가장 가까운 결합(단계 8)의 중심 부품에 추정 연결",
+    "공구": "100001 (allen_key)",
+    "단계 번호 확인 (API)": "인쇄된 번호 9 (p 1.00) 일치"
    },
    "add_nodes": [],
-   "add_edges": [],
+   "add_edges": [
+    "F:H117794#5-P1",
+    "F:H117794#6-P1",
+    "F:H150684#1-P1",
+    "F:H150684#2-P1"
+   ],
    "status": {
+    "H117794#5": "used",
+    "H117794#6": "used",
+    "H150684#1": "used",
+    "H150684#2": "used",
     "T100001": "used"
    },
    "marks": [],
-   "used_now": {},
+   "used_now": {
+    "117794": 2,
+    "150684": 2
+   },
    "tools_now": [
     "100001"
    ],
@@ -1360,10 +1646,12 @@
    "label": "단계 10",
    "title": "단계 10 — p.10",
    "info": {
-    "동작 (임시 라벨)": "tighten(다시 조이기)",
-    "콜아웃 (OCR)": "없음",
-    "주 부품 결합 (IKEA-Manual)": "없음 (하드웨어만 쓰는 단계)",
-    "공구": "100001 (allen_key)"
+    "동작 (API)": "lock(잠그기) 0.93 · tighten(다시 조이기) 0.88",
+    "대표 동작": "tighten (다시 조이기)",
+    "사용 하드웨어": "없음",
+    "주 부품 결합 (IKEA-Manual)": "없음",
+    "공구": "100001 (allen_key)",
+    "단계 번호 확인 (API)": "인쇄된 번호 10 (p 1.00) 일치"
    },
    "add_nodes": [],
    "add_edges": [],
@@ -1377,6 +1665,7 @@
    ],
    "callout_marks": [],
    "verbs": [
+    "lock",
     "tighten"
    ]
   }
@@ -1505,48 +1794,33 @@
    {
     "x": 152,
     "y": 470,
-    "text": "150684",
-    "color": "#8e44ad"
-   },
-   {
-    "x": 274,
-    "y": 470,
     "text": "117853",
     "color": "#2e8b57"
    },
    {
-    "x": 30,
-    "y": 504,
-    "text": "117794",
-    "color": "#c9a227"
-   },
-   {
-    "x": 236,
-    "y": 504,
-    "text": "119459",
-    "color": "#8d6e63"
-   },
-   {
-    "x": 358,
-    "y": 504,
-    "text": "124404",
-    "color": "#0096c7"
-   },
-   {
-    "x": 480,
-    "y": 504,
+    "x": 253,
+    "y": 470,
     "text": "100001",
     "color": "#455a64"
    }
   ]
  },
- "sg_height": 526,
+ "sg_height": 492,
  "sources": {
-  "parts + part-part edges": "IKEA-Manual GT (main_data.json)",
-  "hardware nodes, callouts, steps, regions": "manual.json (PDF + RapidOCR + rules)",
-  "hardware class, step verbs": "INTERIM manual labels: Claude read the rendered step pages on 2026-12-09 because the Decisions API key had expired. Replace with Decisions API answers (hardware class = R_inventory choice, step verbs = R_step predicates)."
+  "parts + part-part edges": "IKEA-Manual GT (main_data.json), aligned by mask overlap",
+  "hardware items, callouts, steps, regions": "PDF + RapidOCR + rules",
+  "hardware class, verbs, tools, per-step use": "Decisions API"
  },
- "labels_interim": true,
+ "labels_interim": false,
+ "api": {
+  "status": "ok",
+  "requests": 13,
+  "errors": [],
+  "api_wall_s": 1.5,
+  "latency_median_s": 1.34,
+  "input_tokens": 51442,
+  "total_s": 2.75
+ },
  "checks": {
   "n_steps": 10,
   "qty_balance": {
@@ -1559,15 +1833,15 @@
     2
    ],
    "150684": [
-    0,
+    2,
     2
    ],
    "117853": [
-    2,
+    3,
     4
    ],
    "117794": [
-    2,
+    6,
     6
    ],
    "105089": [
@@ -1575,11 +1849,11 @@
     2
    ],
    "119459": [
-    0,
+    2,
     2
    ],
    "124404": [
-    0,
+    2,
     2
    ],
    "100001": [
@@ -1588,13 +1862,53 @@
    ]
   },
   "unused_hardware": [
-   "150685",
-   "150684",
-   "119459",
-   "124404",
-   "100001"
+   "150685"
   ],
   "hardware_missing_qty": [],
-  "hardware_missing_code": []
+  "step_number_check": {
+   "api_read": [
+    [
+     1,
+     "1"
+    ],
+    [
+     2,
+     "2"
+    ],
+    [
+     3,
+     "3"
+    ],
+    [
+     4,
+     "4"
+    ],
+    [
+     5,
+     "5"
+    ],
+    [
+     6,
+     "6"
+    ],
+    [
+     7,
+     "7"
+    ],
+    [
+     8,
+     "8"
+    ],
+    [
+     9,
+     "9"
+    ],
+    [
+     10,
+     "10"
+    ]
+   ],
+   "mismatch": []
+  }
  }
 }

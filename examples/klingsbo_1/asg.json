@@ -1,5 +1,5 @@
 {
- "schema": "asg-frames.v1",
+ "schema": "asg-frames.v2",
  "id": "klingsbo_1",
  "category": "Table",
  "title": "KLINGSBO",
@@ -16,12 +16,30 @@
  "inventory": [
   {
    "mark": 1,
+   "code": "100092",
+   "qty": 1,
+   "class": "allen_key",
+   "class_p": 0.995,
+   "tool": true,
+   "verb": null,
+   "color": "#455a64",
+   "page": 2,
+   "bbox": [
+    162.8,
+    416.9,
+    282.8,
+    561.3
+   ]
+  },
+  {
+   "mark": 2,
    "code": "118597",
    "qty": 8,
    "class": "screw",
+   "class_p": 0.37,
    "tool": false,
    "verb": "screw",
-   "color": "#2a9d8f",
+   "color": "#e63946",
    "page": 2,
    "bbox": [
     31.1,
@@ -31,34 +49,19 @@
    ]
   },
   {
-   "mark": 2,
+   "mark": 3,
    "code": "118577",
    "qty": 4,
-   "class": "screw",
+   "class": "bolt",
+   "class_p": 0.475,
    "tool": false,
    "verb": "screw",
-   "color": "#e63946",
+   "color": "#8e44ad",
    "page": 2,
    "bbox": [
-    97.1,
+    96.6,
     475.9,
-    142.2,
-    561.3
-   ]
-  },
-  {
-   "mark": 3,
-   "code": "100092",
-   "qty": 1,
-   "class": "allen_key",
-   "tool": true,
-   "verb": null,
-   "color": "#455a64",
-   "page": 2,
-   "bbox": [
-    190.9,
-    501.8,
-    235.2,
+    141.7,
     561.3
    ]
   },
@@ -66,14 +69,15 @@
    "mark": 4,
    "code": "118578",
    "qty": 4,
-   "class": "pad",
+   "class": "other",
+   "class_p": 0.72,
    "tool": false,
-   "verb": "place",
+   "verb": null,
    "color": "#2e8b57",
    "page": 2,
    "bbox": [
-    345.8,
-    502.9,
+    270.2,
+    459.7,
     406.0,
     560.9
    ]
@@ -91,8 +95,8 @@
     "P1",
     "P4"
    ],
-   "x": 50.0,
-   "y": 207.6
+   "x": 526.4,
+   "y": 75.9
   },
   {
    "id": "P1",
@@ -105,8 +109,8 @@
     "P1",
     "P4"
    ],
-   "x": 133.9,
-   "y": 390.1
+   "x": 550.0,
+   "y": 318.7
   },
   {
    "id": "P2",
@@ -115,8 +119,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 550.0,
-   "y": 262.4
+   "x": 66.1,
+   "y": 355.1
   },
   {
    "id": "P3",
@@ -125,8 +129,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 298.9,
-   "y": 226.4
+   "x": 310.5,
+   "y": 369.8
   },
   {
    "id": "P4",
@@ -139,8 +143,8 @@
     "P1",
     "P4"
    ],
-   "x": 472.2,
-   "y": 77.3
+   "x": 50.0,
+   "y": 112.5
   },
   {
    "id": "P5",
@@ -149,8 +153,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 249.9,
-   "y": 117.7
+   "x": 299.7,
+   "y": 225.7
   },
   {
    "id": "P6",
@@ -159,8 +163,21 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 354.0,
-   "y": 354.2
+   "x": 284.9,
+   "y": 57.4
+  },
+  {
+   "id": "T100092",
+   "kind": "tool",
+   "label": "100092",
+   "sub": "×1",
+   "mark": 1,
+   "color": "#455a64",
+   "class": "allen_key",
+   "code": "100092",
+   "x": 92,
+   "y": 466,
+   "lonely": true
   },
   {
    "id": "H118597#1",
@@ -168,11 +185,11 @@
    "label": "1",
    "code": "118597",
    "idx": 1,
-   "mark": 1,
-   "color": "#2a9d8f",
+   "mark": 2,
+   "color": "#e63946",
    "class": "screw",
-   "x": 166.5,
-   "y": 202.8
+   "x": 422.0,
+   "y": 222.5
   },
   {
    "id": "H118597#2",
@@ -180,11 +197,11 @@
    "label": "2",
    "code": "118597",
    "idx": 2,
-   "mark": 1,
-   "color": "#2a9d8f",
+   "mark": 2,
+   "color": "#e63946",
    "class": "screw",
-   "x": 162.4,
-   "y": 226.4
+   "x": 441.9,
+   "y": 234.5
   },
   {
    "id": "H118597#3",
@@ -192,11 +209,11 @@
    "label": "3",
    "code": "118597",
    "idx": 3,
-   "mark": 1,
-   "color": "#2a9d8f",
+   "mark": 2,
+   "color": "#e63946",
    "class": "screw",
-   "x": 204.4,
-   "y": 314.6
+   "x": 438.9,
+   "y": 353.6
   },
   {
    "id": "H118597#4",
@@ -204,11 +221,11 @@
    "label": "4",
    "code": "118597",
    "idx": 4,
-   "mark": 1,
-   "color": "#2a9d8f",
+   "mark": 2,
+   "color": "#e63946",
    "class": "screw",
-   "x": 228.8,
-   "y": 325.3
+   "x": 443.8,
+   "y": 380.3
   },
   {
    "id": "H118597#5",
@@ -216,11 +233,11 @@
    "label": "5",
    "code": "118597",
    "idx": 5,
-   "mark": 1,
-   "color": "#2a9d8f",
+   "mark": 2,
+   "color": "#e63946",
    "class": "screw",
-   "x": 428.0,
-   "y": 264.0
+   "x": 181.2,
+   "y": 372.8
   },
   {
    "id": "H118597#6",
@@ -228,11 +245,11 @@
    "label": "6",
    "code": "118597",
    "idx": 6,
-   "mark": 1,
-   "color": "#2a9d8f",
+   "mark": 2,
+   "color": "#e63946",
    "class": "screw",
-   "x": 438.9,
-   "y": 242.5
+   "x": 180.6,
+   "y": 400.0
   },
   {
    "id": "H118597#7",
@@ -240,11 +257,11 @@
    "label": "7",
    "code": "118597",
    "idx": 7,
-   "mark": 1,
-   "color": "#2a9d8f",
+   "mark": 2,
+   "color": "#e63946",
    "class": "screw",
-   "x": 402.1,
-   "y": 152.4
+   "x": 158.9,
+   "y": 256.0
   },
   {
    "id": "H118597#8",
@@ -252,11 +269,11 @@
    "label": "8",
    "code": "118597",
    "idx": 8,
-   "mark": 1,
-   "color": "#2a9d8f",
+   "mark": 2,
+   "color": "#e63946",
    "class": "screw",
-   "x": 380.6,
-   "y": 136.7
+   "x": 177.0,
+   "y": 241.3
   },
   {
    "id": "H118577#1",
@@ -264,11 +281,11 @@
    "label": "1",
    "code": "118577",
    "idx": 1,
-   "mark": 2,
-   "color": "#e63946",
-   "class": "screw",
-   "x": 193.5,
-   "y": 283.9
+   "mark": 3,
+   "color": "#8e44ad",
+   "class": "bolt",
+   "x": 413.1,
+   "y": 40.0
   },
   {
    "id": "H118577#2",
@@ -276,11 +293,11 @@
    "label": "2",
    "code": "118577",
    "idx": 2,
-   "mark": 2,
-   "color": "#e63946",
-   "class": "screw",
-   "x": 246.0,
-   "y": 400.0
+   "mark": 3,
+   "color": "#8e44ad",
+   "class": "bolt",
+   "x": 432.9,
+   "y": 174.6
   },
   {
    "id": "H118577#3",
@@ -288,11 +305,11 @@
    "label": "3",
    "code": "118577",
    "idx": 3,
-   "mark": 2,
-   "color": "#e63946",
-   "class": "screw",
-   "x": 471.8,
-   "y": 330.6
+   "mark": 3,
+   "color": "#8e44ad",
+   "class": "bolt",
+   "x": 158.1,
+   "y": 195.3
   },
   {
    "id": "H118577#4",
@@ -300,24 +317,11 @@
    "label": "4",
    "code": "118577",
    "idx": 4,
-   "mark": 2,
-   "color": "#e63946",
-   "class": "screw",
-   "x": 421.4,
-   "y": 213.7
-  },
-  {
-   "id": "T100092",
-   "kind": "tool",
-   "label": "100092",
-   "sub": "×1",
    "mark": 3,
-   "color": "#455a64",
-   "class": "allen_key",
-   "code": "100092",
-   "x": 92,
-   "y": 466,
-   "lonely": true
+   "color": "#8e44ad",
+   "class": "bolt",
+   "x": 155.8,
+   "y": 59.8
   },
   {
    "id": "H118578#1",
@@ -327,9 +331,9 @@
    "idx": 1,
    "mark": 4,
    "color": "#2e8b57",
-   "class": "pad",
-   "x": 240.6,
-   "y": 40.0
+   "class": "other",
+   "x": 344.2,
+   "y": 177.8
   },
   {
    "id": "H118578#2",
@@ -339,9 +343,9 @@
    "idx": 2,
    "mark": 4,
    "color": "#2e8b57",
-   "class": "pad",
-   "x": 196.4,
-   "y": 53.7
+   "class": "other",
+   "x": 247.4,
+   "y": 187.6
   },
   {
    "id": "H118578#3",
@@ -351,9 +355,9 @@
    "idx": 3,
    "mark": 4,
    "color": "#2e8b57",
-   "class": "pad",
-   "x": 286.2,
-   "y": 53.9
+   "class": "other",
+   "x": 305.8,
+   "y": 289.3
   },
   {
    "id": "H118578#4",
@@ -363,9 +367,9 @@
    "idx": 4,
    "mark": 4,
    "color": "#2e8b57",
-   "class": "pad",
-   "x": 172.6,
-   "y": 89.1
+   "class": "other",
+   "x": 292.5,
+   "y": 150.4
   }
  ],
  "edges": [
@@ -413,7 +417,8 @@
    "step": 1,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#e63946",
+   "src": "callout",
+   "color": "#8e44ad",
    "label": "screw ×4"
   },
   {
@@ -424,7 +429,8 @@
    "step": 1,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#e63946",
+   "src": "callout",
+   "color": "#8e44ad",
    "label": ""
   },
   {
@@ -435,7 +441,8 @@
    "step": 1,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#e63946",
+   "src": "callout",
+   "color": "#8e44ad",
    "label": ""
   },
   {
@@ -446,7 +453,8 @@
    "step": 1,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#e63946",
+   "src": "callout",
+   "color": "#8e44ad",
    "label": ""
   },
   {
@@ -457,7 +465,8 @@
    "step": 1,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#e63946",
+   "src": "callout",
+   "color": "#8e44ad",
    "label": ""
   },
   {
@@ -468,7 +477,8 @@
    "step": 1,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#e63946",
+   "src": "callout",
+   "color": "#8e44ad",
    "label": ""
   },
   {
@@ -479,7 +489,8 @@
    "step": 1,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#e63946",
+   "src": "callout",
+   "color": "#8e44ad",
    "label": ""
   },
   {
@@ -490,7 +501,8 @@
    "step": 1,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#e63946",
+   "src": "callout",
+   "color": "#8e44ad",
    "label": ""
   },
   {
@@ -537,7 +549,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": "screw ×8"
   },
   {
@@ -548,7 +561,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -559,7 +573,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -570,7 +585,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -581,7 +597,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -592,7 +609,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -603,7 +621,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -614,7 +633,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -625,7 +645,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -636,7 +657,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -647,7 +669,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -658,7 +681,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -669,7 +693,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -680,7 +705,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -691,7 +717,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -702,7 +729,8 @@
    "step": 2,
    "verb": "screw",
    "assign": "per-join",
-   "color": "#2a9d8f",
+   "src": "callout",
+   "color": "#e63946",
    "label": ""
   },
   {
@@ -756,10 +784,11 @@
    "b": "P5",
    "kind": "fastens",
    "step": 4,
-   "verb": "place",
+   "verb": null,
    "assign": "hub",
+   "src": "callout",
    "color": "#2e8b57",
-   "label": "place ×4"
+   "label": "×4"
   },
   {
    "id": "F:H118578#2-P5",
@@ -767,8 +796,9 @@
    "b": "P5",
    "kind": "fastens",
    "step": 4,
-   "verb": "place",
+   "verb": null,
    "assign": "hub",
+   "src": "callout",
    "color": "#2e8b57",
    "label": ""
   },
@@ -778,8 +808,9 @@
    "b": "P5",
    "kind": "fastens",
    "step": 4,
-   "verb": "place",
+   "verb": null,
    "assign": "hub",
+   "src": "callout",
    "color": "#2e8b57",
    "label": ""
   },
@@ -789,8 +820,9 @@
    "b": "P5",
    "kind": "fastens",
    "step": 4,
-   "verb": "place",
+   "verb": null,
    "assign": "hub",
+   "src": "callout",
    "color": "#2e8b57",
    "label": ""
   }
@@ -808,6 +840,7 @@
    "title": "표지 — KLINGSBO",
    "info": {
     "제품명 (OCR)": "KLINGSBO",
+    "종류 (API)": "table (1.00)",
     "주 부품 (IKEA-Manual)": "7개 — 모두 분리된 상태 G0",
     "같은 모양 묶음": "A: P0 · P1 · P4"
    },
@@ -842,13 +875,12 @@
     32.8,
     33.6,
     560.8,
-    470.8
+    393.1
    ],
    "label": "안내",
    "title": "안내 — 공구 · 주의 픽토그램",
    "info": {
-    "공구 · 2인 작업 · 바닥 보호": "Decisions API 단계 (키 만료로 대기)",
-    "영역": "p.2 상단"
+    "API가 본 것 (p ≥ 0.7)": "protect_floor 1.00 · contact_store 0.98"
    },
    "add_nodes": [],
    "add_edges": [],
@@ -863,14 +895,14 @@
    "page": 2,
    "region": [
     31.1,
-    475.9,
+    416.9,
     406.0,
     561.3
    ],
    "label": "부품표",
-   "title": "부품표 — 하드웨어 4종 (OCR)",
+   "title": "부품표 — 하드웨어 4종",
    "info": {
-    "항목": "[1] 118597 ×8 screw · [2] 118577 ×4 screw · [3] 100092 ×1 allen_key · [4] 118578 ×4 pad",
+    "항목 (품번 · 수량: OCR / 종류: API)": "[1] 100092 ×1 allen_key 0.99 · [2] 118597 ×8 screw 0.37 · [3] 118577 ×4 bolt 0.47 · [4] 118578 ×4 other 0.72",
     "주 부품": "부품표에 없음 (단계 그림에만 등장)"
    },
    "add_nodes": [
@@ -916,38 +948,38 @@
     {
      "n": 1,
      "bbox": [
-      31.1,
-      489.9,
-      81.9,
-      560.9
+      162.8,
+      416.9,
+      282.8,
+      561.3
      ],
-     "color": "#2a9d8f"
+     "color": "#455a64"
     },
     {
      "n": 2,
      "bbox": [
-      97.1,
-      475.9,
-      142.2,
-      561.3
+      31.1,
+      489.9,
+      81.9,
+      560.9
      ],
      "color": "#e63946"
     },
     {
      "n": 3,
      "bbox": [
-      190.9,
-      501.8,
-      235.2,
+      96.6,
+      475.9,
+      141.7,
       561.3
      ],
-     "color": "#455a64"
+     "color": "#8e44ad"
     },
     {
      "n": 4,
      "bbox": [
-      345.8,
-      502.9,
+      270.2,
+      459.7,
       406.0,
       560.9
      ],
@@ -970,11 +1002,13 @@
    "label": "단계 1",
    "title": "단계 1 — p.3",
    "info": {
-    "동작 (임시 라벨)": "screw(나사 조이기)",
-    "콜아웃 (OCR)": "118577×4",
+    "동작 (API)": "screw(나사 조이기) 0.94",
+    "대표 동작": "screw (나사 조이기)",
+    "사용 하드웨어": "118577×4 [callout]",
     "주 부품 결합 (IKEA-Manual)": "P0–P6 · P1–P6 · P2–P6 · P4–P6",
     "공구": "없음",
-    "메모 (임시 라벨)": "by hand; allen key crossed out"
+    "단계 번호 확인 (API)": "인쇄된 번호 1 (p 1.00) 일치",
+    "X 표시": "있음 — 잘못된 방법·부품을 지운 그림 (1.00)"
    },
    "add_nodes": [],
    "add_edges": [
@@ -1017,7 +1051,7 @@
      ],
      "code": "118577",
      "qty": 4,
-     "color": "#e63946"
+     "color": "#8e44ad"
     }
    ],
    "verbs": [
@@ -1035,10 +1069,12 @@
    "label": "단계 2",
    "title": "단계 2 — p.3",
    "info": {
-    "동작 (임시 라벨)": "rotate_assembly(뒤집기·돌리기) · screw(나사 조이기)",
-    "콜아웃 (OCR)": "118597×8",
+    "동작 (API)": "screw(나사 조이기) 0.95 · lock(잠그기) 0.80",
+    "대표 동작": "screw (나사 조이기)",
+    "사용 하드웨어": "118597×8 [callout]",
     "주 부품 결합 (IKEA-Manual)": "P0–P3 · P1–P3 · P2–P3 · P3–P4",
-    "공구": "100092 (allen_key)"
+    "공구": "100092 (allen_key)",
+    "단계 번호 확인 (API)": "인쇄된 번호 2 (p 1.00) 일치"
    },
    "add_nodes": [],
    "add_edges": [
@@ -1096,12 +1132,12 @@
      ],
      "code": "118597",
      "qty": 8,
-     "color": "#2a9d8f"
+     "color": "#e63946"
     }
    ],
    "verbs": [
-    "rotate_assembly",
-    "screw"
+    "screw",
+    "lock"
    ]
   },
   {
@@ -1115,10 +1151,12 @@
    "label": "단계 3",
    "title": "단계 3 — p.4",
    "info": {
-    "동작 (임시 라벨)": "tighten(다시 조이기)",
-    "콜아웃 (OCR)": "품번?×4",
-    "주 부품 결합 (IKEA-Manual)": "없음 (하드웨어만 쓰는 단계)",
-    "공구": "100092 (allen_key)"
+    "동작 (API)": "screw(나사 조이기) 0.97 · tighten(다시 조이기) 0.82",
+    "대표 동작": "tighten (다시 조이기)",
+    "사용 하드웨어": "없음",
+    "주 부품 결합 (IKEA-Manual)": "없음",
+    "공구": "100092 (allen_key)",
+    "단계 번호 확인 (API)": "인쇄된 번호 3 (p 1.00) 일치"
    },
    "add_nodes": [],
    "add_edges": [],
@@ -1144,6 +1182,7 @@
     }
    ],
    "verbs": [
+    "screw",
     "tighten"
    ]
   },
@@ -1158,11 +1197,12 @@
    "label": "단계 4",
    "title": "단계 4 — p.4",
    "info": {
-    "동작 (임시 라벨)": "place(올려놓기)",
-    "콜아웃 (OCR)": "118578×4",
+    "동작 (API)": "place(올려놓기) 0.95 · press(누르기) 0.89 · slide(밀어 넣기) 0.88",
+    "대표 동작": "place (올려놓기)",
+    "사용 하드웨어": "118578×4 [callout]",
     "주 부품 결합 (IKEA-Manual)": "P0–P5 · P1–P5 · P2–P5 · P3–P5 · P4–P5",
     "공구": "없음",
-    "메모 (임시 라벨)": "pads on the ring, glass top lowered on"
+    "단계 번호 확인 (API)": "인쇄된 번호 4 (p 1.00) 일치"
    },
    "add_nodes": [],
    "add_edges": [
@@ -1207,7 +1247,9 @@
     }
    ],
    "verbs": [
-    "place"
+    "place",
+    "press",
+    "slide"
    ]
   }
  ],
@@ -1320,14 +1362,27 @@
  },
  "sg_height": 492,
  "sources": {
-  "parts + part-part edges": "IKEA-Manual GT (main_data.json)",
-  "hardware nodes, callouts, steps, regions": "manual.json (PDF + RapidOCR + rules)",
-  "hardware class, step verbs": "INTERIM manual labels: Claude read the rendered step pages on 2026-12-09 because the Decisions API key had expired. Replace with Decisions API answers (hardware class = R_inventory choice, step verbs = R_step predicates)."
+  "parts + part-part edges": "IKEA-Manual GT (main_data.json), aligned by mask overlap",
+  "hardware items, callouts, steps, regions": "PDF + RapidOCR + rules",
+  "hardware class, verbs, tools, per-step use": "Decisions API"
  },
- "labels_interim": true,
+ "labels_interim": false,
+ "api": {
+  "status": "ok",
+  "requests": 7,
+  "errors": [],
+  "api_wall_s": 0.51,
+  "latency_median_s": 0.32,
+  "input_tokens": 19607,
+  "total_s": 1.4
+ },
  "checks": {
   "n_steps": 4,
   "qty_balance": {
+   "100092": [
+    0,
+    1
+   ],
    "118597": [
     8,
     8
@@ -1336,19 +1391,33 @@
     4,
     4
    ],
-   "100092": [
-    0,
-    1
-   ],
    "118578": [
     4,
     4
    ]
   },
-  "unused_hardware": [
-   "100092"
-  ],
+  "unused_hardware": [],
   "hardware_missing_qty": [],
-  "hardware_missing_code": []
+  "step_number_check": {
+   "api_read": [
+    [
+     1,
+     "1"
+    ],
+    [
+     2,
+     "2"
+    ],
+    [
+     3,
+     "3"
+    ],
+    [
+     4,
+     "4"
+    ]
+   ],
+   "mismatch": []
+  }
  }
 }

@@ -1,0 +1,86 @@
+[
+ {
+  "manual": "Chair/falholmen",
+  "pages": 12,
+  "steps": 10,
+  "time_s": {
+   "ocr_layout": 0.24,
+   "api_wall": 1.5,
+   "manual_total": 3.29,
+   "scene_graph": 0.28,
+   "total": 3.57
+  },
+  "api": {
+   "requests": 13,
+   "input_tokens": 51442,
+   "errors": 0,
+   "status": "ok"
+  },
+  "checks": {
+   "fastener_qty_balanced": "6/8",
+   "step_number_mismatch": [],
+   "gt_steps_aligned": "5/5"
+  },
+  "scene_graph": {
+   "nodes": 30,
+   "edges": 35,
+   "inferred_edges": 8
+  }
+ },
+ {
+  "manual": "Table/klingsbo_1",
+  "pages": 4,
+  "steps": 4,
+  "time_s": {
+   "ocr_layout": 0.07,
+   "api_wall": 0.51,
+   "manual_total": 1.52,
+   "scene_graph": 0.11,
+   "total": 1.63
+  },
+  "api": {
+   "requests": 7,
+   "input_tokens": 19607,
+   "errors": 0,
+   "status": "ok"
+  },
+  "checks": {
+   "fastener_qty_balanced": "3/3",
+   "step_number_mismatch": [],
+   "gt_steps_aligned": "3/3"
+  },
+  "scene_graph": {
+   "nodes": 24,
+   "edges": 41,
+   "inferred_edges": 0
+  }
+ },
+ {
+  "manual": "Shelf/pinnig",
+  "pages": 8,
+  "steps": 5,
+  "time_s": {
+   "ocr_layout": 0.17,
+   "api_wall": 0.4,
+   "manual_total": 1.65,
+   "scene_graph": 0.19,
+   "total": 1.84
+  },
+  "api": {
+   "requests": 8,
+   "input_tokens": 25172,
+   "errors": 0,
+   "status": "ok"
+  },
+  "checks": {
+   "fastener_qty_balanced": "2/2",
+   "step_number_mismatch": [],
+   "gt_steps_aligned": "4/4"
+  },
+  "scene_graph": {
+   "nodes": 25,
+   "edges": 36,
+   "inferred_edges": 0
+  }
+ }
+]
