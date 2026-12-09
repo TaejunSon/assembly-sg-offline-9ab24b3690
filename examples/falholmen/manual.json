@@ -90,9 +90,9 @@
    "qty": 4,
    "page": 2,
    "bbox": [
-    117.8,
+    118.0,
     460.0,
-    185.9,
+    186.1,
     528.1
    ],
    "ocr": {
@@ -201,7 +201,13 @@
    "callouts": [
     {
      "code": "128833",
-     "qty": 2
+     "qty": 2,
+     "box": [
+      306.0,
+      86.0,
+      391.7,
+      135.4
+     ]
     }
    ],
    "mentioned_codes": [],
@@ -250,7 +256,13 @@
    "callouts": [
     {
      "code": "117794",
-     "qty": 1
+     "qty": 1,
+     "box": [
+      130.7,
+      183.6,
+      205.6,
+      223.2
+     ]
     }
    ],
    "mentioned_codes": [
@@ -280,7 +292,13 @@
    "callouts": [
     {
      "code": "117853",
-     "qty": 1
+     "qty": 1,
+     "box": [
+      240.1,
+      518.0,
+      288.4,
+      559.8
+     ]
     }
    ],
    "mentioned_codes": [
@@ -311,7 +329,13 @@
    "callouts": [
     {
      "code": "117853",
-     "qty": 1
+     "qty": 1,
+     "box": [
+      229.7,
+      536.4,
+      321.1,
+      592.6
+     ]
     }
    ],
    "mentioned_codes": [
@@ -342,7 +366,13 @@
    "callouts": [
     {
      "code": "117794",
-     "qty": 1
+     "qty": 1,
+     "box": [
+      161.6,
+      495.4,
+      196.2,
+      582.8
+     ]
     }
    ],
    "mentioned_codes": [
@@ -372,7 +402,13 @@
    "callouts": [
     {
      "code": null,
-     "qty": 2
+     "qty": 2,
+     "box": [
+      174.2,
+      482.0,
+      200.5,
+      500.0
+     ]
     }
    ],
    "mentioned_codes": [
@@ -406,7 +442,13 @@
    "callouts": [
     {
      "code": "105089",
-     "qty": 2
+     "qty": 2,
+     "box": [
+      373.0,
+      269.3,
+      448.9,
+      327.6
+     ]
     }
    ],
    "mentioned_codes": [
@@ -432,12 +474,18 @@
     12,
     38.8,
     583.3,
-    813.9
+    515.4
    ],
    "callouts": [
     {
      "code": null,
-     "qty": 2
+     "qty": 2,
+     "box": [
+      133.2,
+      288.7,
+      154.8,
+      306.4
+     ]
     }
    ],
    "mentioned_codes": [
@@ -449,10 +497,34 @@
    "tools": null,
    "flags": null,
    "no_api": null
+  },
+  {
+   "no": 10,
+   "page": 10,
+   "anchor_bbox": [
+    44.6,
+    523.4,
+    78.5,
+    546.5
+   ],
+   "bbox": [
+    12,
+    515.4,
+    583.3,
+    813.9
+   ],
+   "callouts": [],
+   "mentioned_codes": [
+    "100001"
+   ],
+   "verbs": null,
+   "tools": null,
+   "flags": null,
+   "no_api": null
   }
  ],
  "checks": {
-  "n_steps": 9,
+  "n_steps": 10,
   "qty_balance": {
    "128833": [
     2,

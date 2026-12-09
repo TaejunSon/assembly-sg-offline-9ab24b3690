@@ -1,0 +1,34 @@
+{
+ "_source": "INTERIM manual labels: Claude read the rendered step pages on 2026-12-09 because the Decisions API key had expired. Replace with Decisions API answers (hardware class = R_inventory choice, step verbs = R_step predicates).",
+ "_verb_of_class": {"screw": "screw", "bolt": "screw", "dowel": "insert", "barrel_nut": "insert", "sleeve_nut": "insert",
+                    "washer": "place", "spacer": "place", "pad": "place", "allen_key": null},
+ "falholmen": {
+  "hardware_class": {"128833": "dowel", "150685": "washer", "150684": "spacer", "117853": "barrel_nut", "117794": "bolt",
+                     "105089": "bolt", "119459": "bolt", "124404": "sleeve_nut", "100001": "allen_key"},
+  "steps": {"1": {"main": "insert", "verbs": ["insert"]},
+            "2": {"main": "insert", "verbs": ["insert"], "note": "rail pressed into the slot by hand"},
+            "3": {"main": "screw", "verbs": ["screw"]},
+            "4": {"main": "screw", "verbs": ["insert", "screw"]},
+            "5": {"main": "screw", "verbs": ["rotate_assembly", "insert", "screw"]},
+            "6": {"main": "screw", "verbs": ["screw"]},
+            "7": {"main": "screw", "verbs": ["screw"], "note": "armrests: bolt 119459 + sleeve nut 124404"},
+            "8": {"main": "screw", "verbs": ["insert", "screw"]},
+            "9": {"main": "screw", "verbs": ["screw"]},
+            "10": {"main": "tighten", "verbs": ["tighten"]}}
+ },
+ "klingsbo_1": {
+  "hardware_class": {"118597": "screw", "118577": "screw", "100092": "allen_key", "118578": "pad"},
+  "steps": {"1": {"main": "screw", "verbs": ["screw"], "note": "by hand; allen key crossed out"},
+            "2": {"main": "screw", "verbs": ["rotate_assembly", "screw"]},
+            "3": {"main": "tighten", "verbs": ["tighten"]},
+            "4": {"main": "place", "verbs": ["place"], "note": "pads on the ring, glass top lowered on"}}
+ },
+ "pinnig": {
+  "hardware_class": {"100193": "bolt", "110907": "screw", "100001": "allen_key", "100002": "allen_key"},
+  "steps": {"1": {"main": "screw", "verbs": ["screw"]},
+            "2": {"main": "screw", "verbs": ["screw"], "note": "do not fully tighten yet"},
+            "3": {"main": "screw", "verbs": ["rotate_assembly", "screw"]},
+            "4": {"main": "screw", "verbs": ["slide", "screw"]},
+            "5": {"main": "tighten", "verbs": ["rotate_assembly", "tighten"]}}
+ }
+}

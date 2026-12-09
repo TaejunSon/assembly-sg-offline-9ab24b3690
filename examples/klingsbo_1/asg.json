@@ -1,5 +1,5 @@
 {
- "schema": "asg-frames.v0",
+ "schema": "asg-frames.v1",
  "id": "klingsbo_1",
  "category": "Table",
  "title": "KLINGSBO",
@@ -13,6 +13,72 @@
   "3": "examples/klingsbo_1/p3.jpg",
   "4": "examples/klingsbo_1/p4.jpg"
  },
+ "inventory": [
+  {
+   "mark": 1,
+   "code": "118597",
+   "qty": 8,
+   "class": "screw",
+   "tool": false,
+   "verb": "screw",
+   "color": "#2a9d8f",
+   "page": 2,
+   "bbox": [
+    31.1,
+    489.9,
+    81.9,
+    560.9
+   ]
+  },
+  {
+   "mark": 2,
+   "code": "118577",
+   "qty": 4,
+   "class": "screw",
+   "tool": false,
+   "verb": "screw",
+   "color": "#e63946",
+   "page": 2,
+   "bbox": [
+    97.1,
+    475.9,
+    142.2,
+    561.3
+   ]
+  },
+  {
+   "mark": 3,
+   "code": "100092",
+   "qty": 1,
+   "class": "allen_key",
+   "tool": true,
+   "verb": null,
+   "color": "#455a64",
+   "page": 2,
+   "bbox": [
+    190.9,
+    501.8,
+    235.2,
+    561.3
+   ]
+  },
+  {
+   "mark": 4,
+   "code": "118578",
+   "qty": 4,
+   "class": "pad",
+   "tool": false,
+   "verb": "place",
+   "color": "#2e8b57",
+   "page": 2,
+   "bbox": [
+    345.8,
+    502.9,
+    406.0,
+    560.9
+   ]
+  }
+ ],
  "nodes": [
   {
    "id": "P0",
@@ -25,7 +91,7 @@
     "P1",
     "P4"
    ],
-   "x": 237.3,
+   "x": 238.6,
    "y": 212.0
   },
   {
@@ -39,7 +105,7 @@
     "P1",
     "P4"
    ],
-   "x": 382.8,
+   "x": 381.1,
    "y": 230.0
   },
   {
@@ -49,7 +115,7 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 413.7,
+   "x": 411.4,
    "y": 184.6
   },
   {
@@ -59,7 +125,7 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 321.6,
+   "x": 321.1,
    "y": 231.8
   },
   {
@@ -73,7 +139,7 @@
     "P1",
     "P4"
    ],
-   "x": 302.3,
+   "x": 302.2,
    "y": 116.2
   },
   {
@@ -83,7 +149,7 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 376.9,
+   "x": 375.4,
    "y": 150.0
   },
   {
@@ -93,7 +159,7 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 256.2,
+   "x": 257.1,
    "y": 159.5
   },
   {
@@ -102,7 +168,9 @@
    "label": "118597",
    "sub": "×8",
    "mark": 1,
-   "x": 311.9,
+   "color": "#2a9d8f",
+   "class": "screw",
+   "x": 311.6,
    "y": 390.0
   },
   {
@@ -111,15 +179,19 @@
    "label": "118577",
    "sub": "×4",
    "mark": 2,
-   "x": 55.0,
+   "color": "#e63946",
+   "class": "screw",
+   "x": 60.0,
    "y": 91.7
   },
   {
    "id": "H100092",
-   "kind": "hardware",
+   "kind": "tool",
    "label": "100092",
    "sub": "×1",
    "mark": 3,
+   "color": "#455a64",
+   "class": "allen_key",
    "x": 300,
    "y": 470,
    "lonely": true
@@ -130,7 +202,9 @@
    "label": "118578",
    "sub": "×4",
    "mark": 4,
-   "x": 545.0,
+   "color": "#2e8b57",
+   "class": "pad",
+   "x": 540.0,
    "y": 45.0
   }
  ],
@@ -140,28 +214,36 @@
    "a": "P0",
    "b": "P6",
    "kind": "joined",
-   "step": 1
+   "step": 1,
+   "verb": "screw",
+   "label": "screw · 단계 1"
   },
   {
    "id": "E:P1-P6",
    "a": "P1",
    "b": "P6",
    "kind": "joined",
-   "step": 1
+   "step": 1,
+   "verb": "screw",
+   "label": ""
   },
   {
    "id": "E:P2-P6",
    "a": "P2",
    "b": "P6",
    "kind": "joined",
-   "step": 1
+   "step": 1,
+   "verb": "screw",
+   "label": ""
   },
   {
    "id": "E:P4-P6",
    "a": "P4",
    "b": "P6",
    "kind": "joined",
-   "step": 1
+   "step": 1,
+   "verb": "screw",
+   "label": ""
   },
   {
    "id": "F:H118577-P6",
@@ -169,35 +251,46 @@
    "b": "P6",
    "kind": "fastens",
    "step": 1,
-   "qty": 4
+   "qty": 4,
+   "verb": "screw",
+   "label": "screw ×4",
+   "color": "#e63946"
   },
   {
    "id": "E:P0-P3",
    "a": "P0",
    "b": "P3",
    "kind": "joined",
-   "step": 2
+   "step": 2,
+   "verb": "screw",
+   "label": "screw · 단계 2"
   },
   {
    "id": "E:P1-P3",
    "a": "P1",
    "b": "P3",
    "kind": "joined",
-   "step": 2
+   "step": 2,
+   "verb": "screw",
+   "label": ""
   },
   {
    "id": "E:P2-P3",
    "a": "P2",
    "b": "P3",
    "kind": "joined",
-   "step": 2
+   "step": 2,
+   "verb": "screw",
+   "label": ""
   },
   {
    "id": "E:P3-P4",
    "a": "P3",
    "b": "P4",
    "kind": "joined",
-   "step": 2
+   "step": 2,
+   "verb": "screw",
+   "label": ""
   },
   {
    "id": "F:H118597-P3",
@@ -205,42 +298,55 @@
    "b": "P3",
    "kind": "fastens",
    "step": 2,
-   "qty": 8
+   "qty": 8,
+   "verb": "screw",
+   "label": "screw ×8",
+   "color": "#2a9d8f"
   },
   {
    "id": "E:P0-P5",
    "a": "P0",
    "b": "P5",
    "kind": "joined",
-   "step": 4
+   "step": 4,
+   "verb": "place",
+   "label": "place · 단계 4"
   },
   {
    "id": "E:P1-P5",
    "a": "P1",
    "b": "P5",
    "kind": "joined",
-   "step": 4
+   "step": 4,
+   "verb": "place",
+   "label": ""
   },
   {
    "id": "E:P2-P5",
    "a": "P2",
    "b": "P5",
    "kind": "joined",
-   "step": 4
+   "step": 4,
+   "verb": "place",
+   "label": ""
   },
   {
    "id": "E:P3-P5",
    "a": "P3",
    "b": "P5",
    "kind": "joined",
-   "step": 4
+   "step": 4,
+   "verb": "place",
+   "label": ""
   },
   {
    "id": "E:P4-P5",
    "a": "P4",
    "b": "P5",
    "kind": "joined",
-   "step": 4
+   "step": 4,
+   "verb": "place",
+   "label": ""
   },
   {
    "id": "F:H118578-P5",
@@ -248,7 +354,10 @@
    "b": "P5",
    "kind": "fastens",
    "step": 4,
-   "qty": 4
+   "qty": 4,
+   "verb": "place",
+   "label": "place ×4",
+   "color": "#2e8b57"
   }
  ],
  "frames": [
@@ -286,7 +395,11 @@
     "P5": "loose",
     "P6": "loose"
    },
-   "marks": []
+   "marks": [],
+   "used_now": {},
+   "tools_now": [],
+   "callout_marks": [],
+   "verbs": []
   },
   {
    "page": 2,
@@ -305,7 +418,11 @@
    "add_nodes": [],
    "add_edges": [],
    "status": {},
-   "marks": []
+   "marks": [],
+   "used_now": {},
+   "tools_now": [],
+   "callout_marks": [],
+   "verbs": []
   },
   {
    "page": 2,
@@ -318,7 +435,7 @@
    "label": "부품표",
    "title": "부품표 — 하드웨어 4종 (OCR)",
    "info": {
-    "항목": "[1] 118597 ×8 · [2] 118577 ×4 · [3] 100092 ×1 · [4] 118578 ×4",
+    "항목": "[1] 118597 ×8 screw · [2] 118577 ×4 screw · [3] 100092 ×1 allen_key · [4] 118578 ×4 pad",
     "주 부품": "부품표에 없음 (단계 그림에만 등장)"
    },
    "add_nodes": [
@@ -342,16 +459,18 @@
       489.9,
       81.9,
       560.9
-     ]
+     ],
+     "color": "#2a9d8f"
     },
     {
      "n": 2,
      "bbox": [
-      70.0,
+      97.1,
       475.9,
-      141.7,
+      142.2,
       561.3
-     ]
+     ],
+     "color": "#e63946"
     },
     {
      "n": 3,
@@ -360,7 +479,8 @@
       501.8,
       235.2,
       561.3
-     ]
+     ],
+     "color": "#455a64"
     },
     {
      "n": 4,
@@ -369,9 +489,14 @@
       502.9,
       406.0,
       560.9
-     ]
+     ],
+     "color": "#2e8b57"
     }
-   ]
+   ],
+   "used_now": {},
+   "tools_now": [],
+   "callout_marks": [],
+   "verbs": []
   },
   {
    "page": 3,
@@ -384,10 +509,11 @@
    "label": "단계 1",
    "title": "단계 1 — p.3",
    "info": {
+    "동작 (임시 라벨)": "screw(나사 조이기)",
     "콜아웃 (OCR)": "118577×4",
     "주 부품 결합 (IKEA-Manual)": "P0–P6 · P1–P6 · P2–P6 · P4–P6",
-    "동작 · 공구": "Decisions API 단계 (키 만료로 대기)",
-    "수량 없이 보인 품번": "118597"
+    "공구": "없음",
+    "메모 (임시 라벨)": "by hand; allen key crossed out"
    },
    "add_nodes": [],
    "add_edges": [
@@ -405,7 +531,27 @@
     "P4": "joined",
     "H118577": "used"
    },
-   "marks": []
+   "marks": [],
+   "used_now": {
+    "118577": 4
+   },
+   "tools_now": [],
+   "callout_marks": [
+    {
+     "bbox": [
+      398.2,
+      67.0,
+      460.1,
+      157.0
+     ],
+     "code": "118577",
+     "qty": 4,
+     "color": "#e63946"
+    }
+   ],
+   "verbs": [
+    "screw"
+   ]
   },
   {
    "page": 3,
@@ -418,10 +564,10 @@
    "label": "단계 2",
    "title": "단계 2 — p.3",
    "info": {
+    "동작 (임시 라벨)": "rotate_assembly(뒤집기·돌리기) · screw(나사 조이기)",
     "콜아웃 (OCR)": "118597×8",
     "주 부품 결합 (IKEA-Manual)": "P0–P3 · P1–P3 · P2–P3 · P3–P4",
-    "동작 · 공구": "Decisions API 단계 (키 만료로 대기)",
-    "수량 없이 보인 품번": "100092"
+    "공구": "100092 (allen_key)"
    },
    "add_nodes": [],
    "add_edges": [
@@ -437,9 +583,33 @@
     "P1": "joined",
     "P2": "joined",
     "P4": "joined",
-    "H118597": "used"
+    "H118597": "used",
+    "H100092": "used"
    },
-   "marks": []
+   "marks": [],
+   "used_now": {
+    "118597": 8
+   },
+   "tools_now": [
+    "100092"
+   ],
+   "callout_marks": [
+    {
+     "bbox": [
+      106.9,
+      602.3,
+      188.3,
+      631.4
+     ],
+     "code": "118597",
+     "qty": 8,
+     "color": "#2a9d8f"
+    }
+   ],
+   "verbs": [
+    "rotate_assembly",
+    "screw"
+   ]
   },
   {
    "page": 4,
@@ -452,15 +622,37 @@
    "label": "단계 3",
    "title": "단계 3 — p.4",
    "info": {
+    "동작 (임시 라벨)": "tighten(다시 조이기)",
     "콜아웃 (OCR)": "품번?×4",
     "주 부품 결합 (IKEA-Manual)": "없음 (하드웨어만 쓰는 단계)",
-    "동작 · 공구": "Decisions API 단계 (키 만료로 대기)",
-    "수량 없이 보인 품번": "100092"
+    "공구": "100092 (allen_key)"
    },
    "add_nodes": [],
    "add_edges": [],
-   "status": {},
-   "marks": []
+   "status": {
+    "H100092": "used"
+   },
+   "marks": [],
+   "used_now": {},
+   "tools_now": [
+    "100092"
+   ],
+   "callout_marks": [
+    {
+     "bbox": [
+      434.5,
+      229.7,
+      459.0,
+      250.6
+     ],
+     "code": null,
+     "qty": 4,
+     "color": "#9aa3b5"
+    }
+   ],
+   "verbs": [
+    "tighten"
+   ]
   },
   {
    "page": 4,
@@ -473,9 +665,11 @@
    "label": "단계 4",
    "title": "단계 4 — p.4",
    "info": {
+    "동작 (임시 라벨)": "place(올려놓기)",
     "콜아웃 (OCR)": "118578×4",
     "주 부품 결합 (IKEA-Manual)": "P0–P5 · P1–P5 · P2–P5 · P3–P5 · P4–P5",
-    "동작 · 공구": "Decisions API 단계 (키 만료로 대기)"
+    "공구": "없음",
+    "메모 (임시 라벨)": "pads on the ring, glass top lowered on"
    },
    "add_nodes": [],
    "add_edges": [
@@ -495,7 +689,27 @@
     "P4": "joined",
     "H118578": "used"
    },
-   "marks": []
+   "marks": [],
+   "used_now": {
+    "118578": 4
+   },
+   "tools_now": [],
+   "callout_marks": [
+    {
+     "bbox": [
+      36.4,
+      491.0,
+      106.6,
+      510.1
+     ],
+     "code": "118578",
+     "qty": 4,
+     "color": "#2e8b57"
+    }
+   ],
+   "verbs": [
+    "place"
+   ]
   }
  ],
  "alignment": [
@@ -597,8 +811,9 @@
  "sources": {
   "parts + part-part edges": "IKEA-Manual GT (main_data.json)",
   "hardware nodes, callouts, steps, regions": "manual.json (PDF + RapidOCR + rules)",
-  "verbs, tools, hardware class": "Decisions API — pending (key expired)"
+  "hardware class, step verbs": "INTERIM manual labels: Claude read the rendered step pages on 2026-12-09 because the Decisions API key had expired. Replace with Decisions API answers (hardware class = R_inventory choice, step verbs = R_step predicates)."
  },
+ "labels_interim": true,
  "checks": {
   "n_steps": 4,
   "qty_balance": {

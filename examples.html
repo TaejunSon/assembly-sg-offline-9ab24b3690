@@ -18,7 +18,8 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
 .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px}
 .ctrl button{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
 .ctrl button:disabled{background:#c5cbd8;cursor:default}
-#pos{min-width:220px;font-weight:700;color:var(--navy)}
+.ctrl label{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:4px;cursor:pointer}
+#pos{min-width:200px;font-weight:700;color:var(--navy)}
 #pos small{font-weight:400;color:var(--mut);margin-left:6px}
 .dots{display:flex;flex-wrap:wrap;gap:4px}
 .dots span{width:22px;height:22px;border-radius:6px;background:#e9edf5;color:#6d7689;font-size:10.5px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
@@ -29,11 +30,23 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
 .card h3{margin:0;padding:8px 12px;font-size:13px;color:var(--navy);background:var(--soft);border-bottom:1px solid var(--line)}
 #page{display:block;width:100%;height:auto;cursor:pointer}
 #sg{display:block;width:100%;height:auto;background:#fcfdff}
+.inv{border-top:1px solid var(--line);padding:8px 10px 10px}
+.inv .h{font-size:12px;color:var(--navy);font-weight:700;margin-bottom:6px}
+.inv .h span{font-weight:400;color:var(--mut)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{width:84px;border:2px solid #dfe3ec;border-radius:8px;background:#fff;overflow:hidden;opacity:.55;transition:all .25s}
+.tile svg{display:block;width:100%;height:58px;background:#fff}
+.tile .c{font-size:10px;line-height:1.35;padding:2px 5px 4px;color:#44506b}
+.tile .c b{font-size:10.5px}
+.tile.used{opacity:1}
+.tile.now{opacity:1;box-shadow:0 0 0 3px rgba(210,105,30,.35)}
+.tile .badge{display:inline-block;border-radius:4px;color:#fff;font-weight:700;padding:0 4px;font-size:9.5px}
 .legend{display:flex;flex-wrap:wrap;gap:12px;padding:8px 12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}
 .legend i{display:inline-block;vertical-align:middle;margin-right:5px}
 .info{padding:10px 12px 12px}
 .info .t{font-weight:700;color:var(--navy);font-size:14.5px;margin-bottom:6px}
 .info .delta{display:inline-block;background:#fdf2ea;color:var(--orange);border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px;margin-bottom:8px}
+.info .tmp{display:inline-block;background:#fff4d6;color:#8a6100;border-radius:6px;padding:2px 8px;font-size:11px;margin-left:6px}
 .info dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 12px}
 .info dt{color:var(--mut);font-size:12.5px}
 .info dd{margin:0;font-size:12.5px;word-break:break-word}
@@ -46,22 +59,28 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
 @keyframes pulse{0%{stroke-width:6;stroke-opacity:.9}100%{stroke-width:3;stroke-opacity:1}}
 .newedge{animation:draw .7s ease-out forwards}
 .newnode{animation:pulse .9s ease-out}
-@media(max-width:700px){.main{grid-template-columns:1fr}}@media(max-width:1000px){.hint{display:none}}
+.elab{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+@media(max-width:700px){.main{grid-template-columns:1fr}}
+@media(max-width:1000px){.hint{display:none}}
 </style>
 </head>
 <body>
 <div class="top"><b>예시</b><div class="tabs" id="tabs"></div><span class="hint">← → 키 · 스페이스 · 페이지 클릭으로 넘기기</span></div>
-<div class="ctrl"><button id="prev">◀ 이전</button><div id="pos"></div><button id="next">다음 ▶</button><div class="dots" id="dots"></div></div>
+<div class="ctrl"><button id="prev">◀ 이전</button><div id="pos"></div><button id="next">다음 ▶</button>
+  <div class="dots" id="dots"></div>
+  <label><input type="checkbox" id="alllab"/> 지난 엣지 라벨도 보기</label></div>
 <div class="main">
-  <div class="card"><h3 id="ptitle">설명서 페이지</h3><svg id="page" xmlns="http://www.w3.org/2000/svg"></svg></div>
-  <div class="card"><h3>Scene Graph — 노드(원) · 엣지(선)</h3>
+  <div class="card"><h3 id="ptitle">설명서 페이지</h3><svg id="page" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="inv"><div class="h">부품표 <span id="invh"></span></div><div class="tiles" id="tiles"></div></div>
+  </div>
+  <div class="card"><h3>Scene Graph — 노드(원) · 엣지(선) · 엣지 라벨 = 작업</h3>
     <svg id="sg" viewBox="0 0 600 510" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="legend">
       <span><i style="width:14px;height:14px;border-radius:50%;background:#eef3fd;border:2px solid #2f6fed"></i>주 부품 (결합됨)</span>
       <span><i style="width:14px;height:14px;border-radius:50%;background:#fff;border:2px dashed #9aa3b5"></i>아직 분리</span>
-      <span><i style="width:11px;height:11px;border-radius:50%;background:#eaf6ee;border:2px solid #2e8b57"></i>하드웨어 (사용됨)</span>
+      <span><i style="width:12px;height:12px;border-radius:50%;background:#e9f6f4;border:2px solid #2a9d8f"></i>하드웨어 — 색은 왼쪽 부품표 칸과 같음</span>
       <span><i style="width:22px;height:0;border-top:3px solid #1b2a4a"></i>부품–부품 결합</span>
-      <span><i style="width:22px;height:0;border-top:2px dashed #2e8b57"></i>하드웨어 체결</span>
+      <span><i style="width:22px;height:0;border-top:2px dashed #2a9d8f"></i>하드웨어 체결</span>
       <span><i style="width:22px;height:0;border-top:3px solid #d2691e"></i>이번에 생긴 것</span>
       <span><i style="width:13px;height:13px;border-radius:50%;border:1.2px solid #7b8396;font-size:8.5px;font-style:normal;text-align:center;line-height:12px">A</i>같은 모양 묶음</span>
     </div>
@@ -87,8 +106,11 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
     return e;
   };
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+  const tint = (hex, a) => {  // hex colour -> rgba tint
+    const n = parseInt(hex.slice(1), 16);
+    return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
+  };
 
-  // preload page images
   EX.forEach((ex) => Object.values(ex.pages).forEach((src) => { const i = new Image(); i.src = src; }));
 
   function tabs() {
@@ -103,14 +125,17 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
   }
 
   function stateAt(ex, k) {
-    const vis = new Set(), st = {}, edges = new Set();
+    const vis = new Set(), st = {}, edges = new Set(), used = {};
+    let invShown = false;
     for (let i = 0; i <= k; i++) {
       const f = ex.frames[i];
       f.add_nodes.forEach((n) => vis.add(n));
       f.add_edges.forEach((e) => edges.add(e));
       Object.assign(st, f.status);
+      for (const c in (f.used_now || {})) used[c] = (used[c] || 0) + f.used_now[c];
+      if (f.label === "부품표") invShown = true;
     }
-    return {vis, st, edges};
+    return {vis, st, edges, used, invShown};
   }
 
   function drawPage(ex, f) {
@@ -127,60 +152,112 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
       el("rect", {x: x0, y: Math.max(0, y0 - 18), width: lw, height: 18, rx: 4, fill: "#d2691e"}, svg);
       el("text", {x: x0 + 6, y: Math.max(13, y0 - 5), fill: "#fff", "font-size": 12, "font-weight": 700}, svg, f.label);
     }
-    (f.marks || []).forEach((m) => {
-      const [x0, y0, x1, y1] = m.bbox;
-      el("rect", {x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 3, fill: "none", stroke: "#2f6fed", "stroke-width": 1.6}, svg);
-      el("rect", {x: x0, y: y0, width: 17, height: 13, fill: "#2f6fed"}, svg);
+    (f.marks || []).forEach((m) => {  // inventory items, in their colour
+      const [x0, y0, x1, y1] = m.bbox, col = m.color || "#2f6fed";
+      el("rect", {x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 3, fill: tint(col, 0.10), stroke: col, "stroke-width": 1.8}, svg);
+      el("rect", {x: x0, y: y0, width: 17, height: 13, fill: col}, svg);
       el("text", {x: x0 + 8.5, y: y0 + 10, fill: "#fff", "font-size": 9.5, "font-weight": 700, "text-anchor": "middle"}, svg, m.n);
+    });
+    (f.callout_marks || []).forEach((m) => {  // where this step's hardware callout is printed
+      if (!m.bbox) return;
+      const [x0, y0, x1, y1] = m.bbox, col = m.color, p = 4;
+      el("rect", {x: x0 - p, y: y0 - p, width: x1 - x0 + 2 * p, height: y1 - y0 + 2 * p, rx: 5,
+                  fill: tint(col, 0.15), stroke: col, "stroke-width": 2.4}, svg);
+      const tag = (m.code || "품번?") + " ×" + m.qty;
+      el("rect", {x: x0 - p, y: y1 + p, width: 9 + 6.3 * tag.length, height: 14, rx: 3, fill: col}, svg);
+      el("text", {x: x0 - p + 4, y: y1 + p + 10.5, fill: "#fff", "font-size": 10, "font-weight": 700}, svg, tag);
     });
     $("ptitle").textContent = ex.title + " · p." + f.page + " / " + ex.n_pages;
   }
 
+  function drawTiles(ex, k) {
+    const f = ex.frames[k], {used, invShown} = stateAt(ex, k);
+    const box = $("tiles"); box.innerHTML = "";
+    if (!invShown) { $("invh").textContent = "— 부품표 페이지에서 나타남"; return; }
+    $("invh").textContent = "— 이번 단계에서 쓰는 항목이 색으로 강조됨";
+    const [W, H] = ex.page_size;
+    ex.inventory.forEach((it) => {
+      const usedNow = (f.used_now || {})[it.code], toolNow = (f.tools_now || []).includes(it.code);
+      const u = used[it.code] || 0;
+      const d = document.createElement("div");
+      d.className = "tile" + ((usedNow || toolNow) ? " now used" : (u > 0 ? " used" : ""));
+      if (usedNow || toolNow) { d.style.borderColor = it.color; d.style.background = tint(it.color, 0.12); }
+      else if (u > 0) d.style.borderColor = tint(it.color, 0.55);
+      const [x0, y0, x1, y1] = it.bbox, pad = 3;
+      const s = document.createElementNS(NS, "svg");
+      s.setAttribute("viewBox", (x0 - pad) + " " + (y0 - pad) + " " + (x1 - x0 + 2 * pad) + " " + (y1 - y0 + 2 * pad));
+      s.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      const cid = "clip-" + ex.id + "-" + it.mark;  // clip to the item: "meet" would otherwise show the neighbours
+      const cp = el("clipPath", {id: cid}, el("defs", {}, s));
+      el("rect", {x: x0 - pad, y: y0 - pad, width: x1 - x0 + 2 * pad, height: y1 - y0 + 2 * pad}, cp);
+      el("image", {href: ex.pages[String(it.page)], x: 0, y: 0, width: W, height: H, "clip-path": "url(#" + cid + ")"}, s);
+      d.appendChild(s);
+      const c = document.createElement("div"); c.className = "c";
+      let html = '<span class="badge" style="background:' + it.color + '">' + it.mark + "</span> <b>" + it.code + "</b><br>" +
+        (it.class ? esc(it.class) : "종류?") + " · ×" + (it.qty === null ? "?" : it.qty) + "<br>";
+      if (it.tool) html += toolNow ? '<span class="badge" style="background:' + it.color + '">공구 사용 중</span>' : "공구";
+      else html += usedNow ? '<span class="badge" style="background:' + it.color + '">이번 ×' + usedNow + "</span> " + u + "/" + it.qty
+                           : "사용 " + u + "/" + (it.qty === null ? "?" : it.qty);
+      c.innerHTML = html; d.appendChild(c);
+      d.title = it.code + " " + (it.class || "") + " — 지금까지 " + u + "개 사용";
+      box.appendChild(d);
+    });
+  }
+
   function drawSG(ex, k) {
     const svg = $("sg"); svg.innerHTML = "";
-    const f = ex.frames[k];
+    const f = ex.frames[k], showAll = $("alllab").checked;
     const {vis, st, edges} = stateAt(ex, k);
     const N = {}; ex.nodes.forEach((n) => (N[n.id] = n));
     const newE = new Set(f.add_edges), changed = new Set([...Object.keys(f.status), ...f.add_nodes]);
-    const gE = el("g", {}, svg), gN = el("g", {}, svg);
+    const gE = el("g", {}, svg), gN = el("g", {}, svg), gL = el("g", {}, svg);
     if (ex.nodes.some((n) => n.lonely && vis.has(n.id))) {
       el("line", {x1: 30, y1: 440, x2: 570, y2: 440, stroke: "#e3e7ef", "stroke-dasharray": "4 4"}, gE);
-      el("text", {x: 30, y: 432, fill: "#8a93a6", "font-size": 10.5}, gE, "아직 어떤 결합에도 묶이지 않은 하드웨어");
+      el("text", {x: 30, y: 432, fill: "#8a93a6", "font-size": 10.5}, gE, "아직 어떤 결합에도 묶이지 않은 하드웨어 · 공구");
     }
     ex.edges.forEach((e) => {
       if (!edges.has(e.id) || !vis.has(e.a) || !vis.has(e.b)) return;
       const a = N[e.a], b = N[e.b], isNew = newE.has(e.id);
       const len = Math.hypot(a.x - b.x, a.y - b.y);
+      const base = e.kind === "joined" ? "#1b2a4a" : (e.color || "#2e8b57");
+      if (isNew && e.kind === "fastens")  // orange halo under the coloured hardware edge
+        el("line", {x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "rgba(210,105,30,.35)", "stroke-width": 9, "stroke-linecap": "round"}, gE);
       const attrs = {x1: a.x, y1: a.y, x2: b.x, y2: b.y,
-        stroke: isNew ? "#d2691e" : (e.kind === "joined" ? "#1b2a4a" : "#2e8b57"),
-        "stroke-width": isNew ? 3.4 : (e.kind === "joined" ? 2.4 : 1.7)};
-      if (e.kind === "fastens" && !isNew) attrs["stroke-dasharray"] = "5 3";
-      if (isNew) { attrs["stroke-dasharray"] = len; attrs.class = "newedge"; attrs.style = "--len:" + len; }
+        stroke: isNew && e.kind === "joined" ? "#d2691e" : base,
+        "stroke-width": isNew ? 3.4 : (e.kind === "joined" ? 2.4 : 1.9)};
+      if (e.kind === "fastens") attrs["stroke-dasharray"] = isNew ? len : "6 3";
+      if (isNew) { if (e.kind === "joined") attrs["stroke-dasharray"] = len; attrs.class = "newedge"; attrs.style = "--len:" + len; }
       el("line", attrs, gE);
+      if (e.label && (isNew || showAll)) {
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        el("text", {x: mx, y: my - 4, "text-anchor": "middle", class: "elab",
+          "font-size": isNew ? 11.5 : 9.5, "font-weight": isNew ? 700 : 400,
+          fill: isNew ? (e.kind === "joined" ? "#d2691e" : base) : "#8a93a6"}, gL, e.label);
+      }
     });
     ex.nodes.forEach((n) => {
       if (!vis.has(n.id)) return;
-      const s = st[n.id] || "loose", isPart = n.kind === "part", isCh = changed.has(n.id);
-      const r = isPart ? 21 : 14;
+      const s = st[n.id] || "loose", isPart = n.kind === "part", isCh = changed.has(n.id) && k > 0;
+      const r = isPart ? 21 : 14, col = n.color || "#2e8b57";
       let fill = "#fff", stroke = "#9aa3b5", dash = "4 3";
-      if (s === "joined") { fill = "#eef3fd"; stroke = "#2f6fed"; dash = ""; }
-      if (s === "used") { fill = "#eaf6ee"; stroke = "#2e8b57"; dash = ""; }
+      if (isPart && s === "joined") { fill = "#eef3fd"; stroke = "#2f6fed"; dash = ""; }
+      if (!isPart) { stroke = col; fill = s === "used" ? tint(col, 0.18) : "#fff"; dash = s === "used" ? "" : "4 3"; }
       const g = el("g", {}, gN);
-      const c = el("circle", {cx: n.x, cy: n.y, r: r, fill: fill, stroke: isCh && k > 0 ? "#d2691e" : stroke,
-        "stroke-width": isCh && k > 0 ? 3 : 2}, g);
-      if (dash && !(isCh && k > 0)) c.setAttribute("stroke-dasharray", dash);
-      if (isCh && k > 0) c.setAttribute("class", "newnode");
-      const t = el("title", {}, g, isPart ? n.label + (n.same_shape && n.same_shape.length ? " (같은 모양: " + n.same_shape.join(", ") + ")" : "")
-                                         : "품번 " + n.label + " " + n.sub);
+      if (isCh) el("circle", {cx: n.x, cy: n.y, r: r + 6, fill: "rgba(210,105,30,.18)", stroke: "#d2691e", "stroke-width": 2, class: "newnode"}, g);
+      const c = el("circle", {cx: n.x, cy: n.y, r: r, fill: fill, stroke: stroke, "stroke-width": isPart ? 2 : 2.4}, g);
+      if (dash) c.setAttribute("stroke-dasharray", dash);
+      el("title", {}, g, isPart ? n.label + (n.same_shape && n.same_shape.length ? " (같은 모양: " + n.same_shape.join(", ") + ")" : "")
+                               : "품번 " + n.label + " " + (n.class || "") + " " + n.sub);
       if (isPart) {
         el("text", {x: n.x, y: n.y + 4.5, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#1b2a4a"}, g, n.label);
-        if (n.shape) {  // same-shape group badge
+        if (n.shape) {
           el("circle", {cx: n.x + 16, cy: n.y - 16, r: 8, fill: "#fff", stroke: "#7b8396", "stroke-width": 1.2}, g);
           el("text", {x: n.x + 16, y: n.y - 12.5, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: "#44506b"}, g, n.shape);
         }
       } else {
-        el("text", {x: n.x, y: n.y + 4, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: "#1f5f3c"}, g, n.sub);
-        el("text", {x: n.x, y: n.y + r + 12, "text-anchor": "middle", "font-size": 10, fill: "#5b6478"}, g, n.label);
+        el("text", {x: n.x, y: n.y + 4, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: col}, g, n.kind === "tool" ? "공구" : n.sub);
+        el("text", {x: n.x, y: n.y + r + 12, "text-anchor": "middle", "font-size": 10, fill: "#44506b", class: "elab"}, g, n.label);
+        if (n.class) el("text", {x: n.x, y: n.y + r + 23, "text-anchor": "middle", "font-size": 9, fill: "#8a93a6", class: "elab"}, g, n.class);
       }
     });
   }
@@ -193,7 +270,9 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
     if (nE) parts.push("+엣지 " + nE);
     if (nS && !nN) parts.push("상태 변경 " + nS);
     let h = '<div class="t">' + esc(f.title) + "</div>";
-    h += '<div class="delta">Δ ' + (parts.join(" · ") || "변화 없음") + "</div><dl>";
+    h += '<div class="delta">Δ ' + (parts.join(" · ") || "변화 없음") + "</div>";
+    if ((f.verbs || []).length && ex.labels_interim) h += '<span class="tmp">동작 · 종류 = 임시 수동 라벨 (API 키 만료)</span>';
+    h += "<dl>";
     for (const key in f.info) h += "<dt>" + esc(key) + "</dt><dd>" + esc(f.info[key]) + "</dd>";
     $("info").innerHTML = h + "</dl>";
   }
@@ -201,16 +280,20 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
   function drawFoot(ex) {
     let h = "<b>만든 방법</b> — 단계 위치 · 패널 · 부품표 · 콜아웃은 PDF 렌더 + RapidOCR + 규칙(<code>manual.json</code>), " +
       "주 부품(P0…)과 부품–부품 결합은 IKEA-Manual 정답을 마스크 위치로 각 단계에 정렬해 병합(<code>asg.json</code>). " +
-      "동작 · 공구 · 하드웨어 종류는 Decisions API 단계인데 API 키가 만료돼 아직 비어 있다. " +
+      "하드웨어 종류와 단계 동작(엣지 라벨)은 원래 Decisions API가 채울 값인데 API 키가 만료돼, 지금은 단계 그림을 보고 붙인 <b>임시 수동 라벨</b>이다. " +
+      "하드웨어 엣지 라벨은 종류에서 규칙으로 정한다(나사·볼트 → screw, 목심·너트 → insert, 와셔·패드 → place). " +
       'JSON: <a href="examples/' + ex.id + '/manual.json" target="_blank">manual.json</a> · ' +
       '<a href="examples/' + ex.id + '/asg.json" target="_blank">asg.json</a>';
     const qb = ex.checks.qty_balance || {};
+    const cls = {}; ex.inventory.forEach((i) => (cls[i.code] = i));
     const rows = Object.keys(qb).map((c) => {
-      const [u, q] = qb[c];
+      const [u, q] = qb[c], it = cls[c] || {};
       const ok = q !== null && u === q;
-      return "<tr><td>" + c + "</td><td>" + u + "</td><td>" + (q === null ? "?" : q) + "</td><td>" + (ok ? "일치" : (u === 0 ? "콜아웃 없음 (공구이거나 OCR 누락)" : "불일치")) + "</td></tr>";
+      const why = it.tool ? "공구 (콜아웃 대상 아님)" : (ok ? "일치" : (u === 0 ? "콜아웃 없음 (OCR 누락)" : "불일치"));
+      return '<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + (it.color || "#ccc") +
+        '"></span> ' + c + "</td><td>" + (it.class || "?") + "</td><td>" + u + "</td><td>" + (q === null ? "?" : q) + "</td><td>" + why + "</td></tr>";
     }).join("");
-    h += "<br><b>검증 V2 — 단계 콜아웃 수량 합 vs 부품표 수량</b><table><tr><th>품번</th><th>단계 합</th><th>부품표</th><th>판정</th></tr>" + rows + "</table>";
+    h += "<br><b>검증 V2 — 단계 콜아웃 수량 합 vs 부품표 수량</b><table><tr><th>품번</th><th>종류</th><th>단계 합</th><th>부품표</th><th>판정</th></tr>" + rows + "</table>";
     $("foot").innerHTML = h;
   }
 
@@ -234,12 +317,13 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
     tabs(); dots(ex);
     $("pos").innerHTML = (fi + 1) + " / " + ex.frames.length + " · " + esc(f.label) + "<small>p." + f.page + "</small>";
     $("prev").disabled = fi === 0; $("next").disabled = fi === ex.frames.length - 1;
-    drawPage(ex, f); drawSG(ex, fi); drawInfo(ex, fi); drawFoot(ex);
+    drawPage(ex, f); drawTiles(ex, fi); drawSG(ex, fi); drawInfo(ex, fi); drawFoot(ex);
   }
   const go = (d) => { const n = EX[ei].frames.length; fi = Math.max(0, Math.min(n - 1, fi + d)); draw(); };
   $("prev").onclick = () => go(-1);
   $("next").onclick = () => go(1);
   $("page").onclick = () => go(1);
+  $("alllab").onchange = () => draw();
   document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }

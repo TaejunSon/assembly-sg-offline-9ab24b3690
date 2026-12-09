@@ -121,7 +121,13 @@
    "callouts": [
     {
      "code": "110907",
-     "qty": 4
+     "qty": 4,
+     "box": [
+      148.3,
+      214.6,
+      224.3,
+      258.8
+     ]
     }
    ],
    "mentioned_codes": [
@@ -151,7 +157,13 @@
    "callouts": [
     {
      "code": "100193",
-     "qty": 2
+     "qty": 2,
+     "box": [
+      145.4,
+      435.6,
+      173.9,
+      492.5
+     ]
     }
    ],
    "mentioned_codes": [
@@ -180,7 +192,13 @@
    "callouts": [
     {
      "code": "100193",
-     "qty": 4
+     "qty": 4,
+     "box": [
+      115.2,
+      645.5,
+      171.0,
+      690.1
+     ]
     }
    ],
    "mentioned_codes": [
@@ -209,7 +227,13 @@
    "callouts": [
     {
      "code": "100193",
-     "qty": 6
+     "qty": 6,
+     "box": [
+      343.8,
+      202.0,
+      423.7,
+      231.1
+     ]
     }
    ],
    "mentioned_codes": [
@@ -238,7 +262,13 @@
    "callouts": [
     {
      "code": null,
-     "qty": 12
+     "qty": 12,
+     "box": [
+      122.0,
+      300.2,
+      152.6,
+      317.9
+     ]
     }
    ],
    "mentioned_codes": [
@@ -278,8 +308,8 @@
   "hardware_missing_code": []
  },
  "meta": {
-  "ocr_and_layout_s": 0.17,
-  "total_s": 0.25,
+  "ocr_and_layout_s": 0.18,
+  "total_s": 0.26,
   "api": "not requested",
   "field_sources": {
    "code": "PDF render + vector + RapidOCR + rules",
