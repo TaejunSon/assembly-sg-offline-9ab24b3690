@@ -78,7 +78,7 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
     <div class="legend">
       <span><i style="width:14px;height:14px;border-radius:50%;background:#eef3fd;border:2px solid #2f6fed"></i>주 부품 (결합됨)</span>
       <span><i style="width:14px;height:14px;border-radius:50%;background:#fff;border:2px dashed #9aa3b5"></i>아직 분리</span>
-      <span><i style="width:12px;height:12px;border-radius:50%;background:#e9f6f4;border:2px solid #2a9d8f"></i>하드웨어 — 색은 왼쪽 부품표 칸과 같음</span>
+      <span><i style="width:12px;height:12px;border-radius:50%;background:#2a9d8f;border:2px solid #2a9d8f"></i>하드웨어 1개 = 원 1개 (색 = 품번, 숫자 = 몇 번째, 채움 = 사용됨)</span>
       <span><i style="width:22px;height:0;border-top:3px solid #1b2a4a"></i>부품–부품 결합</span>
       <span><i style="width:22px;height:0;border-top:2px dashed #2a9d8f"></i>하드웨어 체결</span>
       <span><i style="width:22px;height:0;border-top:3px solid #d2691e"></i>이번에 생긴 것</span>
@@ -206,14 +206,17 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
 
   function drawSG(ex, k) {
     const svg = $("sg"); svg.innerHTML = "";
+    svg.setAttribute("viewBox", "0 0 600 " + (ex.sg_height || 510));
     const f = ex.frames[k], showAll = $("alllab").checked;
     const {vis, st, edges} = stateAt(ex, k);
     const N = {}; ex.nodes.forEach((n) => (N[n.id] = n));
     const newE = new Set(f.add_edges), changed = new Set([...Object.keys(f.status), ...f.add_nodes]);
     const gE = el("g", {}, svg), gN = el("g", {}, svg), gL = el("g", {}, svg);
-    if (ex.nodes.some((n) => n.lonely && vis.has(n.id))) {
-      el("line", {x1: 30, y1: 440, x2: 570, y2: 440, stroke: "#e3e7ef", "stroke-dasharray": "4 4"}, gE);
-      el("text", {x: 30, y: 432, fill: "#8a93a6", "font-size": 10.5}, gE, "아직 어떤 결합에도 묶이지 않은 하드웨어 · 공구");
+    if (ex.band && ex.nodes.some((n) => n.lonely && vis.has(n.id))) {
+      const t = ex.band.top;
+      el("line", {x1: 20, y1: t, x2: 580, y2: t, stroke: "#e3e7ef", "stroke-dasharray": "4 4"}, gE);
+      el("text", {x: 22, y: t - 6, fill: "#8a93a6", "font-size": 10.5}, gE, "결합 엣지가 없는 개체 (아직 안 씀 · 공구 · 하드웨어만 쓰는 단계에서 씀)");
+      ex.band.labels.forEach((b) => el("text", {x: b.x, y: b.y, fill: b.color, "font-size": 10, "font-weight": 700}, gE, b.text));
     }
     ex.edges.forEach((e) => {
       if (!edges.has(e.id) || !vis.has(e.a) || !vis.has(e.b)) return;
@@ -238,26 +241,29 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
     ex.nodes.forEach((n) => {
       if (!vis.has(n.id)) return;
       const s = st[n.id] || "loose", isPart = n.kind === "part", isCh = changed.has(n.id) && k > 0;
-      const r = isPart ? 21 : 14, col = n.color || "#2e8b57";
+      const r = isPart ? 21 : (n.kind === "tool" ? 13 : 8.5), col = n.color || "#2e8b57";
       let fill = "#fff", stroke = "#9aa3b5", dash = "4 3";
       if (isPart && s === "joined") { fill = "#eef3fd"; stroke = "#2f6fed"; dash = ""; }
       if (!isPart) { stroke = col; fill = s === "used" ? tint(col, 0.18) : "#fff"; dash = s === "used" ? "" : "4 3"; }
       const g = el("g", {}, gN);
-      if (isCh) el("circle", {cx: n.x, cy: n.y, r: r + 6, fill: "rgba(210,105,30,.18)", stroke: "#d2691e", "stroke-width": 2, class: "newnode"}, g);
-      const c = el("circle", {cx: n.x, cy: n.y, r: r, fill: fill, stroke: stroke, "stroke-width": isPart ? 2 : 2.4}, g);
+      if (isCh) el("circle", {cx: n.x, cy: n.y, r: r + (isPart ? 6 : 4), fill: "rgba(210,105,30,.18)", stroke: "#d2691e", "stroke-width": isPart ? 2 : 1.6, class: "newnode"}, g);
+      const c = el("circle", {cx: n.x, cy: n.y, r: r, fill: fill, stroke: stroke, "stroke-width": isPart ? 2 : 1.8}, g);
       if (dash) c.setAttribute("stroke-dasharray", dash);
       el("title", {}, g, isPart ? n.label + (n.same_shape && n.same_shape.length ? " (같은 모양: " + n.same_shape.join(", ") + ")" : "")
-                               : "품번 " + n.label + " " + (n.class || "") + " " + n.sub);
+                               : (n.kind === "tool" ? "공구 " + n.label + " " + (n.class || "") + " " + n.sub
+                                                    : "품번 " + n.code + " #" + n.idx + " " + (n.class || "") + " — " + (s === "used" ? "사용됨" : "아직 안 씀")));
       if (isPart) {
         el("text", {x: n.x, y: n.y + 4.5, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#1b2a4a"}, g, n.label);
         if (n.shape) {
           el("circle", {cx: n.x + 16, cy: n.y - 16, r: 8, fill: "#fff", stroke: "#7b8396", "stroke-width": 1.2}, g);
           el("text", {x: n.x + 16, y: n.y - 12.5, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: "#44506b"}, g, n.shape);
         }
+      } else if (n.kind === "tool") {
+        el("text", {x: n.x, y: n.y + 3.5, "text-anchor": "middle", "font-size": 9, "font-weight": 700, fill: col}, g, "공구");
       } else {
-        el("text", {x: n.x, y: n.y + 4, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: col}, g, n.kind === "tool" ? "공구" : n.sub);
-        el("text", {x: n.x, y: n.y + r + 12, "text-anchor": "middle", "font-size": 10, fill: "#44506b", class: "elab"}, g, n.label);
-        if (n.class) el("text", {x: n.x, y: n.y + r + 23, "text-anchor": "middle", "font-size": 9, fill: "#8a93a6", class: "elab"}, g, n.class);
+        el("text", {x: n.x, y: n.y + 3.2, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700,
+                    fill: s === "used" ? "#fff" : col}, g, n.label);
+        if (s === "used") c.setAttribute("fill", col);
       }
     });
   }

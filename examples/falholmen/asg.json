@@ -173,8 +173,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 402.0,
-   "y": 298.8
+   "x": 378.3,
+   "y": 225.3
   },
   {
    "id": "P1",
@@ -183,8 +183,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 347.0,
-   "y": 186.5
+   "x": 208.2,
+   "y": 161.3
   },
   {
    "id": "P2",
@@ -196,8 +196,8 @@
     "P2",
     "P6"
    ],
-   "x": 487.6,
-   "y": 390.0
+   "x": 486.4,
+   "y": 40.0
   },
   {
    "id": "P3",
@@ -206,8 +206,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 314.7,
-   "y": 261.0
+   "x": 241.6,
+   "y": 279.0
   },
   {
    "id": "P4",
@@ -216,8 +216,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 223.0,
-   "y": 203.7
+   "x": 130.6,
+   "y": 322.6
   },
   {
    "id": "P5",
@@ -226,8 +226,8 @@
    "sub": "",
    "shape": "",
    "same_shape": [],
-   "x": 262.6,
-   "y": 287.6
+   "x": 266.4,
+   "y": 400.0
   },
   {
    "id": "P6",
@@ -239,112 +239,301 @@
     "P2",
     "P6"
    ],
-   "x": 540.0,
-   "y": 292.4
+   "x": 550.0,
+   "y": 300.8
   },
   {
-   "id": "H128833",
+   "id": "H128833#1",
    "kind": "hardware",
-   "label": "128833",
-   "sub": "×2",
+   "label": "1",
+   "code": "128833",
+   "idx": 1,
    "mark": 1,
    "color": "#2a9d8f",
    "class": "dowel",
-   "x": 321.9,
-   "y": 389.2
+   "x": 312.8,
+   "y": 221.9
   },
   {
-   "id": "H150685",
+   "id": "H128833#2",
    "kind": "hardware",
-   "label": "150685",
-   "sub": "×2",
+   "label": "2",
+   "code": "128833",
+   "idx": 2,
+   "mark": 1,
+   "color": "#2a9d8f",
+   "class": "dowel",
+   "x": 332.9,
+   "y": 302.8
+  },
+  {
+   "id": "H150685#1",
+   "kind": "hardware",
+   "label": "1",
+   "code": "150685",
+   "idx": 1,
    "mark": 2,
    "color": "#e63946",
    "class": "washer",
-   "x": 80.0,
-   "y": 470,
+   "x": 92,
+   "y": 466,
    "lonely": true
   },
   {
-   "id": "H150684",
+   "id": "H150685#2",
    "kind": "hardware",
-   "label": "150684",
-   "sub": "×2",
+   "label": "2",
+   "code": "150685",
+   "idx": 2,
+   "mark": 2,
+   "color": "#e63946",
+   "class": "washer",
+   "x": 113,
+   "y": 466,
+   "lonely": true
+  },
+  {
+   "id": "H150684#1",
+   "kind": "hardware",
+   "label": "1",
+   "code": "150684",
+   "idx": 1,
    "mark": 3,
    "color": "#8e44ad",
    "class": "spacer",
-   "x": 168.0,
-   "y": 470,
+   "x": 214,
+   "y": 466,
    "lonely": true
   },
   {
-   "id": "H117853",
+   "id": "H150684#2",
    "kind": "hardware",
-   "label": "117853",
-   "sub": "×4",
+   "label": "2",
+   "code": "150684",
+   "idx": 2,
+   "mark": 3,
+   "color": "#8e44ad",
+   "class": "spacer",
+   "x": 235,
+   "y": 466,
+   "lonely": true
+  },
+  {
+   "id": "H117853#1",
+   "kind": "hardware",
+   "label": "1",
+   "code": "117853",
+   "idx": 1,
    "mark": 4,
    "color": "#2e8b57",
    "class": "barrel_nut",
-   "x": 60.0,
-   "y": 141.8
+   "x": 50.0,
+   "y": 382.6
   },
   {
-   "id": "H117794",
+   "id": "H117853#2",
    "kind": "hardware",
-   "label": "117794",
-   "sub": "×6",
+   "label": "2",
+   "code": "117853",
+   "idx": 2,
+   "mark": 4,
+   "color": "#2e8b57",
+   "class": "barrel_nut",
+   "x": 336,
+   "y": 466,
+   "lonely": true
+  },
+  {
+   "id": "H117853#3",
+   "kind": "hardware",
+   "label": "3",
+   "code": "117853",
+   "idx": 3,
+   "mark": 4,
+   "color": "#2e8b57",
+   "class": "barrel_nut",
+   "x": 357,
+   "y": 466,
+   "lonely": true
+  },
+  {
+   "id": "H117853#4",
+   "kind": "hardware",
+   "label": "4",
+   "code": "117853",
+   "idx": 4,
+   "mark": 4,
+   "color": "#2e8b57",
+   "class": "barrel_nut",
+   "x": 378,
+   "y": 466,
+   "lonely": true
+  },
+  {
+   "id": "H117794#1",
+   "kind": "hardware",
+   "label": "1",
+   "code": "117794",
+   "idx": 1,
    "mark": 5,
    "color": "#c9a227",
    "class": "bolt",
-   "x": 256.0,
-   "y": 470,
+   "x": 92,
+   "y": 500,
    "lonely": true
   },
   {
-   "id": "H105089",
+   "id": "H117794#2",
    "kind": "hardware",
-   "label": "105089",
-   "sub": "×2",
+   "label": "2",
+   "code": "117794",
+   "idx": 2,
+   "mark": 5,
+   "color": "#c9a227",
+   "class": "bolt",
+   "x": 113,
+   "y": 500,
+   "lonely": true
+  },
+  {
+   "id": "H117794#3",
+   "kind": "hardware",
+   "label": "3",
+   "code": "117794",
+   "idx": 3,
+   "mark": 5,
+   "color": "#c9a227",
+   "class": "bolt",
+   "x": 134,
+   "y": 500,
+   "lonely": true
+  },
+  {
+   "id": "H117794#4",
+   "kind": "hardware",
+   "label": "4",
+   "code": "117794",
+   "idx": 4,
+   "mark": 5,
+   "color": "#c9a227",
+   "class": "bolt",
+   "x": 155,
+   "y": 500,
+   "lonely": true
+  },
+  {
+   "id": "H117794#5",
+   "kind": "hardware",
+   "label": "5",
+   "code": "117794",
+   "idx": 5,
+   "mark": 5,
+   "color": "#c9a227",
+   "class": "bolt",
+   "x": 176,
+   "y": 500,
+   "lonely": true
+  },
+  {
+   "id": "H117794#6",
+   "kind": "hardware",
+   "label": "6",
+   "code": "117794",
+   "idx": 6,
+   "mark": 5,
+   "color": "#c9a227",
+   "class": "bolt",
+   "x": 197,
+   "y": 500,
+   "lonely": true
+  },
+  {
+   "id": "H105089#1",
+   "kind": "hardware",
+   "label": "1",
+   "code": "105089",
+   "idx": 1,
    "mark": 6,
    "color": "#e75480",
    "class": "bolt",
-   "x": 400.0,
-   "y": 45.0
+   "x": 196.7,
+   "y": 41.6
   },
   {
-   "id": "H119459",
+   "id": "H105089#2",
    "kind": "hardware",
-   "label": "119459",
-   "sub": "×2",
+   "label": "2",
+   "code": "105089",
+   "idx": 2,
+   "mark": 6,
+   "color": "#e75480",
+   "class": "bolt",
+   "x": 125.4,
+   "y": 101.1
+  },
+  {
+   "id": "H119459#1",
+   "kind": "hardware",
+   "label": "1",
+   "code": "119459",
+   "idx": 1,
    "mark": 7,
    "color": "#8d6e63",
    "class": "bolt",
-   "x": 344.0,
-   "y": 470,
+   "x": 298,
+   "y": 500,
    "lonely": true
   },
   {
-   "id": "H124404",
+   "id": "H119459#2",
    "kind": "hardware",
-   "label": "124404",
-   "sub": "×2",
+   "label": "2",
+   "code": "119459",
+   "idx": 2,
+   "mark": 7,
+   "color": "#8d6e63",
+   "class": "bolt",
+   "x": 319,
+   "y": 500,
+   "lonely": true
+  },
+  {
+   "id": "H124404#1",
+   "kind": "hardware",
+   "label": "1",
+   "code": "124404",
+   "idx": 1,
    "mark": 8,
    "color": "#0096c7",
    "class": "sleeve_nut",
-   "x": 432.0,
-   "y": 470,
+   "x": 420,
+   "y": 500,
    "lonely": true
   },
   {
-   "id": "H100001",
+   "id": "H124404#2",
+   "kind": "hardware",
+   "label": "2",
+   "code": "124404",
+   "idx": 2,
+   "mark": 8,
+   "color": "#0096c7",
+   "class": "sleeve_nut",
+   "x": 441,
+   "y": 500,
+   "lonely": true
+  },
+  {
+   "id": "T100001",
    "kind": "tool",
    "label": "100001",
    "sub": "×2",
    "mark": 9,
    "color": "#455a64",
    "class": "allen_key",
-   "x": 520.0,
-   "y": 470,
+   "code": "100001",
+   "x": 542,
+   "y": 500,
    "lonely": true
   }
  ],
@@ -359,26 +548,48 @@
    "label": "insert · 단계 1"
   },
   {
-   "id": "F:H128833-P0",
-   "a": "H128833",
+   "id": "F:H128833#1-P0",
+   "a": "H128833#1",
    "b": "P0",
    "kind": "fastens",
    "step": 1,
-   "qty": 2,
    "verb": "insert",
-   "label": "insert ×2",
-   "color": "#2a9d8f"
+   "assign": "per-join",
+   "color": "#2a9d8f",
+   "label": "insert ×2"
   },
   {
-   "id": "F:H128833-P3",
-   "a": "H128833",
+   "id": "F:H128833#1-P3",
+   "a": "H128833#1",
    "b": "P3",
    "kind": "fastens",
    "step": 1,
-   "qty": 2,
    "verb": "insert",
-   "label": "insert ×2",
-   "color": "#2a9d8f"
+   "assign": "per-join",
+   "color": "#2a9d8f",
+   "label": ""
+  },
+  {
+   "id": "F:H128833#2-P0",
+   "a": "H128833#2",
+   "b": "P0",
+   "kind": "fastens",
+   "step": 1,
+   "verb": "insert",
+   "assign": "per-join",
+   "color": "#2a9d8f",
+   "label": ""
+  },
+  {
+   "id": "F:H128833#2-P3",
+   "a": "H128833#2",
+   "b": "P3",
+   "kind": "fastens",
+   "step": 1,
+   "verb": "insert",
+   "assign": "per-join",
+   "color": "#2a9d8f",
+   "label": ""
   },
   {
    "id": "E:P0-P5",
@@ -417,15 +628,15 @@
    "label": ""
   },
   {
-   "id": "F:H117853-P4",
-   "a": "H117853",
+   "id": "F:H117853#1-P4",
+   "a": "H117853#1",
    "b": "P4",
    "kind": "fastens",
    "step": 4,
-   "qty": 1,
    "verb": "insert",
-   "label": "insert ×1",
-   "color": "#2e8b57"
+   "assign": "hub",
+   "color": "#2e8b57",
+   "label": "insert ×1"
   },
   {
    "id": "E:P0-P2",
@@ -473,15 +684,26 @@
    "label": ""
   },
   {
-   "id": "F:H105089-P1",
-   "a": "H105089",
+   "id": "F:H105089#1-P1",
+   "a": "H105089#1",
    "b": "P1",
    "kind": "fastens",
    "step": 8,
-   "qty": 2,
    "verb": "screw",
-   "label": "screw ×2",
-   "color": "#e75480"
+   "assign": "hub",
+   "color": "#e75480",
+   "label": "screw ×2"
+  },
+  {
+   "id": "F:H105089#2-P1",
+   "a": "H105089#2",
+   "b": "P1",
+   "kind": "fastens",
+   "step": 8,
+   "verb": "screw",
+   "assign": "hub",
+   "color": "#e75480",
+   "label": ""
   }
  ],
  "frames": [
@@ -563,27 +785,55 @@
     "주 부품": "부품표에 없음 (단계 그림에만 등장)"
    },
    "add_nodes": [
-    "H128833",
-    "H150685",
-    "H150684",
-    "H117853",
-    "H117794",
-    "H105089",
-    "H119459",
-    "H124404",
-    "H100001"
+    "H128833#1",
+    "H128833#2",
+    "H150685#1",
+    "H150685#2",
+    "H150684#1",
+    "H150684#2",
+    "H117853#1",
+    "H117853#2",
+    "H117853#3",
+    "H117853#4",
+    "H117794#1",
+    "H117794#2",
+    "H117794#3",
+    "H117794#4",
+    "H117794#5",
+    "H117794#6",
+    "H105089#1",
+    "H105089#2",
+    "H119459#1",
+    "H119459#2",
+    "H124404#1",
+    "H124404#2",
+    "T100001"
    ],
    "add_edges": [],
    "status": {
-    "H128833": "loose",
-    "H150685": "loose",
-    "H150684": "loose",
-    "H117853": "loose",
-    "H117794": "loose",
-    "H105089": "loose",
-    "H119459": "loose",
-    "H124404": "loose",
-    "H100001": "loose"
+    "H128833#1": "loose",
+    "H128833#2": "loose",
+    "H150685#1": "loose",
+    "H150685#2": "loose",
+    "H150684#1": "loose",
+    "H150684#2": "loose",
+    "H117853#1": "loose",
+    "H117853#2": "loose",
+    "H117853#3": "loose",
+    "H117853#4": "loose",
+    "H117794#1": "loose",
+    "H117794#2": "loose",
+    "H117794#3": "loose",
+    "H117794#4": "loose",
+    "H117794#5": "loose",
+    "H117794#6": "loose",
+    "H105089#1": "loose",
+    "H105089#2": "loose",
+    "H119459#1": "loose",
+    "H119459#2": "loose",
+    "H124404#1": "loose",
+    "H124404#2": "loose",
+    "T100001": "loose"
    },
    "marks": [
     {
@@ -701,13 +951,16 @@
    "add_nodes": [],
    "add_edges": [
     "E:P0-P3",
-    "F:H128833-P0",
-    "F:H128833-P3"
+    "F:H128833#1-P0",
+    "F:H128833#1-P3",
+    "F:H128833#2-P0",
+    "F:H128833#2-P3"
    ],
    "status": {
     "P0": "joined",
     "P3": "joined",
-    "H128833": "used"
+    "H128833#1": "used",
+    "H128833#2": "used"
    },
    "marks": [],
    "used_now": {
@@ -719,8 +972,8 @@
      "bbox": [
       306.0,
       86.0,
-      391.7,
-      135.4
+      328.7,
+      103.3
      ],
      "code": "128833",
      "qty": 2,
@@ -785,7 +1038,7 @@
    "add_nodes": [],
    "add_edges": [],
    "status": {
-    "H117794": "used"
+    "H117794#1": "used"
    },
    "marks": [],
    "used_now": {
@@ -797,8 +1050,8 @@
      "bbox": [
       130.7,
       183.6,
-      205.6,
-      223.2
+      154.8,
+      203.0
      ],
      "code": "117794",
      "qty": 1,
@@ -829,13 +1082,13 @@
    "add_edges": [
     "E:P3-P4",
     "E:P4-P5",
-    "F:H117853-P4"
+    "F:H117853#1-P4"
    ],
    "status": {
     "P3": "joined",
     "P4": "joined",
     "P5": "joined",
-    "H117853": "used"
+    "H117853#1": "used"
    },
    "marks": [],
    "used_now": {
@@ -847,8 +1100,8 @@
      "bbox": [
       240.1,
       518.0,
-      288.4,
-      559.8
+      259.2,
+      532.4
      ],
      "code": "117853",
      "qty": 1,
@@ -879,7 +1132,7 @@
    "add_nodes": [],
    "add_edges": [],
    "status": {
-    "H117853": "used"
+    "H117853#2": "used"
    },
    "marks": [],
    "used_now": {
@@ -891,8 +1144,8 @@
      "bbox": [
       229.7,
       536.4,
-      321.1,
-      592.6
+      249.8,
+      552.2
      ],
      "code": "117853",
      "qty": 1,
@@ -924,7 +1177,7 @@
    "add_nodes": [],
    "add_edges": [],
    "status": {
-    "H117794": "used"
+    "H117794#2": "used"
    },
    "marks": [],
    "used_now": {
@@ -936,8 +1189,8 @@
      "bbox": [
       161.6,
       495.4,
-      196.2,
-      582.8
+      185.0,
+      513.4
      ],
      "code": "117794",
      "qty": 1,
@@ -974,7 +1227,7 @@
     "P0": "joined",
     "P2": "joined",
     "P6": "joined",
-    "H100001": "used"
+    "T100001": "used"
    },
    "marks": [],
    "used_now": {},
@@ -1019,14 +1272,16 @@
     "E:P0-P1",
     "E:P1-P3",
     "E:P1-P4",
-    "F:H105089-P1"
+    "F:H105089#1-P1",
+    "F:H105089#2-P1"
    ],
    "status": {
     "P0": "joined",
     "P1": "joined",
     "P3": "joined",
     "P4": "joined",
-    "H105089": "used"
+    "H105089#1": "used",
+    "H105089#2": "used"
    },
    "marks": [],
    "used_now": {
@@ -1036,10 +1291,10 @@
    "callout_marks": [
     {
      "bbox": [
-      373.0,
+      423.0,
       269.3,
       448.9,
-      327.6
+      288.0
      ],
      "code": "105089",
      "qty": 2,
@@ -1070,7 +1325,7 @@
    "add_nodes": [],
    "add_edges": [],
    "status": {
-    "H100001": "used"
+    "T100001": "used"
    },
    "marks": [],
    "used_now": {},
@@ -1113,7 +1368,7 @@
    "add_nodes": [],
    "add_edges": [],
    "status": {
-    "H100001": "used"
+    "T100001": "used"
    },
    "marks": [],
    "used_now": {},
@@ -1238,6 +1493,54 @@
    "overlap": 1.0
   }
  ],
+ "band": {
+  "top": 440,
+  "labels": [
+   {
+    "x": 30,
+    "y": 470,
+    "text": "150685",
+    "color": "#e63946"
+   },
+   {
+    "x": 152,
+    "y": 470,
+    "text": "150684",
+    "color": "#8e44ad"
+   },
+   {
+    "x": 274,
+    "y": 470,
+    "text": "117853",
+    "color": "#2e8b57"
+   },
+   {
+    "x": 30,
+    "y": 504,
+    "text": "117794",
+    "color": "#c9a227"
+   },
+   {
+    "x": 236,
+    "y": 504,
+    "text": "119459",
+    "color": "#8d6e63"
+   },
+   {
+    "x": 358,
+    "y": 504,
+    "text": "124404",
+    "color": "#0096c7"
+   },
+   {
+    "x": 480,
+    "y": 504,
+    "text": "100001",
+    "color": "#455a64"
+   }
+  ]
+ },
+ "sg_height": 526,
  "sources": {
   "parts + part-part edges": "IKEA-Manual GT (main_data.json)",
   "hardware nodes, callouts, steps, regions": "manual.json (PDF + RapidOCR + rules)",
