@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>조립 설명서 → Assembly Scene Graph — 오프라인 단계 설계 — 매뉴얼 분석 · 정보 추출 · 구조화</title>
+<style>
+:root{--navy:#1b2a4a;--blue:#2f6fed;--orange:#d2691e;--ink:#20242e;--mut:#5b6478;--line:#e3e7ef;--bg:#ffffff;--soft:#f7f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{display:grid;grid-template-columns:286px minmax(0,1fr);gap:0;max-width:1480px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:30px 20px 60px;border-right:1px solid var(--line);background:var(--soft)}
+nav .brand{font-weight:800;color:var(--navy);font-size:15px;line-height:1.45;margin-bottom:6px}
+nav .bsub{font-size:11.5px;color:var(--mut);margin-bottom:18px}
+nav a{display:block;text-decoration:none;color:#44506b;font-size:13px;padding:5px 10px;border-left:2px solid transparent;border-radius:0 6px 6px 0}
+nav a:hover{background:#eef1f7;color:var(--navy)}
+nav a.lv3{font-size:12px;padding-left:24px;color:#6d7689}
+nav a.active{border-left-color:var(--blue);background:#e9eefb;color:var(--navy);font-weight:700}
+main{padding:52px 56px 120px;min-width:0}
+h1{font-size:30px;line-height:1.3;color:var(--navy);margin:0 0 6px;letter-spacing:-.4px}
+.subtitle{font-size:16px;color:var(--mut);margin:0 0 4px;font-weight:600}
+.meta{font-size:12.5px;color:var(--mut);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin:16px 0 30px}
+h2{font-size:21px;color:var(--navy);margin:52px 0 14px;padding-bottom:9px;border-bottom:2px solid var(--navy);letter-spacing:-.3px}
+h3{font-size:16.5px;color:var(--navy);margin:30px 0 10px}
+h4{font-size:14.5px;color:#39455f;margin:20px 0 8px}
+p{margin:11px 0}
+ul,ol{margin:11px 0;padding-left:22px}
+li{margin:5px 0}
+a{color:var(--blue)}
+strong{color:var(--navy)}
+code{background:#f0f3f9;border:1px solid #e1e6f0;border-radius:4px;padding:1px 5px;font-size:.86em;font-family:"Cascadia Mono",Consolas,monospace;color:#2b3b5e}
+pre.code{background:#15213a;color:#dbe6ff;padding:18px 20px;border-radius:10px;overflow-x:auto;font-size:12.6px;line-height:1.6;font-family:"Cascadia Mono",Consolas,monospace}
+pre.code code{background:none;border:0;color:inherit;padding:0;font-size:inherit}
+blockquote{margin:16px 0;padding:13px 18px;background:#f4f7fe;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;color:#2c3650}
+hr{border:0;border-top:1px dashed var(--line);margin:34px 0}
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.4px;background:#fff}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:700;white-space:nowrap}
+td{border-top:1px solid var(--line);padding:9px 12px;vertical-align:top;line-height:1.6}
+tbody tr:nth-child(even){background:#fafbfe}
+td code{font-size:12px}
+figure.fig{margin:26px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+.missing{color:#c0392b;font-size:13px}
+.top{position:fixed;right:26px;bottom:26px;background:var(--navy);color:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.2);font-size:17px}
+@media print{nav{display:none}.wrap{display:block}main{padding:0}.top{display:none}
+  pre.code{white-space:pre-wrap;word-break:break-word;font-size:10.5px;background:#1b2a4a}
+  body{font-size:13.5px}table{font-size:11.5px}
+  h2{page-break-after:avoid}figure.fig,table{page-break-inside:avoid}}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:28px 20px 80px}}
+</style></head>
+<body>
+<div class="wrap">
+<nav><div class="brand">조립 설명서 → Assembly Scene Graph</div>
+<div class="bsub">오프라인 단계 설계 — 매뉴얼 분석 · 정보 추출 · 구조화</div>
+<a class="lv2" href="#0-범위와-원칙">0. 범위와 원칙</a>
+<a class="lv2" href="#1-input">1. Input</a>
+<a class="lv3" href="#1-1-주-입력-조립-설명서-pdf">1.1 주 입력: 조립 설명서 PDF</a>
+<a class="lv3" href="#1-2-정규화-페이지마다-네-채널">1.2 정규화 — 페이지마다 네 채널</a>
+<a class="lv3" href="#1-3-보조-입력-선택">1.3 보조 입력 (선택)</a>
+<a class="lv3" href="#1-4-개발-평가-코퍼스">1.4 개발·평가 코퍼스</a>
+<a class="lv2" href="#2-output-assembly-scene-graph-asg">2. Output — Assembly Scene Graph (ASG)</a>
+<a class="lv3" href="#2-1-왜-scene-graph인가">2.1 왜 Scene Graph인가</a>
+<a class="lv3" href="#2-2-정의">2.2 정의</a>
+<a class="lv3" href="#2-3-구조-4계층">2.3 구조 — 4계층</a>
+<a class="lv3" href="#2-4-어휘와-출력-정밀도-tier">2.4 어휘와 출력 정밀도(Tier)</a>
+<a class="lv3" href="#2-5-예시-장난감-2단-선반-4단계">2.5 예시 — 장난감 2단 선반, 4단계</a>
+<a class="lv3" href="#2-6-산출물-파일">2.6 산출물 파일</a>
+<a class="lv3" href="#2-7-온라인-단계와의-계약">2.7 온라인 단계와의 계약</a>
+<a class="lv3" href="#2-8-조작-매뉴얼-lite-모드">2.8 조작 매뉴얼(lite 모드)</a>
+<a class="lv2" href="#3-method">3. Method</a>
+<a class="lv3" href="#3-1-파이프라인">3.1 파이프라인</a>
+<a class="lv3" href="#3-2-단계별-명세">3.2 단계별 명세</a>
+<a class="lv3" href="#3-3-핵심-설계-결정-여섯-가지">3.3 핵심 설계 결정 여섯 가지</a>
+<a class="lv3" href="#3-4-s4-기호-파싱-벡터-규칙">3.4 S4 기호 파싱 — 벡터 규칙</a>
+<a class="lv3" href="#3-5-s5-부품-언급-그라운딩-세-경로">3.5 S5 부품 언급 그라운딩 — 세 경로</a>
+<a class="lv3" href="#3-6-s6-편집-추론-vlm-입력-출력-구조">3.6 S6 편집 추론 — VLM 입력·출력 구조</a>
+<a class="lv3" href="#3-7-s8-그래프-검증-규칙">3.7 S8 그래프 검증 규칙</a>
+<a class="lv3" href="#3-8-비교-기준과-ablation">3.8 비교 기준과 ablation</a>
+<a class="lv2" href="#4-평가-오프라인">4. 평가 (오프라인)</a>
+<a class="lv3" href="#4-1-ground-truth">4.1 Ground Truth</a>
+<a class="lv3" href="#4-2-계층별-지표">4.2 계층별 지표</a>
+<a class="lv3" href="#4-3-목표">4.3 목표</a>
+<a class="lv2" href="#5-일정-6주">5. 일정 (6주)</a>
+<a class="lv2" href="#6-리스크와-미해결-문제">6. 리스크와 미해결 문제</a>
+<a class="lv2" href="#7-다음에-정할-것">7. 다음에 정할 것</a>
+<a class="lv2" href="#참고문헌">참고문헌</a></nav>
+<main><h1>조립 설명서 → Assembly Scene Graph</h1>
+<p class="subtitle">오프라인 단계 설계 — 매뉴얼 분석 · 정보 추출 · 구조화</p>
+<p class="meta">작성 2026-12-09 · 범위: 제안서의 ① 제품 매뉴얼 PDF 분석 → ② 주요 부품·기능·사용 절차 정보 추출 (+ JSON 구조화) · 제품당 1회, 헤드셋 없이 PC에서 실행</p>
+<blockquote><strong>한 문장 요약</strong> — 조립 설명서 PDF를 읽어, 부품 카탈로그와 <strong>&quot;단계마다 장면 그래프가 어떻게 바뀌는가&quot;</strong> 의 시퀀스(G0 → G1 → … → GN)로 바꾼다. 각 단계의 변화량 Δt가 곧 온라인 단계에서 보여줄 가이드이자 다음 단계로 넘어갈 조건이 된다.</blockquote>
+<div class="tw"><table><thead><tr><th></th><th>한 줄 정의</th></tr></thead><tbody><tr><td><strong>Input</strong></td><td>조립 설명서 PDF 한 부 (벡터 선화 우선, 스캔본 허용) → 페이지마다 래스터·벡터·텍스트·이미지 4채널로 정규화</td></tr><tr><td><strong>Output</strong></td><td><strong>ASG (Assembly Scene Graph)</strong> — L1 부품 카탈로그 + L2 인스턴스·포트 + L3 상태 그래프 시퀀스와 단계별 편집 Δt, 모든 항목에 L0 근거(page·bbox)와 confidence</td></tr><tr><td><strong>Method</strong></td><td>그림 기호는 PDF 벡터에서 기하로 직접 읽고(S4), 부품은 카탈로그에서 고르게 하고(S5), 이전 상태 G(t−1)을 조건으로 VLM이 편집 Δt를 추론(S6), 그래프 규칙으로 검증·재질의(S8)</td></tr></tbody></table></div>
+<hr/>
+<h2 id="0-범위와-원칙">0. 범위와 원칙</h2>
+<p>제안서의 5단계 중 <strong>① PDF 분석과 ② 부품·기능·절차 추출(+ 구조화)</strong> 이 오프라인이다. 제품당 한 번, PC에서, 헤드셋 없이 돈다. ③ 이후(AR 콘텐츠 생성·정합·시각화)는 이 결과를 읽기만 한다.</p>
+<p>원칙 세 가지</p>
+<ol>
+<li><strong>매뉴얼에 그려진·쓰인 것만 담는다.</strong> 현실 공간 정보(부품의 실제 포즈, 앵커, 실물 외형)는 온라인 단계의 몫이다. 오프라인 출력은 장치·장소와 무관하다.</li>
+<li><strong>모든 항목은 근거를 가진다.</strong> 노드·엣지·편집 하나하나가 PDF의 (page, bbox, 채널)을 가리킨다. 근거 없는 항목은 출력하지 않는다.</li>
+<li><strong>부분 성공도 쓸모 있게 만든다.</strong> 출력 정밀도를 Tier 1–3으로 나눠(§2.4), 어려운 정보(포트 대응·축 방향)가 실패해도 쉬운 정보(부품 연결·순서)는 온라인에서 바로 쓸 수 있게 한다.</li>
+</ol>
+<hr/>
+<h2 id="1-input">1. Input</h2>
+<h3 id="1-1-주-입력-조립-설명서-pdf">1.1 주 입력: 조립 설명서 PDF</h3>
+<p>소비자용 조립 설명서는 글이 거의 없고, 정보가 <strong>그림 문법</strong>에 들어 있다. 오프라인 단계가 읽어야 하는 어휘는 다음과 같다.</p>
+<div class="tw"><table><thead><tr><th>그림 요소</th><th>형태</th><th>담긴 정보</th><th>추출 채널</th></tr></thead><tbody><tr><td>단계 번호</td><td>큰 굵은 숫자</td><td>단계 경계 · 순서</td><td>T(텍스트) / OCR</td></tr><tr><td>인벤토리 페이지</td><td>부품 그림 + <code>4x</code> + 품번</td><td>부품 타입 · 수량 · 품번 → <strong>카탈로그</strong></td><td>T + V/R</td></tr><tr><td>단계 콜아웃</td><td>패널 구석의 <code>2x</code> + 작은 부품 그림</td><td>이 단계에서 쓰는 부품 · 수량</td><td>T + R</td></tr><tr><td>분해도</td><td>부품을 띄워 그린 선화</td><td>부품 간 상대 배치</td><td>V/R + VLM</td></tr><tr><td><strong>점선</strong></td><td>패스너에서 구멍으로 이어진 선</td><td><strong>어떤 패스너가 어느 구멍에 · 삽입 축(2D)</strong></td><td><strong>V (벡터 기하)</strong></td></tr><tr><td>직선 화살표</td><td>끝에 화살촉</td><td>이동 방향</td><td>V</td></tr><tr><td>곡선 화살표</td><td>곡선 + 화살촉</td><td>회전 · 방향(시계/반시계)</td><td>V</td></tr><tr><td>확대 원</td><td>원 + 지시선</td><td>세부 동작 (조임·딸깍)</td><td>V + R</td></tr><tr><td>X / ✓ 표시</td><td>교차선 / 체크</td><td>금지 · 올바름</td><td>V / R</td></tr><tr><td>인원 · 공구 아이콘</td><td>사람 1·2명, 렌치 · 드라이버</td><td>인원 수 · 공구</td><td>R (템플릿/VLM)</td></tr><tr><td>뒤집기 기호</td><td>회전된 조립체 + 곡선 화살표</td><td>조립체 전체 회전</td><td>V + VLM</td></tr></tbody></table></div>
+<h3 id="1-2-정규화-페이지마다-네-채널">1.2 정규화 — 페이지마다 네 채널</h3>
+<p>PDF 한 페이지 k를 다음 네 가지로 분해한다.</p>
+<ul>
+<li><strong>R(k) 래스터</strong> — 300 dpi 렌더링. VLM과 시각 매칭의 입력.</li>
+<li><strong>V(k) 벡터</strong> — 선분·베지어·사각형·채움·선 굵기·<strong>점선 패턴</strong>. PyMuPDF <code>page.get_drawings()</code>는 path마다 <code>dashes</code> 필드를 주므로 점선 여부를 기하 추론 없이 바로 알 수 있다.</li>
+<li><strong>T(k) 텍스트</strong> — 문자열·bbox·글자 크기 (<code>get_text(&quot;dict&quot;)</code>). 단계 번호·<code>4x</code>·품번이 여기서 나온다.</li>
+<li><strong>E(k) 임베디드 이미지</strong> — 페이지에 박힌 비트맵과 그 위치.</li>
+</ul>
+<p><strong>벡터 PDF 판별</strong>: V(k)가 거의 비어 있고 E(k) 하나가 페이지 전체를 덮으면 스캔본으로 보고 래스터 경로(OCR + 기호 검출기)로 보낸다. 제조사가 배포하는 PDF는 대개 벡터 선화지만, <strong>1주차에 코퍼스 전체의 벡터 비율을 실측</strong>해 이 가정을 확인한다.</p>
+<h3 id="1-3-보조-입력-선택">1.3 보조 입력 (선택)</h3>
+<ul>
+<li>제품 메타데이터(이름·완성 치수) — 스케일 단서</li>
+<li>CAD/3D 모델 — 있으면 온라인 M5에서 쓰고, 오프라인 필수 아님</li>
+<li>사람의 사전 힌트는 받지 않는다 (완전 자동이 목표). 대신 출력 후 검수 단계(S9)를 둔다.</li>
+</ul>
+<h3 id="1-4-개발-평가-코퍼스">1.4 개발·평가 코퍼스</h3>
+<div class="tw"><table><thead><tr><th>출처</th><th>용도</th></tr></thead><tbody><tr><td><strong>IKEA-Manual</strong> (NeurIPS 2022 D&amp;B, 102개 제품)</td><td>매뉴얼 + 주 부품 분해 + 조립 계획(트리) + 2D–3D 대응 → <strong>Tier 1 GT를 거의 그대로</strong> 얻는다</td></tr><tr><td>IKEA Video Manuals (NeurIPS 2024 D&amp;B)</td><td>매뉴얼–영상–3D 정렬 → 나중에 온라인 상태 인식 학습·평가용</td></tr><tr><td>자체 수집 10–20종</td><td>패스너·술어·verb(Tier 2–3) 직접 어노테이션. 가구 · 조립 블록 · 소형 선반/가전</td></tr></tbody></table></div>
+<p>난이도 구간 — <strong>T1</strong>: 부품 ≤ 6 · 단계 ≤ 5 / <strong>T2</strong>: ≤ 15 · ≤ 10 / <strong>T3</strong>: 서브어셈블리가 따로 만들어졌다 합쳐지는 구조. 첫 5종은 T1 ×2, T2 ×2, T3 ×1로 고른다.</p>
+<hr/>
+<h2 id="2-output-assembly-scene-graph-asg">2. Output — Assembly Scene Graph (ASG)</h2>
+<h3 id="2-1-왜-scene-graph인가">2.1 왜 Scene Graph인가</h3>
+<p>장면 그래프는 원래 <strong>객체(노드) + 속성 + 관계(주어–술어–목적어 엣지)</strong> 로 이미지 한 장을 기술한다(Johnson et al. 2015). 이후 3D Scene Graph는 계층을 더했고(Armeni et al. 2019, Hydra 2022), <strong>Action Genome</strong>(Ji et al. 2020)은 <em>행동을 관계의 시간적 변화로</em> 표현했다.</p>
+<p>조립은 이 마지막 관점에 정확히 들어맞는다.</p>
+<blockquote><strong>조립 단계 = 장면 그래프의 편집.</strong> &quot;다리를 상판에 끼운다&quot;는 <code>inserted_into(leg, top.socket)</code> 엣지 하나가 생기는 사건이다.</blockquote>
+<p>이렇게 두면 고전 조립 계획 표현들이 한 구조 안에 정리된다 — 최종 상태 그래프의 부품–부품 엣지가 <strong>liaison graph</strong>, 편집 사이의 의존이 <strong>precedence graph</strong>, 서브어셈블리 노드가 <strong>AND/OR graph</strong>(Homem de Mello &amp; Sanderson 1990)의 계층에 해당한다. 그리고 온라인 단계에 필요한 두 가지가 공짜로 나온다: <strong>무엇을 보여줄지 = Δt</strong>, <strong>언제 넘어갈지 = Δt가 현실에서 성립했는지</strong>.</p>
+<h3 id="2-2-정의">2.2 정의</h3>
+<ul>
+<li>부품 타입 집합 𝒯 (카탈로그), 인스턴스 집합 𝒱 — 인스턴스 v는 타입 τ(v)를 가진다.</li>
+<li>포트(affordance) — 인스턴스에 달린 구멍·홈·돌기. <code>A#1.h3</code>처럼 쓴다.</li>
+<li>상태 그래프 <strong>G(t) = (V, E(t), attr(t))</strong> — 엣지는 닫힌 술어 집합 𝓡 위의 (주어, 술어, 목적어).</li>
+<li><strong>G(0)</strong> = 모든 인스턴스가 분리된 상태(재고). 수량 보존이 자연스럽게 검사되고, 온라인의 &quot;책상 위 부품&quot; 상태와 그대로 대응한다.</li>
+<li>단계 t의 행동 a(t)는 편집 <strong>Δt = (E⁺, E⁻, attr 변경)</strong> 을 낳고, <strong>G(t) = G(t−1) ⊕ Δt</strong>.</li>
+<li><strong>post(a(t)) = E⁺ ∪ attr 변경</strong> — 온라인 자동 진행 조건. <strong>pre(a(t))</strong> — G(t−1) 위의 사실(부품 존재, 포트 비어 있음).</li>
+<li>선후관계 ≺ — Δj가 Δi가 만든·바꾼 노드를 건드리면 i ≺ j. 매뉴얼 순서는 전순서지만, 여기서 <strong>부분순서</strong>를 복원한다(병렬 가능 단계 발견).</li>
+<li>서브어셈블리 — 단계 후 연결 성분. 이후 단계에서 피연산자로 다시 쓰이면 이름(SA1, SA2…)을 붙인다.</li>
+<li>근거 ε(x) = (page, bbox, 채널), 신뢰도 c(x) — 모든 노드·엣지·편집에 붙는다.</li>
+</ul>
+<h3 id="2-3-구조-4계층">2.3 구조 — 4계층</h3>
+<figure class="fig"><svg style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 650" font-family="Malgun Gothic, Segoe UI, sans-serif">
+<rect x="0" y="0" width="1140" height="650" fill="#ffffff"/>
+<defs>
+<marker id="ah-figofflayerssvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2a4a"/></marker>
+<marker id="ahl-figofflayerssvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d2691e"/></marker>
+<marker id="ahb-figofflayerssvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fed"/></marker>
+<marker id="ahg-figofflayerssvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3b5"/></marker>
+</defs>
+<text x="20" y="30" font-size="17" font-weight="700" fill="#1b2a4a" text-anchor="start">Figure O2. Assembly Scene Graph의 4계층 — 예시: 장난감 2단 선반</text>
+<text x="20" y="50" font-size="11" font-weight="400" fill="#5b6478" text-anchor="start">L1·L2가 '무엇이 있는가', L3가 '어떻게 바뀌는가'를 담고, 모든 항목은 L0의 (page, bbox)를 근거로 가리킨다.</text>
+<rect x="36" y="70" width="1068" height="120" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="50" y="90" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">L0 근거 (evidence) — PDF 페이지 · bbox · 채널(V/T/R)</text>
+<rect x="60" y="110" width="210" height="52" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="165" y="132" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">p.2 인벤토리</text>
+<text x="165" y="149" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">bbox · 원문 · 채널</text>
+<rect x="320" y="110" width="210" height="52" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="425" y="132" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">p.3 단계 1</text>
+<text x="425" y="149" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">bbox · 원문 · 채널</text>
+<rect x="580" y="110" width="210" height="52" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="685" y="132" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">p.4 단계 2</text>
+<text x="685" y="149" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">bbox · 원문 · 채널</text>
+<rect x="840" y="110" width="210" height="52" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="945" y="132" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">p.5 단계 3 · 4</text>
+<text x="945" y="149" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">bbox · 원문 · 채널</text>
+<rect x="36" y="204" width="1068" height="122" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="50" y="224" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">L1 카탈로그 — 부품 타입 (인벤토리에서 추출)</text>
+<rect x="45" y="244" width="190" height="56" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="140" y="268" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">A 측판 ×2</text>
+<text x="140" y="285" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">품번 101 · exemplar</text>
+<rect x="255" y="244" width="190" height="56" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="350" y="268" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">B 선반 ×2</text>
+<text x="350" y="285" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">품번 102 · exemplar</text>
+<rect x="465" y="244" width="190" height="56" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="560" y="268" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">F1 목심 ×4</text>
+<text x="560" y="285" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">품번 201 · 교체가능</text>
+<rect x="675" y="244" width="190" height="56" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="770" y="268" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">F2 나사 ×4</text>
+<text x="770" y="285" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">품번 202 · 교체가능</text>
+<rect x="885" y="244" width="190" height="56" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="980" y="268" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">T1 육각렌치 ×1</text>
+<text x="980" y="285" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">품번 301 · 공구</text>
+<rect x="36" y="340" width="1068" height="126" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="50" y="360" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">L2 인스턴스 · 포트 (각 인스턴스는 L1 타입의 instance_of) — G0 = 모든 부품이 분리된 상태</text>
+<rect x="45" y="380" width="160" height="56" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="125" y="404" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">A#1</text>
+<text x="125" y="421" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">포트 h1–h4</text>
+<rect x="215" y="380" width="160" height="56" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="295" y="404" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">A#2</text>
+<text x="295" y="421" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">포트 t1–t4</text>
+<rect x="385" y="380" width="160" height="56" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="465" y="404" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">B#1</text>
+<text x="465" y="421" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">포트 h1–2 · t1–2</text>
+<rect x="555" y="380" width="160" height="56" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="635" y="404" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">B#2</text>
+<text x="635" y="421" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">포트 h1–2 · t1–2</text>
+<rect x="725" y="380" width="160" height="56" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="805" y="404" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">F1{1–4}</text>
+<text x="805" y="421" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">그룹 노드 ×4</text>
+<rect x="895" y="380" width="160" height="56" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="975" y="404" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">F2{1–4}</text>
+<text x="975" y="421" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">그룹 노드 ×4</text>
+<rect x="36" y="480" width="1068" height="152" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="50" y="500" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">L3 시간축 — 단계 = 그래프 편집 Δt · 선후관계 DAG · 서브어셈블리</text>
+<rect x="50" y="519" width="230" height="58" rx="8" fill="#fdf2ea" stroke="#d2691e" stroke-width="1.4"/>
+<text x="165" y="544" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S1  insert ×4</text>
+<text x="165" y="561" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">+inserted_into(F1 → A#1.h)</text>
+<rect x="310" y="519" width="230" height="58" rx="8" fill="#fdf2ea" stroke="#d2691e" stroke-width="1.4"/>
+<text x="425" y="544" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S2  insert ×4</text>
+<text x="425" y="561" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">+inserted_into(F1 → B.h) · SA1 생성</text>
+<rect x="570" y="519" width="230" height="58" rx="8" fill="#fdf2ea" stroke="#d2691e" stroke-width="1.4"/>
+<text x="685" y="544" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S3  screw ×4 · T1</text>
+<text x="685" y="561" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">+screwed_into(F2 → B.t) via A#2.t</text>
+<rect x="830" y="519" width="230" height="58" rx="8" fill="#fdf2ea" stroke="#d2691e" stroke-width="1.4"/>
+<text x="945" y="544" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S4  rotate_assembly</text>
+<text x="945" y="561" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">SA1.orientation = upright</text>
+<path d="M280,548 L310,548" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figofflayerssvg)"/>
+<path d="M540,548 L570,548" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figofflayerssvg)"/>
+<path d="M800,548 L830,548" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figofflayerssvg)"/>
+<text x="570" y="612" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">G0 → G1 → G2 → G3 → G4   (각 상태 그래프는 Figure O3)</text>
+</svg>
+</figure>
+<div class="tw"><table><thead><tr><th>계층</th><th>담는 것</th><th>만드는 단계</th></tr></thead><tbody><tr><td><strong>L0 근거</strong></td><td>페이지·패널·bbox·채널, 원문 crop</td><td>S0–S2</td></tr><tr><td><strong>L1 카탈로그</strong></td><td>부품 타입 · 품번 · 수량 · exemplar crop · 교체가능 여부</td><td>S3</td></tr><tr><td><strong>L2 인스턴스 · 포트</strong></td><td>인스턴스(그룹 노드 포함), 포트 목록 = G(0)</td><td>S3 → S7</td></tr><tr><td><strong>L3 시간축</strong></td><td>단계별 verb · 편집 Δt · pre/post · 선후관계 · 서브어셈블리</td><td>S4–S7</td></tr></tbody></table></div>
+<p><strong>교체가능 그룹</strong> — IKEA는 같은 부품(목심 8개, 나사 4개)을 의도적으로 반복해 쓴다. 이들을 <code>F1#1…F1#8</code>처럼 개별 추적하면 매뉴얼에 없는 정보(어느 목심이 어느 것인지)를 요구하게 된다. 그래서 <strong>그룹 노드 <code>F1{1–4}</code> + 수량</strong>으로 두고, 매뉴얼이 좌·우처럼 구분할 때만 개별 인스턴스로 쪼갠다.</p>
+<h3 id="2-4-어휘와-출력-정밀도-tier">2.4 어휘와 출력 정밀도(Tier)</h3>
+<p><strong>노드 클래스</strong> — <code>panel</code> · <code>rail</code> · <code>leg</code> · <code>fastener</code>(screw · bolt · dowel · cam_lock · cam_bolt · nail · bracket · hinge) · <code>tool</code>(allen_key · screwdriver · hammer) · <code>subassembly</code> · <code>port</code>(hole · threaded_hole · through_hole · cam_hole · slot · peg)</p>
+<p><strong>술어 (상태 엣지)</strong></p>
+<div class="tw"><table><thead><tr><th>술어</th><th>의미</th><th>주로 만드는 verb</th></tr></thead><tbody><tr><td><code>inserted_into</code></td><td>목심·돌기가 구멍에 들어감</td><td>insert, press</td></tr><tr><td><code>screwed_into</code></td><td>나사·볼트 체결 (<code>via</code>로 관통 부품 표시)</td><td>screw, tighten</td></tr><tr><td><code>locked_by</code></td><td>캠 볼트가 캠 락으로 잠김</td><td>lock</td></tr><tr><td><code>rests_on</code></td><td>체결 없이 올려 놓음</td><td>place</td></tr><tr><td><code>aligned_with</code></td><td>축·면 정렬</td><td>align, slide</td></tr><tr><td><code>hinged_to</code></td><td>경첩 연결</td><td>screw + hinge</td></tr><tr><td><code>attached_to</code></td><td>부품–부품 연결 요약 (<strong>파생 엣지</strong>, VLM이 만들지 않음)</td><td>—</td></tr></tbody></table></div>
+<p><strong>verb (단계)</strong> — insert · screw · tighten · lock · place · slide · rotate_assembly · press · hammer · align · check</p>
+<p><strong>엣지 속성</strong> — <code>count</code> · <code>tool</code> · <code>via</code> · <code>axis_2d</code>(점선·화살표에서 얻은 페이지 좌표 방향) · <code>side</code>(left/right 힌트). 3D 축은 오프라인에서 알 수 없으므로 <code>null</code>로 두고 온라인이 채운다.</p>
+<p><strong>출력 정밀도 Tier</strong></p>
+<div class="tw"><table><thead><tr><th>Tier</th><th>담는 것</th><th>온라인에서 가능해지는 것</th><th>GT</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>부품–부품 연결(liaison) · 단계 verb · 순서</td><td>주 부품 하이라이트, 단계 진행</td><td>IKEA-Manual 재활용</td></tr><tr><td><strong>2</strong></td><td>+ 패스너 엣지(종류 · 수량 · 공구)</td><td>나사·목심 개수 안내, 공구 표시</td><td>직접 어노테이션</td></tr><tr><td><strong>3</strong></td><td>+ 포트 단위 대응 · <code>axis_2d</code> · 방향 속성</td><td>축 방향 화살표, 삽입 위치 ghost</td><td>직접 어노테이션</td></tr></tbody></table></div>
+<h3 id="2-5-예시-장난감-2단-선반-4단계">2.5 예시 — 장난감 2단 선반, 4단계</h3>
+<p>부품: 측판 A ×2, 선반 B ×2, 목심 F1 ×4, 나사 F2 ×4, 육각렌치 T1 ×1.</p>
+<figure class="fig"><svg style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" font-family="Malgun Gothic, Segoe UI, sans-serif">
+<rect x="0" y="0" width="1240" height="600" fill="#ffffff"/>
+<defs>
+<marker id="ah-figoffstatessvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2a4a"/></marker>
+<marker id="ahl-figoffstatessvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d2691e"/></marker>
+<marker id="ahb-figoffstatessvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fed"/></marker>
+<marker id="ahg-figoffstatessvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3b5"/></marker>
+</defs>
+<text x="20" y="30" font-size="17" font-weight="700" fill="#1b2a4a" text-anchor="start">Figure O3. 단계 = 장면 그래프의 편집 — 새로 생긴 엣지·속성이 곧 온라인 진행 조건(postcondition)</text>
+<text x="20" y="50" font-size="11" font-weight="400" fill="#5b6478" text-anchor="start">Action Genome의 '행동 = 관계 변화' 관점을 조립에 적용: G(t) = G(t−1) ⊕ Δt. 주황 = 이번 단계에서 추가, 회색 = 유지.</text>
+<rect x="30" y="70" width="290" height="420" rx="10" fill="#f7f8fb" stroke="#dfe3ec" stroke-width="1"/>
+<text x="175" y="96" font-size="14" font-weight="700" fill="#1b2a4a" text-anchor="middle">G1 · S1 insert ×4</text>
+<text x="175" y="116" font-size="10.5" font-weight="600" fill="#d2691e" text-anchor="middle">Δ: +inserted_into(F1 → A#1.h1–4)</text>
+<path d="M104,260 L75,260" fill="none" stroke="#d2691e" stroke-width="2.4" marker-end="url(#ahl-figoffstatessvg)"/>
+<circle cx="56" cy="260" r="17" fill="#fdf2ea" stroke="#d2691e" stroke-width="1.6"/>
+<text x="56" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">A#1</text>
+<circle cx="186" cy="212" r="17" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="186" y="216.5" font-size="11.5" font-weight="700" fill="#8a93a6" text-anchor="middle">B#1</text>
+<circle cx="186" cy="308" r="17" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="186" y="312.5" font-size="11.5" font-weight="700" fill="#8a93a6" text-anchor="middle">B#2</text>
+<circle cx="298" cy="260" r="17" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="298" y="264.5" font-size="11.5" font-weight="700" fill="#8a93a6" text-anchor="middle">A#2</text>
+<circle cx="124" cy="260" r="20" fill="#fdf2ea" stroke="#d2691e" stroke-width="1.6"/>
+<text x="124" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">F1×4</text>
+<circle cx="248" cy="260" r="20" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="248" y="264.5" font-size="11.5" font-weight="700" fill="#8a93a6" text-anchor="middle">F2×4</text>
+<text x="175" y="380" font-size="10.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">온라인 진행 조건</text>
+<text x="175" y="402" font-size="10.5" font-weight="400" fill="#5b6478" text-anchor="middle">post: inserted_into(F1{1–4}, A#1.h[1–4])</text>
+<text x="175" y="422" font-size="10.5" font-weight="400" fill="#5b6478" text-anchor="middle">pre: loose(F1{1–4}) · free(A#1.h)</text>
+<rect x="330" y="70" width="290" height="420" rx="10" fill="#f7f8fb" stroke="#dfe3ec" stroke-width="1"/>
+<text x="475" y="96" font-size="14" font-weight="700" fill="#1b2a4a" text-anchor="middle">G2 · S2 insert ×4</text>
+<text x="475" y="116" font-size="10.5" font-weight="600" fill="#d2691e" text-anchor="middle">Δ: +inserted_into(F1 → B#1.h, B#2.h)</text>
+<rect x="336" y="182" width="177" height="160" rx="16" fill="none" stroke="#2e8b57" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="424" y="176" font-size="10.5" font-weight="700" fill="#2e8b57" text-anchor="middle">SA1</text>
+<path d="M404,260 L375,260" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#ahg-figoffstatessvg)"/>
+<path d="M439.814,247.757 L470.976,223.631" fill="none" stroke="#d2691e" stroke-width="2.4" marker-end="url(#ahl-figoffstatessvg)"/>
+<path d="M439.814,272.243 L470.976,296.369" fill="none" stroke="#d2691e" stroke-width="2.4" marker-end="url(#ahl-figoffstatessvg)"/>
+<circle cx="356" cy="260" r="17" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="356" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">A#1</text>
+<circle cx="486" cy="212" r="17" fill="#fdf2ea" stroke="#d2691e" stroke-width="1.6"/>
+<text x="486" y="216.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">B#1</text>
+<circle cx="486" cy="308" r="17" fill="#fdf2ea" stroke="#d2691e" stroke-width="1.6"/>
+<text x="486" y="312.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">B#2</text>
+<circle cx="598" cy="260" r="17" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="598" y="264.5" font-size="11.5" font-weight="700" fill="#8a93a6" text-anchor="middle">A#2</text>
+<circle cx="424" cy="260" r="20" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="424" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">F1×4</text>
+<circle cx="548" cy="260" r="20" fill="#ffffff" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="548" y="264.5" font-size="11.5" font-weight="700" fill="#8a93a6" text-anchor="middle">F2×4</text>
+<text x="475" y="380" font-size="10.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">온라인 진행 조건</text>
+<text x="475" y="402" font-size="10.5" font-weight="400" fill="#5b6478" text-anchor="middle">post: inserted_into(F1{1–2}, B#1.h) …</text>
+<text x="475" y="422" font-size="10.5" font-weight="400" fill="#5b6478" text-anchor="middle">SA1 = {A#1, B#1, B#2, F1{1–4}} 생성</text>
+<rect x="630" y="70" width="290" height="420" rx="10" fill="#f7f8fb" stroke="#dfe3ec" stroke-width="1"/>
+<text x="775" y="96" font-size="14" font-weight="700" fill="#1b2a4a" text-anchor="middle">G3 · S3 screw ×4 (T1)</text>
+<text x="775" y="116" font-size="10.5" font-weight="600" fill="#d2691e" text-anchor="middle">Δ: +screwed_into(F2 → B.t) via A#2.t</text>
+<rect x="634" y="182" width="282" height="160" rx="16" fill="none" stroke="#2e8b57" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="775" y="176" font-size="10.5" font-weight="700" fill="#2e8b57" text-anchor="middle">SA1</text>
+<path d="M704,260 L675,260" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#ahg-figoffstatessvg)"/>
+<path d="M739.814,247.757 L770.976,223.631" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#ahg-figoffstatessvg)"/>
+<path d="M739.814,272.243 L770.976,296.369" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#ahg-figoffstatessvg)"/>
+<path d="M832.186,247.757 L801.024,223.631" fill="none" stroke="#d2691e" stroke-width="2.4" marker-end="url(#ahl-figoffstatessvg)"/>
+<path d="M832.186,272.243 L801.024,296.369" fill="none" stroke="#d2691e" stroke-width="2.4" marker-end="url(#ahl-figoffstatessvg)"/>
+<path d="M868,260 L881,260" fill="none" stroke="#d2691e" stroke-width="1.6" stroke-dasharray="2 3"/>
+<text x="875" y="290" font-size="9.5" font-weight="700" fill="#d2691e" text-anchor="middle">via</text>
+<circle cx="656" cy="260" r="17" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="656" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">A#1</text>
+<circle cx="786" cy="212" r="17" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="786" y="216.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">B#1</text>
+<circle cx="786" cy="308" r="17" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="786" y="312.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">B#2</text>
+<circle cx="898" cy="260" r="17" fill="#fdf2ea" stroke="#d2691e" stroke-width="1.6"/>
+<text x="898" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">A#2</text>
+<circle cx="724" cy="260" r="20" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="724" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">F1×4</text>
+<circle cx="848" cy="260" r="20" fill="#fdf2ea" stroke="#d2691e" stroke-width="1.6"/>
+<text x="848" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">F2×4</text>
+<text x="775" y="380" font-size="10.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">온라인 진행 조건</text>
+<text x="775" y="402" font-size="10.5" font-weight="400" fill="#5b6478" text-anchor="middle">post: screwed_into(F2{1–4}, B.t[1–2])</text>
+<text x="775" y="422" font-size="10.5" font-weight="400" fill="#5b6478" text-anchor="middle">SA1 += {A#2, F2{1–4}}</text>
+<rect x="930" y="70" width="290" height="420" rx="10" fill="#f7f8fb" stroke="#dfe3ec" stroke-width="1"/>
+<text x="1075" y="96" font-size="14" font-weight="700" fill="#1b2a4a" text-anchor="middle">G4 · S4 rotate_assembly</text>
+<text x="1075" y="116" font-size="10.5" font-weight="600" fill="#d2691e" text-anchor="middle">Δ: SA1.orientation lying → upright</text>
+<rect x="934" y="182" width="282" height="160" rx="16" fill="none" stroke="#d2691e" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="1075" y="176" font-size="10.5" font-weight="700" fill="#d2691e" text-anchor="middle">SA1  (upright)</text>
+<path d="M1004,260 L975,260" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#ahg-figoffstatessvg)"/>
+<path d="M1039.81,247.757 L1070.98,223.631" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#ahg-figoffstatessvg)"/>
+<path d="M1039.81,272.243 L1070.98,296.369" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#ahg-figoffstatessvg)"/>
+<path d="M1132.19,247.757 L1101.02,223.631" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#ahg-figoffstatessvg)"/>
+<path d="M1132.19,272.243 L1101.02,296.369" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#ahg-figoffstatessvg)"/>
+<path d="M1168,260 L1181,260" fill="none" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="2 3"/>
+<text x="1175" y="290" font-size="9.5" font-weight="700" fill="#9aa3b5" text-anchor="middle">via</text>
+<circle cx="956" cy="260" r="17" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="956" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">A#1</text>
+<circle cx="1086" cy="212" r="17" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="1086" y="216.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">B#1</text>
+<circle cx="1086" cy="308" r="17" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="1086" y="312.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">B#2</text>
+<circle cx="1198" cy="260" r="17" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="1198" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">A#2</text>
+<circle cx="1024" cy="260" r="20" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="1024" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">F1×4</text>
+<circle cx="1148" cy="260" r="20" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.6"/>
+<text x="1148" y="264.5" font-size="11.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">F2×4</text>
+<text x="1075" y="380" font-size="10.5" font-weight="700" fill="#1b2a4a" text-anchor="middle">온라인 진행 조건</text>
+<text x="1075" y="402" font-size="10.5" font-weight="400" fill="#5b6478" text-anchor="middle">post: SA1.orientation = upright</text>
+<text x="1075" y="422" font-size="10.5" font-weight="400" fill="#5b6478" text-anchor="middle">엣지 변화 없음 (속성 편집만)</text>
+<path d="M40,520 L80,520" fill="none" stroke="#d2691e" stroke-width="2.4" marker-end="url(#ahl-figoffstatessvg)"/>
+<text x="88" y="524" font-size="11" font-weight="400" fill="#5b6478" text-anchor="start">이번 단계에서 추가된 엣지·속성 = postcondition</text>
+<path d="M400,520 L440,520" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#ahg-figoffstatessvg)"/>
+<text x="448" y="524" font-size="11" font-weight="400" fill="#5b6478" text-anchor="start">이전 단계에서 유지</text>
+<rect x="600" y="510" width="36" height="20" rx="6" fill="none" stroke="#2e8b57" stroke-dasharray="6 4"/>
+<text x="644" y="524" font-size="11" font-weight="400" fill="#5b6478" text-anchor="start">서브어셈블리</text>
+<circle cx="770" cy="520" r="10" fill="#fff" stroke="#9aa3b5" stroke-dasharray="4 3"/>
+<text x="788" y="524" font-size="11" font-weight="400" fill="#5b6478" text-anchor="start">아직 분리된 부품 (G0의 재고)</text>
+<text x="40" y="562" font-size="11" font-weight="400" fill="#5b6478" text-anchor="start">attached_to(부품, 부품) 같은 liaison 엣지는 패스너 엣지에서 규칙으로 파생(derived)되므로 그림에서 생략했다.</text>
+</svg>
+</figure>
+<div class="tw"><table><thead><tr><th>단계</th><th>verb</th><th>편집 Δt</th><th>post = 온라인 진행 조건</th></tr></thead><tbody><tr><td>S1</td><td>insert ×4</td><td>+inserted_into(F1{1–4} → A#1.h[1–4])</td><td>목심 4개가 A#1에 꽂혀 있다</td></tr><tr><td>S2</td><td>insert ×4</td><td>+inserted_into(F1{1–2} → B#1.h), (F1{3–4} → B#2.h) · <strong>SA1 생성</strong></td><td>B#1·B#2가 A#1 위에 서 있다</td></tr><tr><td>S3</td><td>screw ×4 (T1)</td><td>+screwed_into(F2 → B.t) <strong>via</strong> A#2.t · SA1 확장</td><td>A#2가 반대편에 고정됐다</td></tr><tr><td>S4</td><td>rotate_assembly</td><td>SA1.orientation: lying → upright (엣지 변화 없음)</td><td>선반이 세워져 있다</td></tr></tbody></table></div>
+<p><code>asg.json</code> 발췌 (S2·S4는 위 표로 대신함)</p>
+<pre class="code" data-lang="json"><code>{
+  &quot;schema_version&quot;: &quot;0.2&quot;,
+  &quot;product&quot;: {&quot;id&quot;: &quot;toy_shelf&quot;, &quot;source_pdf&quot;: &quot;toy_shelf.pdf&quot;, &quot;n_pages&quot;: 5, &quot;n_steps&quot;: 4},
+  &quot;catalog&quot;: [
+    {&quot;type&quot;: &quot;A&quot;,  &quot;name&quot;: &quot;side panel&quot;,   &quot;class&quot;: &quot;panel&quot;,    &quot;code&quot;: &quot;101&quot;, &quot;qty&quot;: 2,
+     &quot;exemplar&quot;: {&quot;page&quot;: 2, &quot;bbox&quot;: [40, 80, 210, 400]},
+     &quot;ports&quot;: [{&quot;id&quot;: &quot;h&quot;, &quot;kind&quot;: &quot;hole&quot;, &quot;n&quot;: 4}, {&quot;id&quot;: &quot;t&quot;, &quot;kind&quot;: &quot;through_hole&quot;, &quot;n&quot;: 4}]},
+    {&quot;type&quot;: &quot;B&quot;,  &quot;name&quot;: &quot;shelf board&quot;,  &quot;class&quot;: &quot;panel&quot;,    &quot;code&quot;: &quot;102&quot;, &quot;qty&quot;: 2,
+     &quot;exemplar&quot;: {&quot;page&quot;: 2, &quot;bbox&quot;: [240, 80, 520, 190]},
+     &quot;ports&quot;: [{&quot;id&quot;: &quot;h&quot;, &quot;kind&quot;: &quot;hole&quot;, &quot;n&quot;: 2}, {&quot;id&quot;: &quot;t&quot;, &quot;kind&quot;: &quot;threaded_hole&quot;, &quot;n&quot;: 2}]},
+    {&quot;type&quot;: &quot;F1&quot;, &quot;name&quot;: &quot;wooden dowel&quot;, &quot;class&quot;: &quot;fastener&quot;, &quot;code&quot;: &quot;201&quot;, &quot;qty&quot;: 4,
+     &quot;interchangeable&quot;: true, &quot;exemplar&quot;: {&quot;page&quot;: 2, &quot;bbox&quot;: [60, 460, 110, 520]}},
+    {&quot;type&quot;: &quot;F2&quot;, &quot;name&quot;: &quot;screw&quot;,        &quot;class&quot;: &quot;fastener&quot;, &quot;code&quot;: &quot;202&quot;, &quot;qty&quot;: 4,
+     &quot;interchangeable&quot;: true, &quot;exemplar&quot;: {&quot;page&quot;: 2, &quot;bbox&quot;: [160, 460, 210, 540]}},
+    {&quot;type&quot;: &quot;T1&quot;, &quot;name&quot;: &quot;allen key&quot;,    &quot;class&quot;: &quot;tool&quot;,     &quot;code&quot;: &quot;301&quot;, &quot;qty&quot;: 1,
+     &quot;exemplar&quot;: {&quot;page&quot;: 2, &quot;bbox&quot;: [300, 460, 380, 520]}}
+  ],
+  &quot;instances&quot;: [
+    {&quot;id&quot;: &quot;A#1&quot;, &quot;type&quot;: &quot;A&quot;}, {&quot;id&quot;: &quot;A#2&quot;, &quot;type&quot;: &quot;A&quot;},
+    {&quot;id&quot;: &quot;B#1&quot;, &quot;type&quot;: &quot;B&quot;}, {&quot;id&quot;: &quot;B#2&quot;, &quot;type&quot;: &quot;B&quot;},
+    {&quot;id&quot;: &quot;F1{1-4}&quot;, &quot;type&quot;: &quot;F1&quot;, &quot;group&quot;: 4},
+    {&quot;id&quot;: &quot;F2{1-4}&quot;, &quot;type&quot;: &quot;F2&quot;, &quot;group&quot;: 4}
+  ],
+  &quot;steps&quot;: [
+    {&quot;id&quot;: &quot;S1&quot;, &quot;index&quot;: 1, &quot;verb&quot;: &quot;insert&quot;, &quot;count&quot;: 4, &quot;tool&quot;: null,
+     &quot;edits&quot;: [
+       {&quot;op&quot;: &quot;add_edge&quot;, &quot;pred&quot;: &quot;inserted_into&quot;, &quot;subj&quot;: &quot;F1{1-4}&quot;, &quot;obj&quot;: &quot;A#1.h[1-4]&quot;,
+        &quot;count&quot;: 4, &quot;axis_2d&quot;: [-0.71, 0.71], &quot;cites&quot;: [&quot;m1&quot;, &quot;D1&quot;, &quot;D2&quot;, &quot;D3&quot;, &quot;D4&quot;]}
+     ],
+     &quot;pre&quot;:  [&quot;loose(F1{1-4})&quot;, &quot;free(A#1.h[1-4])&quot;],
+     &quot;post&quot;: [&quot;inserted_into(F1{1-4}, A#1.h[1-4])&quot;],
+     &quot;evidence&quot;: {&quot;page&quot;: 3, &quot;panel_bbox&quot;: [30, 60, 560, 780], &quot;callout&quot;: &quot;4x 201&quot;},
+     &quot;confidence&quot;: 0.91},
+    {&quot;id&quot;: &quot;S3&quot;, &quot;index&quot;: 3, &quot;verb&quot;: &quot;screw&quot;, &quot;count&quot;: 4, &quot;tool&quot;: &quot;T1&quot;,
+     &quot;edits&quot;: [
+       {&quot;op&quot;: &quot;add_edge&quot;, &quot;pred&quot;: &quot;screwed_into&quot;, &quot;subj&quot;: &quot;F2{1-2}&quot;, &quot;obj&quot;: &quot;B#1.t[1-2]&quot;,
+        &quot;via&quot;: &quot;A#2.t[1-2]&quot;, &quot;count&quot;: 2, &quot;axis_2d&quot;: [1.0, 0.0], &quot;cites&quot;: [&quot;m4&quot;, &quot;m5&quot;, &quot;D9&quot;, &quot;D10&quot;, &quot;A3&quot;]},
+       {&quot;op&quot;: &quot;add_edge&quot;, &quot;pred&quot;: &quot;screwed_into&quot;, &quot;subj&quot;: &quot;F2{3-4}&quot;, &quot;obj&quot;: &quot;B#2.t[1-2]&quot;,
+        &quot;via&quot;: &quot;A#2.t[3-4]&quot;, &quot;count&quot;: 2, &quot;axis_2d&quot;: [1.0, 0.0], &quot;cites&quot;: [&quot;m4&quot;, &quot;m6&quot;, &quot;D11&quot;, &quot;D12&quot;, &quot;A3&quot;]},
+       {&quot;op&quot;: &quot;extend_subassembly&quot;, &quot;id&quot;: &quot;SA1&quot;, &quot;add&quot;: [&quot;A#2&quot;, &quot;F2{1-4}&quot;]}
+     ],
+     &quot;pre&quot;:  [&quot;exists(SA1)&quot;, &quot;loose(A#2)&quot;, &quot;loose(F2{1-4})&quot;, &quot;free(B#1.t[1-2])&quot;, &quot;free(B#2.t[1-2])&quot;],
+     &quot;post&quot;: [&quot;screwed_into(F2{1-2}, B#1.t[1-2])&quot;, &quot;screwed_into(F2{3-4}, B#2.t[1-2])&quot;],
+     &quot;evidence&quot;: {&quot;page&quot;: 5, &quot;panel_bbox&quot;: [30, 40, 560, 420], &quot;callout&quot;: &quot;4x 202&quot;},
+     &quot;confidence&quot;: 0.78}
+  ],
+  &quot;derived&quot;: [
+    {&quot;pred&quot;: &quot;attached_to&quot;, &quot;subj&quot;: &quot;B#1&quot;, &quot;obj&quot;: &quot;A#1&quot;, &quot;from&quot;: &quot;S2&quot;},
+    {&quot;pred&quot;: &quot;attached_to&quot;, &quot;subj&quot;: &quot;A#2&quot;, &quot;obj&quot;: &quot;B#1&quot;, &quot;from&quot;: &quot;S3&quot;}
+  ],
+  &quot;precedence&quot;: [[&quot;S1&quot;, &quot;S2&quot;], [&quot;S2&quot;, &quot;S3&quot;], [&quot;S3&quot;, &quot;S4&quot;]],
+  &quot;warnings&quot;: [{&quot;step&quot;: &quot;S3&quot;, &quot;kind&quot;: &quot;two_person&quot;, &quot;evidence&quot;: {&quot;page&quot;: 5, &quot;bbox&quot;: [480, 40, 540, 90]}}],
+  &quot;provenance&quot;: {&quot;pipeline&quot;: &quot;m2sg 0.1&quot;, &quot;vlm&quot;: &quot;&lt;model id&gt;&quot;, &quot;validator&quot;: {&quot;passed&quot;: true, &quot;repairs&quot;: 1}}
+}</code></pre>
+<p><code>cites</code>의 <code>m4</code>·<code>D9</code>·<code>A3</code>는 S4·S5가 붙인 <strong>언급(mention)·점선(dashed)·화살표(arrow) ID</strong>다. VLM은 이 ID를 인용해야만 편집을 낼 수 있다(§3.3 ③).</p>
+<h3 id="2-6-산출물-파일">2.6 산출물 파일</h3>
+<pre class="code" data-lang="text"><code>out/&lt;product&gt;/
+  asg.json               # 정본 (canonical)
+  asg.schema.json        # JSON Schema, 버전 관리
+  catalog/&lt;type&gt;.png     # exemplar crop — 온라인에서 SAM 3 이미지 프롬프트로 그대로 쓴다
+  evidence/&lt;step&gt;_&lt;k&gt;.png  # 패널·확대 원 crop — 온라인 정보 카드(D5)에서 원문으로 보여준다
+  states/G&lt;t&gt;.svg        # 단계별 상태 그래프 렌더 (Graphviz)
+  report.html            # 검수 페이지: 페이지 오버레이 + 그래프 + 플래그
+  log.jsonl              # 모델 호출 · 검증 결과 · 재질의 · 소요 시간 · 비용</code></pre>
+<h3 id="2-7-온라인-단계와의-계약">2.7 온라인 단계와의 계약</h3>
+<div class="tw"><table><thead><tr><th>온라인 모듈</th><th>ASG에서 읽는 것</th></tr></thead><tbody><tr><td>M6 부품 인식</td><td><code>catalog[].exemplar</code> crop, 단계별 등장 타입</td></tr><tr><td>M8 가이드 생성</td><td><code>steps[].verb</code> · 술어 · <code>count</code> · <code>tool</code> · <code>axis_2d</code></td></tr><tr><td>M9 상태 추적 · 진행</td><td><code>steps[].post</code> (검증할 엣지), <code>pre</code> (오류 판정)</td></tr><tr><td>D5 정보 카드</td><td><code>evidence</code> crop, <code>warnings</code></td></tr></tbody></table></div>
+<h3 id="2-8-조작-매뉴얼-lite-모드">2.8 조작 매뉴얼(lite 모드)</h3>
+<p>커피머신 같은 조작 매뉴얼도 같은 스키마로 담는다. 카탈로그 = 조작부(버튼·다이얼·포트), 술어 = <code>located_on</code> · <code>function_of</code>, 단계 = <code>press</code>·<code>turn</code> 같은 조작 verb이고, 편집은 엣지 대신 <strong>기기 상태 속성</strong>(mode, power)을 바꾼다. 제안서 원안 요구사항은 이 모드로 충족된다.</p>
+<hr/>
+<h2 id="3-method">3. Method</h2>
+<h3 id="3-1-파이프라인">3.1 파이프라인</h3>
+<figure class="fig"><svg style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1640" font-family="Malgun Gothic, Segoe UI, sans-serif">
+<rect x="0" y="0" width="1140" height="1640" fill="#ffffff"/>
+<defs>
+<marker id="ah-figoffpipelinesvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2a4a"/></marker>
+<marker id="ahl-figoffpipelinesvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d2691e"/></marker>
+<marker id="ahb-figoffpipelinesvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fed"/></marker>
+<marker id="ahg-figoffpipelinesvg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3b5"/></marker>
+</defs>
+<text x="20" y="30" font-size="17" font-weight="700" fill="#1b2a4a" text-anchor="start">Figure O1. 오프라인 파이프라인 — 조립 설명서 PDF → Assembly Scene Graph</text>
+<text x="20" y="50" font-size="11" font-weight="400" fill="#5b6478" text-anchor="start">단계마다 이전 상태 그래프를 조건으로 편집을 추론하고(③ 루프), 그래프 규칙 위반은 해당 단계만 재질의한다(④ repair 루프).</text>
+<rect x="40" y="70" width="1064" height="254" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="54" y="90" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">① 수집 · 정규화</text>
+<rect x="40" y="334" width="1064" height="330" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="54" y="354" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">② 문서 구조 · 부품 카탈로그 (L1)</text>
+<rect x="40" y="672" width="1064" height="468" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="54" y="692" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">③ 단계별 해석 — per-step loop, t = 1 … N (L3)</text>
+<rect x="40" y="1152" width="1064" height="470" rx="11" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="54" y="1172" font-size="11" font-weight="700" fill="#7b8396" text-anchor="start">④ 그래프 검증 · 출력</text>
+<rect x="325" y="88" width="230" height="40" rx="20" fill="#eaf6ee" stroke="#2e8b57" stroke-width="1.4"/>
+<text x="440" y="112.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">조립 설명서 PDF</text>
+<rect x="240" y="151" width="400" height="58" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="440" y="176" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S0 수집 · 정규화</text>
+<text x="440" y="193" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">페이지별 R 래스터 · V 벡터 · T 텍스트 · E 임베디드 이미지</text>
+<path d="M325,270 L440,232 L555,270 L440,308 Z" fill="#fffdf5" stroke="#1b2a4a" stroke-width="1.6"/>
+<text x="440" y="274.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">벡터 PDF?</text>
+<rect x="700" y="242" width="280" height="56" rx="8" fill="#fdeaea" stroke="#c0392b" stroke-width="1.4"/>
+<text x="840" y="266" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">래스터 경로</text>
+<text x="840" y="283" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">OCR + 기호 검출기(합성 데이터 학습)</text>
+<path d="M555,270 L700,270" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<text x="640" y="262" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="middle">N</text>
+<path d="M840,298 L840,329 L446,329" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<text x="428" y="324" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="end">Y</text>
+<rect x="240" y="352" width="400" height="52" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="440" y="374" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S1 페이지 분류</text>
+<text x="440" y="391" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">표지 · 안전 · 공구 · 인벤토리 · 단계 · 기타</text>
+<rect x="240" y="432" width="400" height="52" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="440" y="454" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S2 단계 · 패널 분할</text>
+<text x="440" y="471" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">단계 번호 · 패널 영역 · 확대 원 · 수량 배지</text>
+<path d="M315,545 L440,507 L565,545 L440,583 Z" fill="#fffdf5" stroke="#1b2a4a" stroke-width="1.6"/>
+<text x="440" y="541.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">인벤토리</text>
+<text x="440" y="557.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">페이지 있음?</text>
+<rect x="700" y="517" width="280" height="56" rx="8" fill="#fdeaea" stroke="#c0392b" stroke-width="1.4"/>
+<text x="840" y="541" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">콜아웃 집계 카탈로그</text>
+<text x="840" y="558" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">단계별 Nx + 품번 수집 → 타입별 합산</text>
+<path d="M565,545 L700,545" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<text x="640" y="537" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="middle">N</text>
+<path d="M840,573 L840,595 L446,595" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<text x="428" y="597" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="end">Y</text>
+<rect x="240" y="604" width="400" height="56" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="440" y="628" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S3 부품 카탈로그 (L1)</text>
+<text x="440" y="645" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">타입 · 품번 · 수량 · exemplar crop · 교체가능 여부</text>
+<rect x="240" y="702" width="400" height="56" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="440" y="726" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S4 그림 기호 파싱</text>
+<text x="440" y="743" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">점선 · 직선/곡선 화살표 · 확대 원 · X/✓ — 벡터 기하에서 직접</text>
+<rect x="240" y="786" width="400" height="56" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="440" y="810" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S5 부품 언급 그라운딩</text>
+<text x="440" y="827" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">콜아웃 품번 매칭 · exemplar 매칭 · 이전 서브어셈블리 추적</text>
+<rect x="230" y="867" width="420" height="78" rx="8" fill="#1b2a4a" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="440" y="893.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">S6 편집 추론 Δt  (VLM, 스키마 제약 디코딩)</text>
+<text x="440" y="910.5" font-size="11" font-weight="400" fill="#c8d4ea" text-anchor="middle">입력: 패널 + 카탈로그 시트 + 기호·언급 ID + G(t−1)</text>
+<text x="440" y="926.5" font-size="11" font-weight="400" fill="#c8d4ea" text-anchor="middle">출력: verb · 엣지/속성 편집 · 근거 ID · confidence</text>
+<rect x="230" y="971" width="420" height="58" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="440" y="996" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S7 상태 합성   G(t) = G(t−1) ⊕ Δt</text>
+<text x="440" y="1013" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">×N 반복 전개 · 서브어셈블리 갱신 · 파생 엣지(liaison)</text>
+<path d="M330,1088 L440,1052 L550,1088 L440,1124 Z" fill="#fffdf5" stroke="#1b2a4a" stroke-width="1.6"/>
+<text x="440" y="1092.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">마지막 단계?</text>
+<path d="M330,1088 L110,1088 L110,730 L236,730" fill="none" stroke="#d2691e" stroke-width="1.6" marker-end="url(#ahl-figoffpipelinesvg)" stroke-dasharray="5 3"/>
+<text x="318" y="1080" font-size="11" font-weight="700" fill="#d2691e" text-anchor="end">N</text>
+<text x="98" y="910" font-size="11" font-weight="700" fill="#d2691e" text-anchor="middle" transform="rotate(-90 98 910)">t ← t+1   다음 단계</text>
+<text x="452" y="1142" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="start">Y</text>
+<rect x="715" y="769" width="290" height="62" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="860" y="787.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">근거 ID 강제 (cite-or-drop)</text>
+<text x="860" y="804.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">모든 편집은 m·D·A ID를 인용해야 하며</text>
+<text x="860" y="820.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">인용 없는 편집은 버린다 → 환각 검출</text>
+<path d="M715,831 L715,880 L650,880" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="715" y="973" width="290" height="62" rx="8" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.4"/>
+<text x="860" y="991.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">교체가능 그룹</text>
+<text x="860" y="1008.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">동일 부품(목심 ×4)은 개별 ID 대신</text>
+<text x="860" y="1024.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">그룹 노드 + 수량으로 표현</text>
+<path d="M715,1004 L650,1004" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="220" y="1166" width="440" height="72" rx="8" fill="#eef3fd" stroke="#2f6fed" stroke-width="1.4"/>
+<text x="440" y="1189.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S8 그래프 검증 (R1–R7)</text>
+<text x="440" y="1206.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">수량 보존 · 최종 연결성 · 비순환 · 포트 용량</text>
+<text x="440" y="1222.5" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">타입 호환 · 도입 순서 · 근거 존재</text>
+<path d="M330,1300 L440,1264 L550,1300 L440,1336 Z" fill="#fffdf5" stroke="#1b2a4a" stroke-width="1.6"/>
+<text x="440" y="1304.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">위반 없음?</text>
+<path d="M730,1300 L840,1264 L950,1300 L840,1336 Z" fill="#fffdf5" stroke="#1b2a4a" stroke-width="1.6"/>
+<text x="840" y="1304.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">수정 &lt; 2회?</text>
+<path d="M550,1300 L730,1300" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<text x="640" y="1292" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="middle">N</text>
+<path d="M950,1300 L1080,1300 L1080,906 L654,906" fill="none" stroke="#d2691e" stroke-width="1.6" marker-end="url(#ahl-figoffpipelinesvg)" stroke-dasharray="5 3"/>
+<text x="1000" y="1292" font-size="11" font-weight="700" fill="#d2691e" text-anchor="middle">Y</text>
+<text x="1068" y="1110" font-size="11" font-weight="700" fill="#d2691e" text-anchor="middle" transform="rotate(-90 1068 1110)">위반 메시지와 함께 실패 단계만 재질의 (repair)</text>
+<path d="M840,1336 L840,1424" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<text x="850" y="1372" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="start">N → 검수 플래그</text>
+<path d="M305,1404 L440,1364 L575,1404 L440,1444 Z" fill="#fffdf5" stroke="#1b2a4a" stroke-width="1.6"/>
+<text x="440" y="1400.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">모든 항목</text>
+<text x="440" y="1416.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">confidence ≥ θ?</text>
+<rect x="700" y="1426" width="280" height="60" rx="8" fill="#fdeaea" stroke="#c0392b" stroke-width="1.4"/>
+<text x="840" y="1452" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S9 사람 검수</text>
+<text x="840" y="1469" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">report.html: 페이지 오버레이 + 그래프 + 플래그</text>
+<path d="M575,1404 L698,1440" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<text x="610" y="1412" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="middle">N</text>
+<rect x="220" y="1491" width="440" height="58" rx="8" fill="#eaf6ee" stroke="#2e8b57" stroke-width="1.4"/>
+<text x="440" y="1516" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">S10 내보내기</text>
+<text x="440" y="1533" font-size="11" font-weight="400" fill="#5b6478" text-anchor="middle">asg.json · catalog/ · evidence/ · states/ · report.html · log.jsonl</text>
+<path d="M840,1486 L840,1520 L664,1520" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<rect x="290" y="1572" width="300" height="40" rx="20" fill="#eaf6ee" stroke="#2e8b57" stroke-width="1.4"/>
+<text x="440" y="1596.5" font-size="13" font-weight="600" fill="#1b2a4a" text-anchor="middle">→ 온라인 단계 (Quest 3 런타임)</text>
+<text x="452" y="1356" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="start">Y</text>
+<text x="452" y="1470" font-size="11" font-weight="700" fill="#1b2a4a" text-anchor="start">Y</text>
+<path d="M440,128 L440,149" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,209 L440,230" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,308 L440,350" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,404 L440,430" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,484 L440,505" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,583 L440,602" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,660 L440,700" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,758 L440,784" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,842 L440,865" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,945 L440,969" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,1029 L440,1050" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,1124 L440,1164" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,1238 L440,1262" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,1336 L440,1362" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,1444 L440,1489" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+<path d="M440,1549 L440,1570" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#ah-figoffpipelinesvg)"/>
+</svg>
+</figure>
+<h3 id="3-2-단계별-명세">3.2 단계별 명세</h3>
+<div class="tw"><table><thead><tr><th>단계</th><th>입력 → 출력</th><th>방법 (핵심)</th><th>도구</th><th>실패 시</th></tr></thead><tbody><tr><td><strong>S0 수집·정규화</strong></td><td>PDF → R·V·T·E</td><td>300 dpi 렌더, <code>get_drawings()</code> · <code>get_text(&quot;dict&quot;)</code> · 이미지 목록</td><td>PyMuPDF / pypdfium2</td><td>스캔본 → 래스터 경로</td></tr><tr><td><strong>S1 페이지 분류</strong></td><td>페이지 → {표지·안전·공구·인벤토리·단계·기타}</td><td>규칙 우선(큰 숫자 개수, <code>Nx</code> 배지 수, 격자 배치) + 애매하면 VLM</td><td>규칙 + VLM</td><td>기타로 두고 S2에서 재판정</td></tr><tr><td><strong>S2 단계·패널 분할</strong></td><td>단계 페이지 → 패널(단계 번호, bbox, 확대 원, 콜아웃)</td><td>가장 큰 숫자 텍스트 = 단계 번호 → 번호 위치 기준 영역 분할 + 여백·프레임선</td><td>규칙 + DocLayout-YOLO</td><td>번호 OCR 실패 시 VLM 검증</td></tr><tr><td><strong>S3 카탈로그</strong></td><td>인벤토리 → 부품 타입(L1)</td><td><code>Nx</code>·품번 텍스트 ↔ 가장 가까운 선화 묶음 연결 → crop → VLM이 클래스 지정 → DINOv2로 중복 제거</td><td>PyMuPDF · DINOv2 · VLM</td><td>인벤토리 없음 → 콜아웃 집계</td></tr><tr><td><strong>S4 기호 파싱</strong></td><td>패널의 V(k) → 기호 목록(D·A·R·I·X ID)</td><td>점선(<code>dashes</code>), 화살촉, 곡선 화살표의 회전 방향, 원, 교차선을 <strong>기하 규칙</strong>으로</td><td>PyMuPDF · NumPy</td><td>래스터 기호 검출기</td></tr><tr><td><strong>S5 언급 그라운딩</strong></td><td>패널 + 카탈로그 → 언급 목록(m ID)</td><td>① 콜아웃 품번 정확 매칭 ② exemplar 매칭 ③ 이전 서브어셈블리 재등장 추적</td><td>SAM 3 · DINOv2 · VLM</td><td>낮은 confidence 표시</td></tr><tr><td><strong>S6 편집 추론</strong></td><td>패널 · 카탈로그 시트 · 기호/언급 ID · G(t−1) → Δt</td><td>스키마 제약 디코딩 + ID 인용 강제 + 3회 샘플 투표</td><td>Claude / Gemini · Qwen-VL · outlines</td><td>S8에서 재질의</td></tr><tr><td><strong>S7 상태 합성</strong></td><td>G(t−1), Δt → G(t)</td><td><code>×N</code> 전개, 연결 성분으로 서브어셈블리 갱신, 파생 엣지 계산, 선후관계</td><td>NetworkX</td><td>—</td></tr><tr><td><strong>S8 검증·수정</strong></td><td>G(0…N) → 위반 목록</td><td>규칙 R1–R7(§3.4), 위반 단계만 메시지와 함께 재질의(최대 2회)</td><td>NetworkX · jsonschema</td><td>검수 플래그</td></tr><tr><td><strong>S9 사람 검수</strong></td><td>플래그·저신뢰 항목 → 수정된 ASG</td><td>report.html에서 확인·수정, <strong>수정 시간 기록</strong></td><td>정적 웹 페이지</td><td>—</td></tr><tr><td><strong>S10 내보내기</strong></td><td>ASG → 파일 세트(§2.6)</td><td>JSON Schema 검증 후 저장</td><td>Pydantic · Graphviz</td><td>—</td></tr></tbody></table></div>
+<h3 id="3-3-핵심-설계-결정-여섯-가지">3.3 핵심 설계 결정 여섯 가지</h3>
+<p><strong>① 벡터 우선</strong> — 점선·화살표·회전 방향을 VLM의 시각 추론에 맡기지 않고 PDF 벡터에서 <strong>기하로 직접 읽는다.</strong> 좌표가 정확하고, 비용이 0에 가깝고, 재현된다. VLM에게는 &quot;이 점선이 무엇과 무엇을 잇는가&quot;라는 <strong>의미 결합</strong>만 맡긴다. 도해 이해 벤치마크의 높은 점수가 상당 부분 지름길 학습이라는 보고(Chimera, 2025)를 고려하면, VLM이 약한 부분을 구조로 덜어내는 것이 안전하다.</p>
+<p><strong>② 만들게 하지 말고 고르게 한다</strong> — VLM에게 <strong>카탈로그 시트</strong>(썸네일 + 타입 ID)를 주고 ID를 선택하게 한다. 부품 이름을 자유 생성하면 환각이 생긴다.</p>
+<p><strong>③ 근거 ID 인용 강제 (cite-or-drop)</strong> — 모든 편집은 S4·S5가 붙인 m·D·A ID를 <code>cites</code>에 넣어야 한다. 인용이 없거나, 인용한 ID가 그 패널에 없으면 편집을 버린다. 환각이 <strong>검출 가능한 형태</strong>가 된다.</p>
+<p><strong>④ 상태 조건부 추론</strong> — G(t−1)를 함께 준다. 그래야 &quot;이미 꽂힌 목심&quot;과 &quot;이번에 꽂을 목심&quot;을 구분하고, 앞 단계에서 만든 서브어셈블리가 다른 각도로 다시 그려져도 같은 것으로 읽는다.</p>
+<p><strong>⑤ 교체가능 그룹</strong> — 동일 부품은 그룹 노드 + 수량. 매뉴얼에 없는 정체성 정보를 요구하지 않는다.</p>
+<p><strong>⑥ Tier별 출력</strong> — 쉬운 정보부터 확정하고 어려운 정보는 상위 Tier로 분리해, 부분 실패가 전체 실패가 되지 않게 한다.</p>
+<h3 id="3-4-s4-기호-파싱-벡터-규칙">3.4 S4 기호 파싱 — 벡터 규칙</h3>
+<div class="tw"><table><thead><tr><th>기호</th><th>판정 규칙 (V 채널)</th><th>얻는 값</th></tr></thead><tbody><tr><td>점선 D</td><td>path의 <code>dashes</code>가 비어 있지 않음. 없으면 같은 직선 위 짧은 선분들의 규칙적 간격</td><td>양 끝점 → 대응 쌍, 방향 → <code>axis_2d</code></td></tr><tr><td>직선 화살표 A</td><td>선분 끝에 작은 채워진 삼각형(꼭짓점 3, 면적 작음)</td><td>시작·끝점, 방향</td></tr><tr><td>곡선 화살표 R</td><td>베지어(<code>c</code>) + 화살촉, 접선의 외적 부호</td><td>회전 중심 근사, 시계/반시계</td></tr><tr><td>확대 원 I</td><td>닫힌 베지어로 근사한 원 + 지시선</td><td>확대 대상 위치 → 고해상도 crop</td></tr><tr><td>X 표시</td><td>길이 비슷한 두 선분이 거의 직각으로 교차</td><td>금지 영역 → <code>warnings</code></td></tr><tr><td>수량 배지</td><td>T 채널 정규식 <code>^\d+\s*[x×]$</code></td><td><code>count</code></td></tr></tbody></table></div>
+<h3 id="3-5-s5-부품-언급-그라운딩-세-경로">3.5 S5 부품 언급 그라운딩 — 세 경로</h3>
+<ol>
+<li><strong>콜아웃 정확 매칭</strong> — 패널 구석 <code>2x 201</code> → 카탈로그 품번 201. 가장 확실하다.</li>
+<li><strong>exemplar 매칭</strong> — 분해도에 그려진 부품을 카탈로그 crop과 맞춘다. <strong>매뉴얼 선화 ↔ 매뉴얼 선화</strong>라 도메인이 같아서, 실물 사진 매칭보다 훨씬 쉽다. DINOv2 패치 유사도 또는 SAM 3 이미지 exemplar 프롬프트를 매뉴얼 페이지 자체에 적용한다.</li>
+<li><strong>서브어셈블리 재등장</strong> — 앞 단계 결과물이 다른 각도로 다시 그려진다. G(t−1)의 서브어셈블리 목록과 이전 패널 crop을 주고 VLM이 &quot;이것은 SA1&quot;인지 판단한다.</li>
+</ol>
+<h3 id="3-6-s6-편집-추론-vlm-입력-출력-구조">3.6 S6 편집 추론 — VLM 입력·출력 구조</h3>
+<pre class="code" data-lang="text"><code>[SYSTEM]   조립 설명서의 한 단계를 Scene Graph 편집으로 바꾼다. 아래 어휘 밖의 값은 쓸 수 없다.
+           verbs      = insert, screw, tighten, lock, place, slide, rotate_assembly, press, hammer, align, check
+           predicates = inserted_into, screwed_into, locked_by, rests_on, aligned_with, hinged_to
+[CATALOG]  (이미지) 카탈로그 시트 — A 측판 · B 선반 · F1 목심 · F2 나사 · T1 육각렌치, 썸네일마다 타입 ID
+[PANEL]    (이미지) 단계 3 패널 + 확대 원 2개 (고해상도 crop)
+[MENTIONS] m4 = F2 (콜아웃 &quot;4x 202&quot;) · m5 = B#1 (bbox …) · m6 = B#2 (bbox …) · m7 = A#2 (bbox …)
+[SYMBOLS]  D9–D12 점선: m4 쪽 끝 → m5·m6 위의 점 · A3 직선 화살표 방향 (1.0, 0.0)
+[STATE]    G2: SA1 = {A#1, B#1, B#2, F1{1-4}} · 비어 있는 포트: B#1.t1–2, B#2.t1–2, A#2.t1–4 · 분리: A#2, F2{1-4}
+[OUTPUT]   JSON Schema 강제 → {verb, count, tool, edits[], cites[], confidence}</code></pre>
+<p>같은 입력으로 3회 샘플링(또는 모델 2종)하고, 일치하는 편집만 채택한다. <strong>일치율이 곧 confidence</strong>다.</p>
+<h3 id="3-7-s8-그래프-검증-규칙">3.7 S8 그래프 검증 규칙</h3>
+<div class="tw"><table><thead><tr><th>규칙</th><th>검사</th><th>위반 시 재질의 메시지 예</th></tr></thead><tbody><tr><td><strong>R1 수량 보존</strong></td><td>타입별 사용 수 ≤ 카탈로그 수량, 끝에서 = (여분은 허용 후 표시)</td><td>&quot;F1을 6개 썼지만 카탈로그 수량은 4&quot;</td></tr><tr><td><strong>R2 최종 연결성</strong></td><td>G(N)에서 공구 제외 모든 인스턴스가 한 연결 성분</td><td>&quot;A#2가 어떤 부품에도 연결되지 않았다&quot;</td></tr><tr><td><strong>R3 비순환</strong></td><td>선후관계가 DAG</td><td>&quot;S5 ≺ S3 ≺ S5 순환&quot;</td></tr><tr><td><strong>R4 포트 용량</strong></td><td>한 포트에 패스너 하나</td><td>&quot;B#1.t1에 나사 2개&quot;</td></tr><tr><td><strong>R5 타입 호환</strong></td><td>술어–클래스 궁합 (screwed_into는 screw/bolt → threaded_hole)</td><td>&quot;목심을 screwed_into로 표현&quot;</td></tr><tr><td><strong>R6 도입 순서</strong></td><td>엣지에 쓰인 인스턴스·서브어셈블리가 그 시점에 존재</td><td>&quot;S2에서 아직 없는 SA2 사용&quot;</td></tr><tr><td><strong>R7 근거 존재</strong></td><td>모든 편집의 <code>cites</code>가 해당 패널의 ID</td><td>&quot;D15는 이 패널에 없다&quot;</td></tr></tbody></table></div>
+<p>위반이 있는 <strong>단계만</strong> 메시지와 함께 다시 묻는다(최대 2회). 그래도 남으면 검수 플래그.</p>
+<h3 id="3-8-비교-기준과-ablation">3.8 비교 기준과 ablation</h3>
+<div class="tw"><table><thead><tr><th>조건</th><th>내용</th><th>보이려는 것</th></tr></thead><tbody><tr><td><strong>B0 텍스트 전용</strong></td><td>OCR 텍스트 → LLM (RAG 계열에 해당)</td><td>그림 중심 매뉴얼에서는 원리적으로 실패한다</td></tr><tr><td><strong>B1 페이지 일괄 VLM</strong></td><td>페이지 이미지 한 장 → 전체 JSON 한 번에</td><td>구조 없는 end-to-end의 한계</td></tr><tr><td><strong>Ours</strong></td><td>S0–S10 전체</td><td>—</td></tr><tr><td>− S4</td><td>벡터 기호 파싱 제거</td><td>벡터 우선의 효과 (특히 Tier 3 · axis)</td></tr><tr><td>− 카탈로그 시트</td><td>부품을 자유 생성</td><td>select-not-generate의 효과</td></tr><tr><td>− 상태 조건</td><td>G(t−1) 제거</td><td>서브어셈블리 · 중복 단계 처리</td></tr><tr><td>− 검증 루프</td><td>S8 제거</td><td>repair의 효과</td></tr><tr><td>− 샘플 투표</td><td>1회 호출</td><td>confidence 보정</td></tr></tbody></table></div>
+<p>모델은 상용 1종 + 오픈 1종으로 돌려 <strong>방법이 특정 모델에 묶이지 않음</strong>을 보인다.</p>
+<hr/>
+<h2 id="4-평가-오프라인">4. 평가 (오프라인)</h2>
+<h3 id="4-1-ground-truth">4.1 Ground Truth</h3>
+<ul>
+<li><strong>Tier 1</strong>: IKEA-Manual의 주 부품 분해·조립 계획을 ASG로 변환해 재활용</li>
+<li><strong>Tier 2–3</strong>: 자체 15–20종에 패스너 · 술어 · verb · 포트 · axis를 직접 어노테이션. 30%는 2인 교차로 Cohen&#x27;s κ 보고</li>
+</ul>
+<h3 id="4-2-계층별-지표">4.2 계층별 지표</h3>
+<div class="tw"><table><thead><tr><th>대상</th><th>지표</th></tr></thead><tbody><tr><td>S1 페이지 분류</td><td>정확도</td></tr><tr><td>S2 단계 · 패널</td><td>단계 경계 F1, 패널 IoU</td></tr><tr><td>L1 카탈로그</td><td>타입 F1, 수량 정확도</td></tr><tr><td>S4 기호</td><td>점선 · 화살표 precision / recall (끝점 허용 오차 내)</td></tr><tr><td>S5 언급</td><td>패널별 검출 F1 (IoU ≥ 0.5)</td></tr><tr><td>L3 관계</td><td><strong>triplet Recall@K · mean Recall@K</strong> (장면 그래프 생성 분야 표준 지표), 쌍이 맞았을 때의 술어 정확도</td></tr><tr><td>L3 편집</td><td>단계별 편집 F1, verb 정확도</td></tr><tr><td>L3 순서</td><td>선후관계 엣지 F1, 주 부품 결합 순서의 Kendall τ</td></tr><tr><td>최종 그래프</td><td>정규화 그래프 편집 거리 (vs GT liaison graph)</td></tr><tr><td>검증</td><td>repair 전후 위반 수</td></tr><tr><td>자동화</td><td><strong>사람 수정 없이 통과한 단계 비율</strong>, 매뉴얼당 검수 시간 · 비용 · 소요 시간</td></tr></tbody></table></div>
+<h3 id="4-3-목표">4.3 목표</h3>
+<div class="tw"><table><thead><tr><th>항목</th><th>목표</th></tr></thead><tbody><tr><td>카탈로그 타입 F1 / 수량 정확도</td><td>≥ 0.90 / ≥ 0.95</td></tr><tr><td>Tier 1 liaison 엣지 F1 · verb 정확도</td><td>≥ 0.85</td></tr><tr><td>Tier 2 패스너 엣지 F1</td><td>≥ 0.75</td></tr><tr><td>수정 없이 통과한 단계 비율</td><td>≥ 70%</td></tr><tr><td>매뉴얼당 검수 시간</td><td>≤ 10분</td></tr><tr><td>제안서 정량 목표</td><td>제품 1종에서 절차 ≥ 5개 · 부품 ≥ 5개 · 올바른 연결 ≥ 80%</td></tr></tbody></table></div>
+<hr/>
+<h2 id="5-일정-6주">5. 일정 (6주)</h2>
+<div class="tw"><table><thead><tr><th>주</th><th>작업</th><th>산출물</th></tr></thead><tbody><tr><td>W1</td><td>코퍼스 5종 선정 · <strong>벡터 비율 실측</strong> · 스키마 v0.2 · S0 · S1</td><td>정규화 결과, 페이지 분류 정확도</td></tr><tr><td>W2</td><td>S2 · S3 · 어노테이션 가이드 · 5종 GT (Tier 1–2)</td><td>카탈로그 F1</td></tr><tr><td>W3</td><td>S4 · S5</td><td>기호 P/R, 언급 F1</td></tr><tr><td>W4</td><td>S6 · S7 · B1 기준선</td><td><strong>실제 asg.json 5종</strong> — 온라인 개발의 mock ASG를 이것으로 교체</td></tr><tr><td>W5</td><td>S8 · S9 · B0 · ablation</td><td>repair 효과, 검수 시간</td></tr><tr><td>W6</td><td>15–20종으로 확장 · 전체 평가 · 실패 유형 분석</td><td>결과표, 실패 사례집</td></tr></tbody></table></div>
+<hr/>
+<h2 id="6-리스크와-미해결-문제">6. 리스크와 미해결 문제</h2>
+<div class="tw"><table><thead><tr><th>문제</th><th>대응</th></tr></thead><tbody><tr><td>스캔본 PDF (벡터 없음)</td><td>래스터 경로: 화살표·점선을 매뉴얼 배경에 합성해 학습한 소형 검출기</td></tr><tr><td>좌우 대칭 · 거울 부품</td><td><code>side</code> 속성 + 낮은 confidence, 최종 판정은 온라인 인식에 넘김</td></tr><tr><td>그림에 없는 암묵적 단계</td><td>R6(도입 순서) 위반으로 검출 → 검수</td></tr><tr><td>2D 그림에서 3D 축</td><td>오프라인은 <code>axis_2d</code> + 시점 힌트만 저장. 3D는 온라인 proxy · 포즈로 해결 — <strong>과장하지 않는다</strong></td></tr><tr><td>서브어셈블리 재등장 인식 실패</td><td>상태 조건 + 이전 패널 crop을 카탈로그 시트에 추가</td></tr><tr><td>VLM 도해 이해의 불안정</td><td>ablation과 실패 유형 분석으로 정량화해 보고</td></tr></tbody></table></div>
+<hr/>
+<h2 id="7-다음에-정할-것">7. 다음에 정할 것</h2>
+<ol>
+<li><strong>첫 5종 매뉴얼</strong> — T1 ×2 · T2 ×2 · T3 ×1</li>
+<li><strong>상용 VLM 사용 범위</strong> — 오프라인이라 지연은 문제가 아니고, 비용과 데이터 정책만 보면 된다</li>
+<li><strong>1차 마일스톤 Tier</strong> — Tier 2까지 W4, Tier 3은 W5 이후 권장</li>
+<li><strong>어노테이션 2인 교차</strong> — κ 보고를 위한 보조 인력 1명</li>
+</ol>
+<hr/>
+<h2 id="참고문헌">참고문헌</h2>
+<ul>
+<li>Johnson et al. <strong>Image Retrieval using Scene Graphs.</strong> CVPR 2015.</li>
+<li>Xu et al. <strong>Scene Graph Generation by Iterative Message Passing.</strong> CVPR 2017. <em>(triplet Recall@K)</em></li>
+<li>Armeni et al. <strong>3D Scene Graph: A Structure for Unified Semantics, 3D Space, and Camera.</strong> ICCV 2019.</li>
+<li>Hughes, Chang, Carlone. <strong>Hydra: A Real-time Spatial Perception System for 3D Scene Graph Construction and Optimization.</strong> RSS 2022.</li>
+<li>Ji, Krishna, Fei-Fei, Niebles. <strong>Action Genome: Actions as Compositions of Spatio-temporal Scene Graphs.</strong> CVPR 2020.</li>
+<li>Homem de Mello, Sanderson. <strong>AND/OR Graph Representation of Assembly Plans.</strong> IEEE Trans. Robotics and Automation, 1990.</li>
+<li>Wang et al. <strong>IKEA-Manual: Seeing Shape Assembly Step by Step.</strong> NeurIPS 2022 D&amp;B. <a href="https://arxiv.org/abs/2302.01881" target="_blank" rel="noopener">arXiv:2302.01881</a></li>
+<li><strong>IKEA Video Manuals.</strong> NeurIPS 2024 D&amp;B.</li>
+<li><strong>Manual-PA: Learning 3D Part Assembly from Instruction Diagrams.</strong> <a href="https://arxiv.org/abs/2411.18011" target="_blank" rel="noopener">arXiv:2411.18011</a></li>
+<li><strong>SAM 3: Segment Anything with Concepts.</strong> 2025. <a href="https://arxiv.org/abs/2511.16719" target="_blank" rel="noopener">arXiv:2511.16719</a></li>
+<li><strong>Chimera: Diagnosing Shortcut Learning in Visual-Language Understanding.</strong> 2025. <a href="https://arxiv.org/abs/2509.22437" target="_blank" rel="noopener">arXiv:2509.22437</a></li>
+<li>Seiler et al. <strong>Combining Retrieval-Augmented Generation and Augmented Reality for Automatic Assembly Instructions.</strong> IEEE VRW 2026.</li>
+<li>Zhao et al. <strong>Guided Reality: Generating Visually-Enriched AR Task Guidance with LLMs and Vision Models.</strong> UIST 2025. <a href="https://arxiv.org/abs/2508.03547" target="_blank" rel="noopener">arXiv:2508.03547</a></li>
+<li>PyMuPDF — <a href="https://pymupdf.readthedocs.io/en/latest/page.html#Page.get_drawings" target="_blank" rel="noopener"><code>Page.get_drawings()</code> 문서</a></li>
+</ul></main>
+</div>
+<a class="top" href="#" title="맨 위로">&#8593;</a>
+<script>
+const ls=[...document.querySelectorAll('nav a')],hs=ls.map(a=>document.querySelector(a.getAttribute('href')));
+function upd(){let k=0;hs.forEach((h,j)=>{if(h&&h.getBoundingClientRect().top<140)k=j});
+ls.forEach((a,j)=>a.classList.toggle('active',j===k));}
+document.addEventListener('scroll',upd,{passive:true});upd();
+</script>
+</body></html>
