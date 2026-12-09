@@ -88,83 +88,11 @@
    "id": "P0",
    "kind": "part",
    "label": "P0",
-   "sub": "",
-   "shape": "A",
-   "same_shape": [
-    "P0",
-    "P1",
-    "P4"
-   ],
-   "x": 526.4,
-   "y": 75.9
-  },
-  {
-   "id": "P1",
-   "kind": "part",
-   "label": "P1",
-   "sub": "",
-   "shape": "A",
-   "same_shape": [
-    "P0",
-    "P1",
-    "P4"
-   ],
-   "x": 550.0,
-   "y": 318.7
-  },
-  {
-   "id": "P2",
-   "kind": "part",
-   "label": "P2",
-   "sub": "",
+   "sub": "관측 조립체 루트",
    "shape": "",
    "same_shape": [],
-   "x": 66.1,
-   "y": 355.1
-  },
-  {
-   "id": "P3",
-   "kind": "part",
-   "label": "P3",
-   "sub": "",
-   "shape": "",
-   "same_shape": [],
-   "x": 310.5,
-   "y": 369.8
-  },
-  {
-   "id": "P4",
-   "kind": "part",
-   "label": "P4",
-   "sub": "",
-   "shape": "A",
-   "same_shape": [
-    "P0",
-    "P1",
-    "P4"
-   ],
-   "x": 50.0,
-   "y": 112.5
-  },
-  {
-   "id": "P5",
-   "kind": "part",
-   "label": "P5",
-   "sub": "",
-   "shape": "",
-   "same_shape": [],
-   "x": 299.7,
-   "y": 225.7
-  },
-  {
-   "id": "P6",
-   "kind": "part",
-   "label": "P6",
-   "sub": "",
-   "shape": "",
-   "same_shape": [],
-   "x": 284.9,
-   "y": 57.4
+   "x": 303.7,
+   "y": 220.3
   },
   {
    "id": "T100092",
@@ -188,8 +116,8 @@
    "mark": 2,
    "color": "#e63946",
    "class": "screw",
-   "x": 422.0,
-   "y": 222.5
+   "x": 246.5,
+   "y": 352.7
   },
   {
    "id": "H118597#2",
@@ -200,8 +128,8 @@
    "mark": 2,
    "color": "#e63946",
    "class": "screw",
-   "x": 441.9,
-   "y": 234.5
+   "x": 550.0,
+   "y": 288.6
   },
   {
    "id": "H118597#3",
@@ -212,8 +140,8 @@
    "mark": 2,
    "color": "#e63946",
    "class": "screw",
-   "x": 438.9,
-   "y": 353.6
+   "x": 290.6,
+   "y": 40.0
   },
   {
    "id": "H118597#4",
@@ -224,8 +152,8 @@
    "mark": 2,
    "color": "#e63946",
    "class": "screw",
-   "x": 443.8,
-   "y": 380.3
+   "x": 165.7,
+   "y": 158.0
   },
   {
    "id": "H118597#5",
@@ -236,8 +164,8 @@
    "mark": 2,
    "color": "#e63946",
    "class": "screw",
-   "x": 181.2,
-   "y": 372.8
+   "x": 449.5,
+   "y": 371.7
   },
   {
    "id": "H118597#6",
@@ -248,8 +176,8 @@
    "mark": 2,
    "color": "#e63946",
    "class": "screw",
-   "x": 180.6,
-   "y": 400.0
+   "x": 171.3,
+   "y": 67.7
   },
   {
    "id": "H118597#7",
@@ -260,8 +188,8 @@
    "mark": 2,
    "color": "#e63946",
    "class": "screw",
-   "x": 158.9,
-   "y": 256.0
+   "x": 143.2,
+   "y": 366.8
   },
   {
    "id": "H118597#8",
@@ -272,8 +200,8 @@
    "mark": 2,
    "color": "#e63946",
    "class": "screw",
-   "x": 177.0,
-   "y": 241.3
+   "x": 60.4,
+   "y": 138.8
   },
   {
    "id": "H118577#1",
@@ -284,8 +212,8 @@
    "mark": 3,
    "color": "#8e44ad",
    "class": "bolt",
-   "x": 413.1,
-   "y": 40.0
+   "x": 451.1,
+   "y": 65.8
   },
   {
    "id": "H118577#2",
@@ -296,8 +224,8 @@
    "mark": 3,
    "color": "#8e44ad",
    "class": "bolt",
-   "x": 432.9,
-   "y": 174.6
+   "x": 329.4,
+   "y": 400.0
   },
   {
    "id": "H118577#3",
@@ -308,8 +236,8 @@
    "mark": 3,
    "color": "#8e44ad",
    "class": "bolt",
-   "x": 158.1,
-   "y": 195.3
+   "x": 92.4,
+   "y": 297.4
   },
   {
    "id": "H118577#4",
@@ -320,8 +248,8 @@
    "mark": 3,
    "color": "#8e44ad",
    "class": "bolt",
-   "x": 155.8,
-   "y": 59.8
+   "x": 518.8,
+   "y": 135.6
   },
   {
    "id": "H118578#1",
@@ -332,8 +260,8 @@
    "mark": 4,
    "color": "#2e8b57",
    "class": "other",
-   "x": 344.2,
-   "y": 177.8
+   "x": 433.7,
+   "y": 293.3
   },
   {
    "id": "H118578#2",
@@ -344,8 +272,8 @@
    "mark": 4,
    "color": "#2e8b57",
    "class": "other",
-   "x": 247.4,
-   "y": 187.6
+   "x": 549.4,
+   "y": 206.8
   },
   {
    "id": "H118578#3",
@@ -356,8 +284,8 @@
    "mark": 4,
    "color": "#2e8b57",
    "class": "other",
-   "x": 305.8,
-   "y": 289.3
+   "x": 50.0,
+   "y": 228.8
   },
   {
    "id": "H118578#4",
@@ -368,47 +296,11 @@
    "mark": 4,
    "color": "#2e8b57",
    "class": "other",
-   "x": 292.5,
-   "y": 150.4
+   "x": 357.5,
+   "y": 106.2
   }
  ],
  "edges": [
-  {
-   "id": "E:P0-P6",
-   "a": "P0",
-   "b": "P6",
-   "kind": "joined",
-   "step": 1,
-   "verb": "screw",
-   "label": "screw · 단계 1"
-  },
-  {
-   "id": "E:P1-P6",
-   "a": "P1",
-   "b": "P6",
-   "kind": "joined",
-   "step": 1,
-   "verb": "screw",
-   "label": ""
-  },
-  {
-   "id": "E:P2-P6",
-   "a": "P2",
-   "b": "P6",
-   "kind": "joined",
-   "step": 1,
-   "verb": "screw",
-   "label": ""
-  },
-  {
-   "id": "E:P4-P6",
-   "a": "P4",
-   "b": "P6",
-   "kind": "joined",
-   "step": 1,
-   "verb": "screw",
-   "label": ""
-  },
   {
    "id": "F:H118577#1-P0",
    "a": "H118577#1",
@@ -416,129 +308,45 @@
    "kind": "fastens",
    "step": 1,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#8e44ad",
    "label": "screw ×4"
   },
   {
-   "id": "F:H118577#1-P6",
-   "a": "H118577#1",
-   "b": "P6",
-   "kind": "fastens",
-   "step": 1,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#8e44ad",
-   "label": ""
-  },
-  {
-   "id": "F:H118577#2-P1",
+   "id": "F:H118577#2-P0",
    "a": "H118577#2",
-   "b": "P1",
+   "b": "P0",
    "kind": "fastens",
    "step": 1,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#8e44ad",
    "label": ""
   },
   {
-   "id": "F:H118577#2-P6",
-   "a": "H118577#2",
-   "b": "P6",
-   "kind": "fastens",
-   "step": 1,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#8e44ad",
-   "label": ""
-  },
-  {
-   "id": "F:H118577#3-P2",
+   "id": "F:H118577#3-P0",
    "a": "H118577#3",
-   "b": "P2",
+   "b": "P0",
    "kind": "fastens",
    "step": 1,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#8e44ad",
    "label": ""
   },
   {
-   "id": "F:H118577#3-P6",
-   "a": "H118577#3",
-   "b": "P6",
-   "kind": "fastens",
-   "step": 1,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#8e44ad",
-   "label": ""
-  },
-  {
-   "id": "F:H118577#4-P4",
+   "id": "F:H118577#4-P0",
    "a": "H118577#4",
-   "b": "P4",
+   "b": "P0",
    "kind": "fastens",
    "step": 1,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#8e44ad",
-   "label": ""
-  },
-  {
-   "id": "F:H118577#4-P6",
-   "a": "H118577#4",
-   "b": "P6",
-   "kind": "fastens",
-   "step": 1,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#8e44ad",
-   "label": ""
-  },
-  {
-   "id": "E:P0-P3",
-   "a": "P0",
-   "b": "P3",
-   "kind": "joined",
-   "step": 2,
-   "verb": "screw",
-   "label": "screw · 단계 2"
-  },
-  {
-   "id": "E:P1-P3",
-   "a": "P1",
-   "b": "P3",
-   "kind": "joined",
-   "step": 2,
-   "verb": "screw",
-   "label": ""
-  },
-  {
-   "id": "E:P2-P3",
-   "a": "P2",
-   "b": "P3",
-   "kind": "joined",
-   "step": 2,
-   "verb": "screw",
-   "label": ""
-  },
-  {
-   "id": "E:P3-P4",
-   "a": "P3",
-   "b": "P4",
-   "kind": "joined",
-   "step": 2,
-   "verb": "screw",
    "label": ""
   },
   {
@@ -548,22 +356,10 @@
    "kind": "fastens",
    "step": 2,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#e63946",
    "label": "screw ×8"
-  },
-  {
-   "id": "F:H118597#1-P3",
-   "a": "H118597#1",
-   "b": "P3",
-   "kind": "fastens",
-   "step": 2,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#e63946",
-   "label": ""
   },
   {
    "id": "F:H118597#2-P0",
@@ -572,256 +368,127 @@
    "kind": "fastens",
    "step": 2,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#e63946",
    "label": ""
   },
   {
-   "id": "F:H118597#2-P3",
-   "a": "H118597#2",
-   "b": "P3",
-   "kind": "fastens",
-   "step": 2,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#e63946",
-   "label": ""
-  },
-  {
-   "id": "F:H118597#3-P1",
+   "id": "F:H118597#3-P0",
    "a": "H118597#3",
-   "b": "P1",
+   "b": "P0",
    "kind": "fastens",
    "step": 2,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#e63946",
    "label": ""
   },
   {
-   "id": "F:H118597#3-P3",
-   "a": "H118597#3",
-   "b": "P3",
-   "kind": "fastens",
-   "step": 2,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#e63946",
-   "label": ""
-  },
-  {
-   "id": "F:H118597#4-P1",
+   "id": "F:H118597#4-P0",
    "a": "H118597#4",
-   "b": "P1",
+   "b": "P0",
    "kind": "fastens",
    "step": 2,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#e63946",
    "label": ""
   },
   {
-   "id": "F:H118597#4-P3",
-   "a": "H118597#4",
-   "b": "P3",
-   "kind": "fastens",
-   "step": 2,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#e63946",
-   "label": ""
-  },
-  {
-   "id": "F:H118597#5-P2",
+   "id": "F:H118597#5-P0",
    "a": "H118597#5",
-   "b": "P2",
+   "b": "P0",
    "kind": "fastens",
    "step": 2,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#e63946",
    "label": ""
   },
   {
-   "id": "F:H118597#5-P3",
-   "a": "H118597#5",
-   "b": "P3",
-   "kind": "fastens",
-   "step": 2,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#e63946",
-   "label": ""
-  },
-  {
-   "id": "F:H118597#6-P2",
+   "id": "F:H118597#6-P0",
    "a": "H118597#6",
-   "b": "P2",
+   "b": "P0",
    "kind": "fastens",
    "step": 2,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#e63946",
    "label": ""
   },
   {
-   "id": "F:H118597#6-P3",
-   "a": "H118597#6",
-   "b": "P3",
-   "kind": "fastens",
-   "step": 2,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#e63946",
-   "label": ""
-  },
-  {
-   "id": "F:H118597#7-P3",
+   "id": "F:H118597#7-P0",
    "a": "H118597#7",
-   "b": "P3",
+   "b": "P0",
    "kind": "fastens",
    "step": 2,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#e63946",
    "label": ""
   },
   {
-   "id": "F:H118597#7-P4",
-   "a": "H118597#7",
-   "b": "P4",
-   "kind": "fastens",
-   "step": 2,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#e63946",
-   "label": ""
-  },
-  {
-   "id": "F:H118597#8-P3",
+   "id": "F:H118597#8-P0",
    "a": "H118597#8",
-   "b": "P3",
+   "b": "P0",
    "kind": "fastens",
    "step": 2,
    "verb": "screw",
-   "assign": "per-join",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#e63946",
    "label": ""
   },
   {
-   "id": "F:H118597#8-P4",
-   "a": "H118597#8",
-   "b": "P4",
-   "kind": "fastens",
-   "step": 2,
-   "verb": "screw",
-   "assign": "per-join",
-   "src": "callout",
-   "color": "#e63946",
-   "label": ""
-  },
-  {
-   "id": "E:P0-P5",
-   "a": "P0",
-   "b": "P5",
-   "kind": "joined",
-   "step": 4,
-   "verb": "place",
-   "label": "place · 단계 4"
-  },
-  {
-   "id": "E:P1-P5",
-   "a": "P1",
-   "b": "P5",
-   "kind": "joined",
-   "step": 4,
-   "verb": "place",
-   "label": ""
-  },
-  {
-   "id": "E:P2-P5",
-   "a": "P2",
-   "b": "P5",
-   "kind": "joined",
-   "step": 4,
-   "verb": "place",
-   "label": ""
-  },
-  {
-   "id": "E:P3-P5",
-   "a": "P3",
-   "b": "P5",
-   "kind": "joined",
-   "step": 4,
-   "verb": "place",
-   "label": ""
-  },
-  {
-   "id": "E:P4-P5",
-   "a": "P4",
-   "b": "P5",
-   "kind": "joined",
-   "step": 4,
-   "verb": "place",
-   "label": ""
-  },
-  {
-   "id": "F:H118578#1-P5",
+   "id": "F:H118578#1-P0",
    "a": "H118578#1",
-   "b": "P5",
+   "b": "P0",
    "kind": "fastens",
    "step": 4,
    "verb": null,
-   "assign": "hub",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#2e8b57",
    "label": "×4"
   },
   {
-   "id": "F:H118578#2-P5",
+   "id": "F:H118578#2-P0",
    "a": "H118578#2",
-   "b": "P5",
+   "b": "P0",
    "kind": "fastens",
    "step": 4,
    "verb": null,
-   "assign": "hub",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#2e8b57",
    "label": ""
   },
   {
-   "id": "F:H118578#3-P5",
+   "id": "F:H118578#3-P0",
    "a": "H118578#3",
-   "b": "P5",
+   "b": "P0",
    "kind": "fastens",
    "step": 4,
    "verb": null,
-   "assign": "hub",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#2e8b57",
    "label": ""
   },
   {
-   "id": "F:H118578#4-P5",
+   "id": "F:H118578#4-P0",
    "a": "H118578#4",
-   "b": "P5",
+   "b": "P0",
    "kind": "fastens",
    "step": 4,
    "verb": null,
-   "assign": "hub",
+   "assign": "assembly-root",
    "src": "callout",
    "color": "#2e8b57",
    "label": ""
@@ -841,27 +508,15 @@
    "info": {
     "제품명 (OCR)": "KLINGSBO",
     "종류 (API)": "table (1.00)",
-    "주 부품 (IKEA-Manual)": "7개 — 모두 분리된 상태 G0",
-    "같은 모양 묶음": "A: P0 · P1 · P4"
+    "주 부품": "개별 부품 정답 없음 — 관측 조립체 루트 P0만 사용",
+    "같은 모양 묶음": "사용하지 않음 (외부 정답 없음)"
    },
    "add_nodes": [
-    "P0",
-    "P1",
-    "P2",
-    "P3",
-    "P4",
-    "P5",
-    "P6"
+    "P0"
    ],
    "add_edges": [],
    "status": {
-    "P0": "loose",
-    "P1": "loose",
-    "P2": "loose",
-    "P3": "loose",
-    "P4": "loose",
-    "P5": "loose",
-    "P6": "loose"
+    "P0": "loose"
    },
    "marks": [],
    "used_now": {},
@@ -1005,32 +660,19 @@
     "동작 (API)": "screw(나사 조이기) 0.94",
     "대표 동작": "screw (나사 조이기)",
     "사용 하드웨어": "118577×4 [callout]",
-    "주 부품 결합 (IKEA-Manual)": "P0–P6 · P1–P6 · P2–P6 · P4–P6",
+    "주 부품 결합": "없음 — 외부 정답 없이 관측 조립체 루트 P0에 하드웨어 사용만 연결",
     "공구": "없음",
     "단계 번호 확인 (API)": "인쇄된 번호 1 (p 1.00) 일치",
     "X 표시": "있음 — 잘못된 방법·부품을 지운 그림 (1.00)"
    },
    "add_nodes": [],
    "add_edges": [
-    "E:P0-P6",
-    "E:P1-P6",
-    "E:P2-P6",
-    "E:P4-P6",
     "F:H118577#1-P0",
-    "F:H118577#1-P6",
-    "F:H118577#2-P1",
-    "F:H118577#2-P6",
-    "F:H118577#3-P2",
-    "F:H118577#3-P6",
-    "F:H118577#4-P4",
-    "F:H118577#4-P6"
+    "F:H118577#2-P0",
+    "F:H118577#3-P0",
+    "F:H118577#4-P0"
    ],
    "status": {
-    "P0": "joined",
-    "P6": "joined",
-    "P1": "joined",
-    "P2": "joined",
-    "P4": "joined",
     "H118577#1": "used",
     "H118577#2": "used",
     "H118577#3": "used",
@@ -1072,39 +714,22 @@
     "동작 (API)": "screw(나사 조이기) 0.95 · lock(잠그기) 0.80",
     "대표 동작": "screw (나사 조이기)",
     "사용 하드웨어": "118597×8 [callout]",
-    "주 부품 결합 (IKEA-Manual)": "P0–P3 · P1–P3 · P2–P3 · P3–P4",
+    "주 부품 결합": "없음 — 외부 정답 없이 관측 조립체 루트 P0에 하드웨어 사용만 연결",
     "공구": "100092 (allen_key)",
     "단계 번호 확인 (API)": "인쇄된 번호 2 (p 1.00) 일치"
    },
    "add_nodes": [],
    "add_edges": [
-    "E:P0-P3",
-    "E:P1-P3",
-    "E:P2-P3",
-    "E:P3-P4",
     "F:H118597#1-P0",
-    "F:H118597#1-P3",
     "F:H118597#2-P0",
-    "F:H118597#2-P3",
-    "F:H118597#3-P1",
-    "F:H118597#3-P3",
-    "F:H118597#4-P1",
-    "F:H118597#4-P3",
-    "F:H118597#5-P2",
-    "F:H118597#5-P3",
-    "F:H118597#6-P2",
-    "F:H118597#6-P3",
-    "F:H118597#7-P3",
-    "F:H118597#7-P4",
-    "F:H118597#8-P3",
-    "F:H118597#8-P4"
+    "F:H118597#3-P0",
+    "F:H118597#4-P0",
+    "F:H118597#5-P0",
+    "F:H118597#6-P0",
+    "F:H118597#7-P0",
+    "F:H118597#8-P0"
    ],
    "status": {
-    "P0": "joined",
-    "P3": "joined",
-    "P1": "joined",
-    "P2": "joined",
-    "P4": "joined",
     "H118597#1": "used",
     "H118597#2": "used",
     "H118597#3": "used",
@@ -1154,7 +779,7 @@
     "동작 (API)": "screw(나사 조이기) 0.97 · tighten(다시 조이기) 0.82",
     "대표 동작": "tighten (다시 조이기)",
     "사용 하드웨어": "없음",
-    "주 부품 결합 (IKEA-Manual)": "없음",
+    "주 부품 결합": "없음 — 외부 정답 없이 관측 조립체 루트 P0에 하드웨어 사용만 연결",
     "공구": "100092 (allen_key)",
     "단계 번호 확인 (API)": "인쇄된 번호 3 (p 1.00) 일치"
    },
@@ -1200,29 +825,18 @@
     "동작 (API)": "place(올려놓기) 0.95 · press(누르기) 0.89 · slide(밀어 넣기) 0.88",
     "대표 동작": "place (올려놓기)",
     "사용 하드웨어": "118578×4 [callout]",
-    "주 부품 결합 (IKEA-Manual)": "P0–P5 · P1–P5 · P2–P5 · P3–P5 · P4–P5",
+    "주 부품 결합": "없음 — 외부 정답 없이 관측 조립체 루트 P0에 하드웨어 사용만 연결",
     "공구": "없음",
     "단계 번호 확인 (API)": "인쇄된 번호 4 (p 1.00) 일치"
    },
    "add_nodes": [],
    "add_edges": [
-    "E:P0-P5",
-    "E:P1-P5",
-    "E:P2-P5",
-    "E:P3-P5",
-    "E:P4-P5",
-    "F:H118578#1-P5",
-    "F:H118578#2-P5",
-    "F:H118578#3-P5",
-    "F:H118578#4-P5"
+    "F:H118578#1-P0",
+    "F:H118578#2-P0",
+    "F:H118578#3-P0",
+    "F:H118578#4-P0"
    ],
    "status": {
-    "P0": "joined",
-    "P5": "joined",
-    "P1": "joined",
-    "P2": "joined",
-    "P3": "joined",
-    "P4": "joined",
     "H118578#1": "used",
     "H118578#2": "used",
     "H118578#3": "used",
@@ -1253,100 +867,46 @@
    ]
   }
  ],
- "alignment": [
+ "panels": [
   {
-   "gt_step": 0,
+   "panel_step": 1,
    "page": 3,
-   "mask_bbox": [
-    93.0,
-    36.7,
-    378.6,
-    389.1
-   ],
-   "manual_step": 1,
-   "pairs": [
-    [
-     0,
-     6
-    ],
-    [
-     1,
-     6
-    ],
-    [
-     2,
-     6
-    ],
-    [
-     4,
-     6
-    ]
-   ],
-   "overlap": 1.0
+   "bbox": [
+    12,
+    37.4,
+    583.3,
+    419.0
+   ]
   },
   {
-   "gt_step": 1,
+   "panel_step": 2,
    "page": 3,
-   "mask_bbox": [
-    263.9,
-    428.8,
-    513.6,
-    770.7
-   ],
-   "manual_step": 2,
-   "pairs": [
-    [
-     0,
-     3
-    ],
-    [
-     1,
-     3
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     3,
-     4
-    ]
-   ],
-   "overlap": 1.0
+   "bbox": [
+    12,
+    419.0,
+    583.3,
+    813.9
+   ]
   },
   {
-   "gt_step": 2,
+   "panel_step": 3,
    "page": 4,
-   "mask_bbox": [
-    213.7,
-    395.8,
-    479.1,
-    770.7
-   ],
-   "manual_step": 4,
-   "pairs": [
-    [
-     0,
-     5
-    ],
-    [
-     1,
-     5
-    ],
-    [
-     2,
-     5
-    ],
-    [
-     3,
-     5
-    ],
-    [
-     4,
-     5
-    ]
-   ],
-   "overlap": 0.94
+   "bbox": [
+    12,
+    37.4,
+    583.3,
+    419.0
+   ]
+  },
+  {
+   "panel_step": 4,
+   "page": 4,
+   "bbox": [
+    12,
+    419.0,
+    583.3,
+    813.9
+   ]
   }
  ],
  "band": {
@@ -1362,7 +922,7 @@
  },
  "sg_height": 492,
  "sources": {
-  "parts + part-part edges": "IKEA-Manual GT (main_data.json), aligned by mask overlap",
+  "parts + part-part edges": "not inferred; external answer files are not used (assembly root P0 only)",
   "hardware items, callouts, steps, regions": "PDF + RapidOCR + rules",
   "hardware class, verbs, tools, per-step use": "Decisions API"
  },
