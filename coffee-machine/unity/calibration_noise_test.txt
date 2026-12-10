@@ -1,3 +1,4 @@
-touch noise 0 mm -> anchor error mean 0.0 mm, 95% 0.0 mm, max 0.0 mm
-touch noise 5 mm -> anchor error mean 9.7 mm, 95% 20.0 mm, max 51.7 mm
-touch noise 10 mm -> anchor error mean 19.2 mm, 95% 39.2 mm, max 114.6 mm
+3pt front (FBL,FBR,FTL)    touch noise 5 mm -> anchor error mean 9.8 mm, 95% 20.9 mm, max 58.1 mm
+4pt + back-top-right       touch noise 5 mm -> anchor error mean 4.4 mm, 95% 8.0 mm, max 17.2 mm
+5pt + front-top-right      touch noise 5 mm -> anchor error mean 4.2 mm, 95% 7.5 mm, max 16.4 mm
+max |Horn(power iteration) - Kabsch(SVD)| over 500 random poses: 4.3505821348266416e-08
