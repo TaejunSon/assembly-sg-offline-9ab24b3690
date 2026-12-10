@@ -8532,12 +8532,12 @@
   "auto_content_coverage": {
    "procedures": 25,
    "steps": 117,
-   "steps_with_anchored_content": 77,
-   "ratio": 0.658,
+   "steps_with_anchored_content": 79,
+   "ratio": 0.675,
    "distinct_anchors_used": 20,
    "links_by": {
     "figure_label": 91,
-    "name": 13,
+    "name": 15,
     "drink_icon_list": 6
    }
   }
@@ -13015,6 +13015,27 @@
         "rule": "C1",
         "text": "Take out the old AquaClean water filter.",
         "cite": "p.15"
+       },
+       {
+        "anchor": "anc_aquaclean_filter",
+        "position_m": [
+         0.049,
+         0.01,
+         0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
        }
       ]
      },
@@ -13027,6 +13048,27 @@
         "rule": "C1",
         "text": "Install a new filter and activate it as described in chapter 'Activating the AquaClean water filter (5 min.)'.",
         "cite": "p.15"
+       },
+       {
+        "anchor": "anc_aquaclean_filter",
+        "position_m": [
+         0.049,
+         0.01,
+         0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "inserts",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
        }
       ]
      }
@@ -13722,12 +13764,12 @@
   "coverage": {
    "procedures": 25,
    "steps": 117,
-   "steps_with_anchored_content": 77,
-   "ratio": 0.658,
+   "steps_with_anchored_content": 79,
+   "ratio": 0.675,
    "distinct_anchors_used": 20,
    "links_by": {
     "figure_label": 91,
-    "name": 13,
+    "name": 15,
     "drink_icon_list": 6
    }
   }
