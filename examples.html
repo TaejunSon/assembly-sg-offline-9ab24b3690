@@ -60,6 +60,9 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
 .newedge{animation:draw .7s ease-out forwards}
 .newnode{animation:pulse .9s ease-out}
 .elab{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.gtsw{margin-left:10px;padding:3px 9px;border:1.5px solid #c2410c;border-radius:999px;color:#9a3412;font-weight:700;background:#fff7ed}
+.gtnote{display:none;margin:2px 0 8px;padding:7px 11px;border-left:4px solid #c2410c;background:#fff7ed;color:#7c2d12;font-size:12.5px;border-radius:0 6px 6px 0}
+.gtnote.on{display:block}
 @media(max-width:700px){.main{grid-template-columns:1fr}}
 @media(max-width:1000px){.hint{display:none}}
 </style>
@@ -68,12 +71,14 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
 <div class="top"><b>예시</b><div class="tabs" id="tabs"></div><span class="hint">← → 키 · 스페이스 · 페이지 클릭으로 넘기기</span></div>
 <div class="ctrl"><button id="prev">◀ 이전</button><div id="pos"></div><button id="next">다음 ▶</button>
   <div class="dots" id="dots"></div>
-  <label><input type="checkbox" id="alllab"/> 지난 엣지 라벨도 보기</label></div>
+  <label><input type="checkbox" id="alllab"/> 지난 엣지 라벨도 보기</label>
+  <label class="gtsw"><input type="checkbox" id="gt"/> 주 부품 정답 켜기 (IKEA-Manual)</label></div>
 <div class="main">
   <div class="card"><h3 id="ptitle">설명서 페이지</h3><svg id="page" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="inv"><div class="h">부품표 <span id="invh"></span></div><div class="tiles" id="tiles"></div></div>
   </div>
   <div class="card"><h3>Scene Graph — 노드(원) · 엣지(선) · 엣지 라벨 = 작업</h3>
+    <div class="gtnote" id="gtnote"></div>
     <svg id="sg" viewBox="0 0 600 510" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="legend">
       <span><i style="width:14px;height:14px;border-radius:50%;background:#eef3fd;border:2px solid #2f6fed"></i>주 부품 (결합됨)</span>
@@ -90,14 +95,18 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
 </div>
 <div class="foot" id="foot"></div>
 <script src="examples/data.js"></script>
+<script src="examples/data_gt.js"></script>
 <script>
 (function () {
-  const EX = window.EXAMPLES || [];
+  const OURS = window.EXAMPLES || [], GTX = window.EXAMPLES_GT || [];
+  let EX = OURS;
   const NS = "http://www.w3.org/2000/svg";
   let ei = 0, fi = 0;
   const hp = new URLSearchParams(location.hash.slice(1));
   if (hp.get("e")) ei = Math.max(0, Math.min(EX.length - 1, (+hp.get("e") || 1) - 1));
   if (hp.get("f")) fi = Math.max(0, (+hp.get("f") || 1) - 1);
+  let useGT = hp.get("gt") !== "0" && GTX.length === OURS.length;  // default: on
+  document.getElementById("gt").checked = useGT;
   const $ = (id) => document.getElementById(id);
   const el = (tag, attrs, parent, text) => {
     const e = document.createElementNS(NS, tag);
@@ -112,7 +121,7 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
     return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
   };
 
-  EX.forEach((ex) => Object.values(ex.pages).forEach((src) => { const i = new Image(); i.src = src; }));
+  OURS.forEach((ex) => Object.values(ex.pages).forEach((src) => { const i = new Image(); i.src = src; }));
 
   function tabs() {
     const t = $("tabs"); t.innerHTML = "";
@@ -291,13 +300,14 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
   function drawFoot(ex) {
     const r = ex.run || {}, t = r.time_s || {}, a = r.api || {};
     let h = "<b>시스템</b> — <code>python -I m2sg.py</code> 한 번: PDF → 렌더 · 숫자 OCR · 단계/부품표 규칙 → <b>Decisions API</b>(닫힌 질문, 병렬 1회) → 병합 · 검증 → Scene Graph. " +
-      "종류 · 동작 · 공구 · 단계별 사용 하드웨어는 API, 품번 · 수량 · 위치는 OCR과 규칙, 주 부품 결합은 IKEA-Manual 정답(마스크 위치로 단계에 정렬). " +
-      "정답 결합이 없는 단계에서 쓴 하드웨어는 가장 가까운 결합 단계의 중심 부품에 <b>점선(추정)</b>으로 잇는다. " +
+      "종류 · 동작 · 공구 · 단계별 사용 하드웨어는 API, 품번 · 수량 · 위치는 OCR과 규칙. " +
+      (useGT ? "<b>주 부품과 부품–부품 결합은 IKEA-Manual 데이터셋 정답</b>(정답 마스크 위치로 단계에 정렬)이며 우리 시스템 출력이 아니다. 정답 결합이 없는 단계에서 쓴 하드웨어는 가장 가까운 결합 단계의 중심 부품에 <b>점선(추정)</b>으로 잇는다. "
+             : "<b>주 부품은 만들지 않는다</b> — 우리 파이프라인에는 아직 주 부품 인식 단계가 없어서, 하드웨어 사용을 관측 조립체 루트 P0에만 연결한다. ") +
       (t.total !== undefined ? "<br><b>이번 실행</b> — API 요청 " + a.requests + "개 · 입력 " + a.input_tokens + " 토큰 · API " + t.api_wall + " s · " +
         "OCR/레이아웃 " + t.ocr_layout + " s(캐시) · 장면 그래프 " + t.scene_graph + " s · 단계 번호 확인 " +
         ((r.checks || {}).step_number_mismatch && r.checks.step_number_mismatch.length ? "불일치 " + r.checks.step_number_mismatch.join(",") : "전부 일치") + ". " : "") +
       'JSON: <a href="examples/' + ex.id + '/manual.json" target="_blank">manual.json</a> · ' +
-      '<a href="examples/' + ex.id + '/asg.json" target="_blank">asg.json</a>';
+      '<a href="examples/' + ex.id + (useGT ? '/asg_gt.json" target="_blank">asg_gt.json (정답 주 부품 포함)</a>' : '/asg.json" target="_blank">asg.json</a>');
     const qb = ex.checks.qty_balance || {};
     const cls = {}; ex.inventory.forEach((i) => (cls[i.code] = i));
     const rows = Object.keys(qb).map((c) => {
@@ -324,10 +334,14 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
   }
 
   function draw() {
+    EX = useGT ? GTX : OURS;
     const ex = EX[ei]; if (!ex) return;
+    const nP = ex.nodes.filter((n) => n.kind === "part").length;
+    const note = $("gtnote"); note.className = "gtnote" + (useGT ? " on" : "");
+    note.innerHTML = useGT ? "<b>정답 레이어 켜짐</b> — 큰 원 P0–P" + (nP - 1) + "(주 부품 " + nP + "개)과 진한 결합선은 <b>IKEA-Manual 데이터셋 정답</b>입니다. 우리 시스템이 그림에서 인식한 것이 아닙니다. 하드웨어 · 동작 · 공구는 우리 시스템 출력." : "";
     fi = Math.min(fi, ex.frames.length - 1);
     const f = ex.frames[fi];
-    try { history.replaceState(null, "", "#e=" + (ei + 1) + "&f=" + (fi + 1)); } catch (e) {}
+    try { history.replaceState(null, "", "#e=" + (ei + 1) + "&f=" + (fi + 1) + (useGT ? "" : "&gt=0")); } catch (e) {}
     tabs(); dots(ex);
     $("pos").innerHTML = (fi + 1) + " / " + ex.frames.length + " · " + esc(f.label) + "<small>p." + f.page + "</small>";
     $("prev").disabled = fi === 0; $("next").disabled = fi === ex.frames.length - 1;
@@ -338,6 +352,7 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic","Segoe UI",system-ui,sans
   $("next").onclick = () => go(1);
   $("page").onclick = () => go(1);
   $("alllab").onchange = () => draw();
+  $("gt").onchange = () => { useGT = $("gt").checked; draw(); };
   document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
