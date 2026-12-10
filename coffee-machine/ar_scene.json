@@ -3620,6 +3620,7 @@
    "C1": "모든 단계: 원문 문장을 텍스트 패널로, 근거 쪽을 함께 표시",
    "C2": "그림 참조(Fig. N)가 있으면 그 그림을 이미지 패널로",
    "C3": "press/tap → 대상 버튼 앵커에 하이라이트 (Guided Reality D1)",
+   "C3b": "그 밖의 행동(fill, rinse, clean, check, shake …) → 대상 부품 윤곽 강조 + 행동 이름",
    "C4": "이동 행동(remove, slide, insert, open …) → 대상 앵커에 화살표; 방향은 그림 참조에서 (D2)",
    "C5": "공간 관계 X under/in/into Y → 도구 X의 3D 모델을 Y 앵커 위치에 반투명으로 (D4)",
    "C6": "시간 속성(5 s, 3 min) → 타이머 위젯 (D5)",
@@ -3737,6 +3738,20 @@
      "text": "Fill the water tank with tap water and fill the bean hopper with beans.",
      "cite": "p.7",
      "placement": "head_locked_panel"
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_water_tank",
+     "style": "outline",
+     "action": "fills"
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_bean_hopper",
+     "style": "outline",
+     "action": "fills"
     }
    ],
    "s04": [
@@ -3968,6 +3983,13 @@
      "src": "evidence/fig_23.png",
      "caption": "Fig. 23",
      "placement": "beside_anchor"
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_yellow_cylinder",
+     "style": "outline",
+     "action": "checks"
     }
    ],
    "s11": [
@@ -4126,6 +4148,20 @@
      "placement": "beside_anchor"
     },
     {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_brew_group",
+     "style": "outline",
+     "action": "rinses"
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_upper_filter",
+     "style": "outline",
+     "action": "cleans"
+    },
+    {
      "type": "prohibition",
      "rule": "C8",
      "anchor": "anc_brew_group",
@@ -4181,6 +4217,13 @@
      "src": "evidence/fig_33.png",
      "caption": "Fig. 33",
      "placement": "beside_anchor"
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_brew_group",
+     "style": "outline",
+     "action": "lubricates"
     },
     {
      "type": "model3d",
@@ -4356,6 +4399,13 @@
      "placement": "head_locked_panel"
     },
     {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_water_tank",
+     "style": "outline",
+     "action": "fills"
+    },
+    {
      "type": "arrow",
      "rule": "C4",
      "anchor": "anc_water_tank",
@@ -4513,6 +4563,20 @@
      }
     },
     {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_drip_tray",
+     "style": "outline",
+     "action": "empties"
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_grounds_container",
+     "style": "outline",
+     "action": "empties"
+    },
+    {
      "type": "arrow",
      "rule": "C4",
      "anchor": "anc_drip_tray",
@@ -4553,6 +4617,13 @@
       "figures": [],
       "vector": null
      }
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_water_tank",
+     "style": "outline",
+     "action": "empties"
     },
     {
      "type": "arrow",
@@ -4597,6 +4668,13 @@
      "anchor": "anc_water_tank",
      "relation": "poured_into",
      "ghost": true
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_water_tank",
+     "style": "outline",
+     "action": "fills"
     },
     {
      "type": "arrow",

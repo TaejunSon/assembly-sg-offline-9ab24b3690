@@ -1,0 +1,56 @@
+정수 필터 어떻게 끼워? | filter,aquaclean
+    7.0 ar_task AquaClean 필터 활성화 aqua
+    6.1 procedure Activating the AquaClean water filter (5 min.) aqua
+    6.1 procedure Replacing the AquaClean water filter (5 min.) 
+커피가 묽어요 | coffee,watery
+    4.6 troubleshooting The coffee is watery. 
+    4.4 ar_task 커피 추출 기본 단계 brew
+    3.9 troubleshooting Coffee does not come out or coffee comes out slowly. 
+석회 제거 방법 | descale,descaling,calc
+    13.3 ar_task 석회 제거 (30분) descale
+    8.1 procedure Descaling procedure (30 min.) descale
+    8.1 procedure What to do if the descaling procedure is interrupted 
+추출 그룹 빼는 법 | brew,group,remove
+    8.1 ar_task 추출 그룹 분리와 재삽입 brewgroup
+    7.0 procedure Removing the brew group from the machine brewgroup
+    7.0 procedure Cleaning the brew group with the coffee oil remover tablets 
+물이 새요 | leaking,water
+    6.2 troubleshooting The machine seems to be leaking. 
+    4.9 troubleshooting Milk is leaking from the bottom of the LatteGo milk containe 
+    2.4 ar_task AquaClean 필터 활성화 aqua
+우유 거품이 안 나요 | milk,froth,frothing,not,come,out
+    13.9 troubleshooting The milk does not froth. 
+    12.2 troubleshooting Coffee does not come out or coffee comes out slowly. 
+    12.2 troubleshooting The machine grinds the coffee beans, but coffee does not com 
+물탱크 용량 | water,tank
+    5.4 fact water tank capacity 
+    4.8 ar_task AquaClean 필터 활성화 aqua
+    3.9 ar_task 커피 추출 기본 단계 brew
+How do I descale the machine? | descale,machine
+    5.9 ar_task 석회 제거 (30분) descale
+    5.8 troubleshooting I cannot activate the AquaClean water filter and the machine 
+    4.1 procedure Descaling procedure (30 min.) descale
+AquaClean 불이 주황색으로 깜빡여요 | flashing,flash,orange,aquaclean
+    13.9 ar_task AquaClean 필터 활성화 aqua
+    8.7 troubleshooting I cannot activate the AquaClean water filter and the machine 
+    8.6 ar_task 석회 제거 (30분) descale
+추출 그룹 청소 | brew,group,clean,cleaning
+    10.4 ar_task 추출 그룹 세척·윤활 clean
+    9.1 procedure Cleaning the brew group under the tap clean
+    9.1 procedure Cleaning the brew group with the coffee oil remover tablets 
+그리스 바르는 법 | grease
+    4.0 ar_task 추출 그룹 세척·윤활 clean
+커피가 안 나와요 | coffee,not,come,out
+    14.7 troubleshooting Coffee does not come out or coffee comes out slowly. 
+    14.7 troubleshooting The machine grinds the coffee beans, but coffee does not com 
+    5.0 troubleshooting The machine prompts to empty the coffee grounds container ev 
+소음이 심해요 | noise
+    5.5 troubleshooting The machine is making a loud noise. 
+Calc Clean 불이 천천히 깜빡여요 | flashing,flash,calc,clean
+    12.4 ar_task 석회 제거 (30분) descale
+    7.6 ar_task AquaClean 필터 활성화 aqua
+    6.6 troubleshooting I cannot activate the AquaClean water filter and the machine 
+커피 내리는 법 | coffee
+    2.9 ar_task 커피 추출 기본 단계 brew
+    2.5 procedure Brewing coffee with beans brew
+    2.5 procedure Brewing coffee with pre-ground coffee 

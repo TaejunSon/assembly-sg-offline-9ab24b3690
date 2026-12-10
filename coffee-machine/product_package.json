@@ -233,7 +233,269 @@
     "page_pdf": 3,
     "figure": "D"
    }
-  }
+  },
+  "troubleshooting_auto": [
+   {
+    "problem": "The drip tray fills up quickly.",
+    "page_en": 15,
+    "causes": [
+     {
+      "cause": "This is normal. The machine uses water to rinse the internal circuit and brew group. Some water flows through the internal system directly into the drip tray.",
+      "solution": "Empty the drip tray daily or as soon as the red 'drip tray full' indicator pops up through the drip tray cover. Tip: place a cup under the dispensing spout to collect rinsing water that comes out of it."
+     }
+    ],
+    "page_pdf": 18
+   },
+   {
+    "problem": "The 'empty coffee grounds container' light remains on.",
+    "page_en": 15,
+    "causes": [
+     {
+      "cause": "You emptied the coffee grounds container while the machine was switched off.",
+      "solution": "Always empty the coffee grounds container while the machine is switched on. Remove the coffee grounds container, wait at least 5 sec. and then insert it again."
+     }
+    ],
+    "page_pdf": 18
+   },
+   {
+    "problem": "The machine prompts to empty the coffee grounds container even though the container is not full.",
+    "page_en": 16,
+    "causes": [
+     {
+      "cause": "The machine did not reset the counter the last time you emptied the coffee grounds container.",
+      "solution": "Always wait approx. 5 seconds when you place back the coffee grounds container. In this way the coffee grounds counter will be reset to zero. Always empty the coffee grounds container while the machine is switched on. If you empty the coffee grounds container when the machine is switched off, the coffee grounds counter won't reset."
+     }
+    ],
+    "page_pdf": 19
+   },
+   {
+    "problem": "The coffee grounds container is too full and the 'empty coffee grounds container' light did not go on.",
+    "page_en": 16,
+    "causes": [
+     {
+      "cause": "You removed the drip tray without emptying the grounds container.",
+      "solution": "When you remove the drip tray, also empty the coffee grounds container even if it contains only a few coffee pucks. In this way the coffee grounds counter will be reset to zero, re-starting to correctly count the coffee pucks."
+     }
+    ],
+    "page_pdf": 19
+   },
+   {
+    "problem": "I cannot remove the brew group.",
+    "page_en": 16,
+    "causes": [
+     {
+      "cause": "The brew group is not in the correct position.",
+      "solution": "Reset the machine in the following way: close the service door and place back the water tank. Switch the machine off and back on again. Try again to remove the brew group. See chapter 'Removing and inserting the brew group' for step by step instructions."
+     }
+    ],
+    "page_pdf": 19
+   },
+   {
+    "problem": "I cannot insert the brew group.",
+    "page_en": 16,
+    "causes": [
+     {
+      "cause": "The brew group is not in the correct position.",
+      "solution": "Reset the machine in the following way: close the service door and place back the water tank. Leave the brew group out. Switch the machine off and unplug it. Wait for 30 sec. and then plug the machine back in and switch it on. Then put the brew group in the correct position and reinsert it into the machine. See chapter 'Removing and inserting the brew group' for step by step instructions."
+     }
+    ],
+    "page_pdf": 19
+   },
+   {
+    "problem": "The coffee is watery.",
+    "page_en": 16,
+    "causes": [
+     {
+      "cause": "The brew group is dirty or needs to be lubricated.",
+      "solution": "Remove the brew group (see 'Removing the brew group from the machine'), rinse it under the tap and leave it to dry. Then lubricate the moving parts (see 'Lubricating the brew group')."
+     },
+     {
+      "cause": "The machine is performing its self- adjustment procedure. This procedure is started automatically when you use the machine for the first time, when you change to another type of coffee beans or after a long period of non-use.",
+      "solution": "Brew 5 cups of coffee initially to allow the machine to complete its self-adjustment procedure."
+     },
+     {
+      "cause": "The grinder is set to a too coarse setting.",
+      "solution": "Set the grinder to a finer (lower) setting. Brew 2 to 3 drinks to taste the full difference."
+     }
+    ],
+    "page_pdf": 19
+   },
+   {
+    "problem": "The coffee is not hot enough.",
+    "page_en": 17,
+    "causes": [
+     {
+      "cause": "The temperature is set too low.",
+      "solution": "Set the temperature to the maximum (see 'Adjusting the coffee temperature')."
+     },
+     {
+      "cause": "A cold cup reduces the temperature of the drink.",
+      "solution": "Preheat the cups by rinsing them with hot water."
+     },
+     {
+      "cause": "Adding milk reduces the temperature of the drink.",
+      "solution": "Regardless of whether you add hot or cold milk, adding milk always reduces the temperature of the coffee. Preheat the cups by rinsing them with hot water."
+     }
+    ],
+    "page_pdf": 20
+   },
+   {
+    "problem": "Coffee does not come out or coffee comes out slowly.",
+    "page_en": 17,
+    "causes": [
+     {
+      "cause": "The AquaClean water filter was not prepared properly for installation.",
+      "solution": "Remove the AquaClean water filter and try to brew a coffee again. If this works, make sure that you have prepared the AquaClean water filter properly before you place it back. See chapter 'AquaClean water filter' for step-by-step instructions. After a long period of non-use, you need to prepare the AquaClean water filter for use again and then place it back. See step 1 - 3 of chapter 'Activating the AquaClean water filter'."
+     },
+     {
+      "cause": "The AquaClean water filter is clogged.",
+      "solution": "Replace the AquaClean water filter every 3 months. A filter that is older than 3 months can become clogged."
+     },
+     {
+      "cause": "The grinder is set to a too fine setting.",
+      "solution": "Set the grinder to a coarser (higher) setting. Note that this will impact the coffee taste."
+     },
+     {
+      "cause": "The brew group is dirty.",
+      "solution": "Remove the brew group and rinse it under the tap (see 'Cleaning the brew group under the tap')."
+     },
+     {
+      "cause": "The coffee dispensing spout is dirty.",
+      "solution": "Clean the coffee dispensing spout and its holes with a pipe cleaner or needle."
+     },
+     {
+      "cause": "The pre-ground coffee compartment is clogged",
+      "solution": "Switch off the machine and remove the brew group. Open the lid of the pre- ground coffee compartment and insert the spoon handle into it. Move the handle up and down until the clogged ground coffee falls down (Fig. 27)."
+     },
+     {
+      "cause": "The machine circuit is blocked by limescale.",
+      "solution": "Descale the machine. Always descale the machine when the descaling light starts to flash."
+     }
+    ],
+    "page_pdf": 20
+   },
+   {
+    "problem": "The machine grinds the coffee beans, but coffee does not come out.",
+    "page_en": 18,
+    "causes": [
+     {
+      "cause": "The pre-ground coffee compartment is clogged.",
+      "solution": "Switch off the machine and remove the brew group. Open the lid of the pre- ground coffee compartment and insert the spoon handle into it. Move the handle up and down until the clogged ground coffee falls down (Fig. 27)."
+     }
+    ],
+    "page_pdf": 21
+   },
+   {
+    "problem": "The milk does not froth.",
+    "page_en": 18,
+    "causes": [
+     {
+      "cause": "Machines with LatteGo: LatteGo is incorrectly assembled.",
+      "solution": "Make sure that the milk container is properly assembled to the frame of LatteGo ('click')."
+     },
+     {
+      "cause": "Machines with LatteGo: the milk container and/or frame of LatteGo are dirty.",
+      "solution": "Disassemble LatteGo and rinse both parts under the tap or clean them in the dishwasher (see 'Cleaning LatteGo after every use')."
+     },
+     {
+      "cause": "Machines with classic milk frother: the milk frother is dirty.",
+      "solution": "Thoroughly clean the milk frother (see 'Cleaning the classic milk frother ')."
+     },
+     {
+      "cause": "The type of milk used is not suitable for frothing.",
+      "solution": "Different types of milk result in different amounts of froth and different froth qualities. We have tested the following milk types which proved to deliver a good milk froth result: semi-skimmed or full-fat cow's milk and lactose-free milk."
+     }
+    ],
+    "page_pdf": 21
+   },
+   {
+    "problem": "Milk is leaking from the bottom of the LatteGo milk container.",
+    "page_en": 18,
+    "causes": [
+     {
+      "cause": "The frame and the milk container are not assembled properly.",
+      "solution": "First insert the top of the milk container under the hook at the top of the frame. Then press the bottom part of the container. You hear a click when it locks into place."
+     }
+    ],
+    "page_pdf": 21
+   },
+   {
+    "problem": "The machine seems to be leaking.",
+    "page_en": 18,
+    "causes": [
+     {
+      "cause": "The machine uses water to rinse the internal circuit and brew group. This water flows through the internal system directly into the drip tray. This is normal.",
+      "solution": "Empty the drip tray every day or as soon as the 'drip tray full' indicator pops up through the drip tray cover. Tip: Place a cup under the dispensing spout to collect rinsing water and reduce the amount of water in the drip tray."
+     },
+     {
+      "cause": "The drip tray is too full and has overflowed which makes it look like the machine is leaking.",
+      "solution": "Empty the drip tray every day or as soon as the 'drip tray full' indicator pops up through the drip tray cover."
+     },
+     {
+      "cause": "The water tank is not fully inserted and air is drawn into the machine.",
+      "solution": "Make sure the water tank is in the correct position: remove it and insert it again pushing it as far as possible."
+     },
+     {
+      "cause": "The brew group is dirty/clogged.",
+      "solution": "Rinse the brew group."
+     },
+     {
+      "cause": "The machine is not placed on a horizontal surface.",
+      "solution": "Place the machine on a horizontal surface so that the drip tray does not overflow and the 'drip tray full' indicator works properly."
+     },
+     {
+      "cause": "The water tank is not fully inserted and air is drawn into the machine.",
+      "solution": "Make sure the water tank is in the correct position: remove it and insert it again pushing it as far as possible."
+     }
+    ],
+    "page_pdf": 21
+   },
+   {
+    "problem": "I cannot activate the AquaClean water filter and the machine asks for descaling.",
+    "page_en": 19,
+    "causes": [
+     {
+      "cause": "The filter has not been installed or replaced in time after the AquaClean water filter light started to flash. This means your machine is not completely limescale free.",
+      "solution": "Descale your machine first and then install the AquaClean water filter."
+     }
+    ],
+    "page_pdf": 22
+   },
+   {
+    "problem": "The new water filter does not fit.",
+    "page_en": 19,
+    "causes": [
+     {
+      "cause": "You are trying to install another filter than the AquaClean water filter.",
+      "solution": "Only the AquaClean water filter fits into the machine."
+     },
+     {
+      "cause": "The rubber ring on the AquaClean water filter is not in place.",
+      "solution": "Place back the rubber ring on the AquaClean water filter."
+     }
+    ],
+    "page_pdf": 22
+   },
+   {
+    "problem": "The machine is making a loud noise.",
+    "page_en": 19,
+    "causes": [
+     {
+      "cause": "It is normal that your machine makes noise during use.",
+      "solution": "If the machine starts to make a different kind of noise, clean the brew group and lubricate it (see 'Lubricating the brew group')."
+     },
+     {
+      "cause": "The AquaClean water filter was not prepared properly and air is now drawn into the machine.",
+      "solution": "Remove the AquaClean water filter from the water tank and properly prepare it for use before you place it back. See chapter 'AquaClean water filter' for step-by-step instructions."
+     },
+     {
+      "cause": "The water tank is not fully inserted and air is drawn into the machine.",
+      "solution": "Make sure the water tank is in the correct position: remove it and insert it again pushing it as far as possible."
+     }
+    ],
+    "page_pdf": 22
+   }
+  ]
  },
  "procedure": {
   "entities": [
@@ -6591,6 +6853,7 @@
    "C1": "모든 단계: 원문 문장을 텍스트 패널로, 근거 쪽을 함께 표시",
    "C2": "그림 참조(Fig. N)가 있으면 그 그림을 이미지 패널로",
    "C3": "press/tap → 대상 버튼 앵커에 하이라이트 (Guided Reality D1)",
+   "C3b": "그 밖의 행동(fill, rinse, clean, check, shake …) → 대상 부품 윤곽 강조 + 행동 이름",
    "C4": "이동 행동(remove, slide, insert, open …) → 대상 앵커에 화살표; 방향은 그림 참조에서 (D2)",
    "C5": "공간 관계 X under/in/into Y → 도구 X의 3D 모델을 Y 앵커 위치에 반투명으로 (D4)",
    "C6": "시간 속성(5 s, 3 min) → 타이머 위젯 (D5)",
@@ -6708,6 +6971,32 @@
      "text": "Fill the water tank with tap water and fill the bean hopper with beans.",
      "cite": "p.7",
      "placement": "head_locked_panel"
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_water_tank",
+     "style": "outline",
+     "action": "fills",
+     "position_m": [
+      0.049,
+      0.03,
+      0.0
+     ],
+     "anchor_confidence": 0.55
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_bean_hopper",
+     "style": "outline",
+     "action": "fills",
+     "position_m": [
+      0.1675,
+      0.372,
+      -0.433
+     ],
+     "anchor_confidence": 0.76
     }
    ],
    "s04": [
@@ -7017,6 +7306,19 @@
      "src": "evidence/fig_23.png",
      "caption": "Fig. 23",
      "placement": "beside_anchor"
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_yellow_cylinder",
+     "style": "outline",
+     "action": "checks",
+     "position_m": [
+      0.181,
+      0.1793,
+      -0.0464
+     ],
+     "anchor_confidence": 0.5
     }
    ],
    "s11": [
@@ -7241,6 +7543,32 @@
      "placement": "beside_anchor"
     },
     {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_brew_group",
+     "style": "outline",
+     "action": "rinses",
+     "position_m": [
+      0.146,
+      0.2133,
+      -0.0824
+     ],
+     "anchor_confidence": 0.8
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_upper_filter",
+     "style": "outline",
+     "action": "cleans",
+     "position_m": [
+      0.146,
+      0.2983,
+      -0.0824
+     ],
+     "anchor_confidence": 0.5
+    },
+    {
      "type": "prohibition",
      "rule": "C8",
      "anchor": "anc_brew_group",
@@ -7302,6 +7630,19 @@
      "src": "evidence/fig_33.png",
      "caption": "Fig. 33",
      "placement": "beside_anchor"
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_brew_group",
+     "style": "outline",
+     "action": "lubricates",
+     "position_m": [
+      0.146,
+      0.2133,
+      -0.0824
+     ],
+     "anchor_confidence": 0.8
     },
     {
      "type": "model3d",
@@ -7567,6 +7908,19 @@
      "placement": "head_locked_panel"
     },
     {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_water_tank",
+     "style": "outline",
+     "action": "fills",
+     "position_m": [
+      0.049,
+      0.03,
+      0.0
+     ],
+     "anchor_confidence": 0.55
+    },
+    {
      "type": "arrow",
      "rule": "C4",
      "anchor": "anc_water_tank",
@@ -7784,6 +8138,32 @@
      "anchor_confidence": 0.5
     },
     {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_drip_tray",
+     "style": "outline",
+     "action": "empties",
+     "position_m": [
+      0.1224,
+      0.0106,
+      0.0
+     ],
+     "anchor_confidence": 0.5
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_grounds_container",
+     "style": "outline",
+     "action": "empties",
+     "position_m": [
+      0.1224,
+      0.0106,
+      -0.06
+     ],
+     "anchor_confidence": 0.5
+    },
+    {
      "type": "arrow",
      "rule": "C4",
      "anchor": "anc_drip_tray",
@@ -7862,6 +8242,19 @@
      "anchor_confidence": 0.55
     },
     {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_water_tank",
+     "style": "outline",
+     "action": "empties",
+     "position_m": [
+      0.049,
+      0.03,
+      0.0
+     ],
+     "anchor_confidence": 0.55
+    },
+    {
      "type": "arrow",
      "rule": "C4",
      "anchor": "anc_aquaclean_filter",
@@ -7916,6 +8309,19 @@
      "anchor": "anc_water_tank",
      "relation": "poured_into",
      "ghost": true,
+     "position_m": [
+      0.049,
+      0.03,
+      0.0
+     ],
+     "anchor_confidence": 0.55
+    },
+    {
+     "type": "highlight",
+     "rule": "C3b",
+     "anchor": "anc_water_tank",
+     "style": "outline",
+     "action": "fills",
      "position_m": [
       0.049,
       0.03,
@@ -8051,23 +8457,23 @@
    "ok": true
   },
   "parts_or_functions_with_ar_content": {
-   "value": 18,
-   "with_confidence_ge_0.5": 18,
+   "value": 21,
+   "with_confidence_ge_0.5": 21,
    "target": ">= 5",
    "ok": true
   },
   "anchored_content_with_3d_position": {
-   "value": "44/44",
+   "value": "55/55",
    "ratio": 1.0
   },
   "anchored_content_confidence_ge_0.5": {
-   "value": "44/44",
+   "value": "55/55",
    "ratio": 1.0,
    "target": ">= 0.8 correctly linked (needs real-device check)"
   },
   "content_items_by_type": {
    "text": 49,
-   "highlight": 8,
+   "highlight": 19,
    "confirm": 5,
    "image": 17,
    "model3d": 14,
@@ -8097,5 +8503,1575 @@
  "human_input": [
   "4 body corners per Fig. A drawing (8 clicks)",
   "procedure tags/triples for 29 steps (to be replaced by the LLM extractor)"
- ]
+ ],
+ "qa_index": {
+  "entries": [
+   {
+    "kind": "ar_task",
+    "id": "brew",
+    "title": "커피 추출 기본 단계",
+    "keywords": [
+     "bean",
+     "beans",
+     "brewing",
+     "button",
+     "coffee",
+     "cup",
+     "drink",
+     "drinks",
+     "general",
+     "hopper",
+     "icons",
+     "machine",
+     "on/off",
+     "spout",
+     "start/stop",
+     "steps",
+     "tank",
+     "water"
+    ],
+    "title_en": "Brewing drinks › General steps / Brewing drinks › Brewing coffee with beans",
+    "ko": "커피 추출 기본 단계 원두로 커피 한 잔을 내린다.",
+    "answer": "원두로 커피 한 잔을 내린다.",
+    "steps": [
+     "Fill the water tank with tap water and fill the bean hopper with beans.",
+     "Press the on/off button to switch on the machine.",
+     "Place a cup under the coffee dispensing spout. Slide the coffee dispensing spout up or down to adjust its height to the size of the cup or glass you are using (Fig. 1).",
+     "To brew a coffee, tap the drink icon of your choice."
+    ],
+    "task": "brew"
+   },
+   {
+    "kind": "ar_task",
+    "id": "brewgroup",
+    "title": "추출 그룹 분리와 재삽입",
+    "keywords": [
+     "brew",
+     "cylinder",
+     "door",
+     "group",
+     "handle",
+     "lever",
+     "machine",
+     "push",
+     "reinserting",
+     "removing",
+     "service",
+     "tank",
+     "water",
+     "yellow"
+    ],
+    "title_en": "Removing the brew group / Reinserting the brew group",
+    "ko": "추출 그룹 분리와 재삽입 추출 그룹(brew group)을 기계에서 꺼내고 다시 끼운다. 세척·문제 해결 절차가 이 절차를 호출한다.",
+    "answer": "추출 그룹(brew group)을 기계에서 꺼내고 다시 끼운다. 세척·문제 해결 절차가 이 절차를 호출한다.",
+    "steps": [
+     "Switch off the machine.",
+     "Remove the water tank and open the service door (Fig. 20).",
+     "Press the PUSH handle (Fig. 21) and pull at the grip of the brew group to remove it from the machine (Fig. 22).",
+     "Check if the brew group is in the correct position. The arrow on the yellow cylinder on the side of the brew group has to be aligned with the black arrow and N (Fig. 23).",
+     "If they are not aligned, push down the lever until it is in contact with the base of the brew group (Fig. 24).",
+     "Slide the brew group back into the machine along the guiding rails on the sides (Fig. 25) until it locks into position with a click (Fig. 26). Do not press the PUSH button.",
+     "Close the service door and place back the water tank."
+    ],
+    "task": "brewgroup"
+   },
+   {
+    "kind": "ar_task",
+    "id": "clean",
+    "title": "추출 그룹 세척·윤활",
+    "keywords": [
+     "both",
+     "brew",
+     "cleaning",
+     "filter",
+     "grease",
+     "grey",
+     "group",
+     "lubricating",
+     "philips",
+     "piston",
+     "rails",
+     "shaft",
+     "sides",
+     "tap",
+     "under",
+     "upper",
+     "yellow"
+    ],
+    "title_en": "Cleaning the brew group under the tap / Lubricating the brew group",
+    "ko": "추출 그룹 세척·윤활 추출 그룹을 물로 헹구고(매주), 움직이는 부분에 그리스를 바른다(2개월마다).",
+    "answer": "추출 그룹을 물로 헹구고(매주), 움직이는 부분에 그리스를 바른다(2개월마다).",
+    "steps": [
+     "Remove the brew group (see 'Removing and inserting the brew group').",
+     "Rinse the brew group thoroughly with water. Carefully clean the upper filter (Fig. 30) of the brew group.",
+     "Lubricate the brew group every 2 months"
+    ],
+    "task": "clean"
+   },
+   {
+    "kind": "ar_task",
+    "id": "aqua",
+    "title": "AquaClean 필터 활성화",
+    "keywords": [
+     "activating",
+     "again",
+     "aquaclean",
+     "bowl",
+     "button",
+     "cold",
+     "exhausted",
+     "filter",
+     "flashing",
+     "hot",
+     "icon",
+     "jug",
+     "light",
+     "machine",
+     "new",
+     "one",
+     "orange",
+     "remind",
+     "replace",
+     "spout",
+     "start/stop",
+     "starts",
+     "tank",
+     "water",
+     "when"
+    ],
+    "title_en": "Activating the AquaClean water filter",
+    "ko": "AquaClean 필터 활성화 새 정수 필터를 준비해 물탱크에 끼우고, 기계에 활성화(등록)한다.",
+    "answer": "새 정수 필터를 준비해 물탱크에 끼우고, 기계에 활성화(등록)한다.",
+    "steps": [
+     "Shake the filter for about 5 seconds (Fig. 41).",
+     "Immerse the filter upside down in a jug with cold water and shake/press it (Fig. 42).",
+     "Insert the filter vertically onto the filter connection in the water tank. Press it down to the lowest possible point (Fig. 43).",
+     "Fill the water tank with fresh water and place it back into the machine.",
+     "Place a bowl under the hot water spout/milk frother.",
+     "Press the AquaClean icon for 3 seconds (Fig. 44). The start light starts to pulse.",
+     "Press the start/stop button to start the activation process."
+    ],
+    "task": "aqua"
+   },
+   {
+    "kind": "ar_task",
+    "id": "descale",
+    "title": "석회 제거 (30분)",
+    "keywords": [
+     "aquaclean",
+     "button",
+     "calc",
+     "calc/clean",
+     "clean",
+     "coffee",
+     "container",
+     "descale",
+     "descaler",
+     "descaling",
+     "drip",
+     "filter",
+     "flash",
+     "flashing",
+     "grounds",
+     "hot",
+     "icon",
+     "large",
+     "light",
+     "machine",
+     "min",
+     "need",
+     "philips",
+     "procedure",
+     "slowly",
+     "spout",
+     "start/stop",
+     "starts",
+     "tank",
+     "tray",
+     "water",
+     "when"
+    ],
+    "title_en": "Descaling procedure (30 min.)",
+    "ko": "석회 제거 (30분) 기계 내부 물 회로에 쌓인 석회를 석회 제거제로 녹여 없앤다.",
+    "answer": "기계 내부 물 회로에 쌓인 석회를 석회 제거제로 녹여 없앤다.",
+    "steps": [
+     "When the Calc / Clean light starts to flash slowly, you need to descale the machine.",
+     "Remove the drip tray and the coffee grounds container, empty them and put them back into place.",
+     "Remove the water tank and empty it. Then remove the AquaClean water filter.",
+     "Pour the whole bottle of Philips descaler in the water tank and then fill it with water up to the Calc / Clean indication (Fig. 45). Then place it back into the machine.",
+     "Place a large container (1.5 l) under the coffee dispensing spout and the water spout.",
+     "Press the Calc / Clean icon for 3 sec. and then press the start/stop button."
+    ],
+    "task": "descale"
+   },
+   {
+    "kind": "procedure",
+    "id": "introduction",
+    "title": "Introduction",
+    "chapter": "Introduction",
+    "keywords": [
+     "introduction"
+    ],
+    "page_en": 2,
+    "answer": "3 steps (manual p.5)",
+    "steps": [
+     "The quick start guide with picture-based usage instructions and information on cleaning and maintenance.",
+     "The separate safety booklet with instructions on how to use the machine in a safe way.",
+     "For online support (this extended user manual, frequently asked questions, videos, etc.), scan the QR code on the cover of this booklet to download the HomeID app, or visit www.home.id/support."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "general_steps",
+    "title": "General steps",
+    "chapter": "Brewing drinks",
+    "keywords": [
+     "brewing",
+     "drinks",
+     "general",
+     "steps"
+    ],
+    "page_en": 4,
+    "answer": "3 steps (manual p.7)",
+    "steps": [
+     "Fill the water tank with tap water and fill the bean hopper with beans.",
+     "Press the on/off button to switch on the machine.",
+     "Place a cup under the coffee dispensing spout. Slide the coffee dispensing spout up or down to adjust its height to the size of the cup or glass you are using (Fig. 1)."
+    ],
+    "task": "brew"
+   },
+   {
+    "kind": "procedure",
+    "id": "personalizing_drinks",
+    "title": "Personalizing drinks",
+    "chapter": "Brewing drinks",
+    "keywords": [
+     "brewing",
+     "drinks",
+     "personalizing"
+    ],
+    "page_en": 4,
+    "answer": "2 steps (manual p.7)",
+    "steps": [
+     "Adjust the aroma strength by tapping the aroma strength icon (Fig. 2). There are 3 strengths, the lowest is the mildest and the highest is the strongest.",
+     "Adjust the drink quantity by tapping the drink quantity (Fig. 3) and/or the milk quantity icon (specific types only). There are 3 quantities: low, medium and high."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "brewing_coffee_with_beans",
+    "title": "Brewing coffee with beans",
+    "chapter": "Brewing drinks",
+    "keywords": [
+     "beans",
+     "brewing",
+     "coffee",
+     "drinks"
+    ],
+    "page_en": 4,
+    "answer": "3 steps (manual p.7)",
+    "steps": [
+     "To brew a coffee, tap the drink icon of your choice.",
+     "Press the start/stop the machine first dispenses an espresso and then water.",
+     "To stop dispensing coffee before the machine is finished, press the start/stop button again."
+    ],
+    "task": "brew"
+   },
+   {
+    "kind": "procedure",
+    "id": "brewing_milk_based_drinks_with_lattego_m",
+    "title": "Brewing milk-based drinks with LatteGo (milk container)",
+    "chapter": "Brewing drinks",
+    "keywords": [
+     "brewing",
+     "container",
+     "drinks",
+     "lattego",
+     "milk",
+     "milk-based"
+    ],
+    "page_en": 4,
+    "answer": "6 steps (manual p.7)",
+    "steps": [
+     "Slightly tilt LatteGo and put it on the hot water spout (Fig. 6). Then press it home until it locks into place (Fig. 7).",
+     "Fill LatteGo with milk up to the level indicated on the milk container for the drink you are brewing (Fig. 8). Do not fill the milk container beyond the maximum indication. milk than indicated for this drink on LatteGo.",
+     "Place a cup on the drip tray.",
+     "Tap the milk-based drink icon of your choice.",
+     "Press the start/stop",
+     "To stop dispensing the complete drink (milk and coffee) before the machine is finished, press and hold the start/stop"
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "frothing_milk_with_classic_milk_frother",
+    "title": "Frothing milk with classic milk frother",
+    "chapter": "Brewing drinks",
+    "keywords": [
+     "brewing",
+     "classic",
+     "drinks",
+     "frother",
+     "frothing",
+     "milk"
+    ],
+    "page_en": 5,
+    "answer": "6 steps (manual p.8)",
+    "steps": [
+     "Tilt the black silicone handle on the machine to the left and slide the milk frother onto it (Fig. 9).",
+     "Fill a milk jug with with approx. 100 ml milk for cappuccino and approx. 150 ml milk for latte macchiato.",
+     "Insert the milk frother approx. 1 cm into the milk.",
+     "Tap the steam icon (Fig. 10).",
+     "Press the start/stop",
+     "When the milk foam in the milk jug has reached the required volume, press the start/stop button again to stop frothing milk."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "brewing_coffee_with_pre_ground_coffee",
+    "title": "Brewing coffee with pre-ground coffee",
+    "chapter": "Brewing drinks",
+    "keywords": [
+     "brewing",
+     "coffee",
+     "drinks",
+     "pre-ground"
+    ],
+    "page_en": 5,
+    "answer": "5 steps (manual p.8)",
+    "steps": [
+     "Press the on/off button to switch on the machine and wait until it is ready for use.",
+     "Open the lid of the pre-ground coffee compartment and pour 3 tea spoons of coffee powder (about 8 g) into it (Fig. 12). Then close the lid.",
+     "Place a cup under the coffee dispensing spout.",
+     "Press the start/stop",
+     "To stop dispensing coffee before the machine is finished, press the start/stop button again."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "dispensing_hot_water",
+    "title": "Dispensing hot water",
+    "chapter": "Brewing drinks",
+    "keywords": [
+     "brewing",
+     "dispensing",
+     "drinks",
+     "hot",
+     "water"
+    ],
+    "page_en": 6,
+    "answer": "5 steps (manual p.9)",
+    "steps": [
+     "If attached, remove LatteGo or the milk frother.",
+     "Tap the hot water icon (Fig. 14).",
+     "Adjust the hot water quantity to your preference by tapping the drink quantity icon (Fig. 3).",
+     "Press the start/stop",
+     "To stop dispensing hot water before the machine is finished, press the start/stop button again."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "adjusting_the_stand_by_time",
+    "title": "Adjusting the stand-by time",
+    "chapter": "Adjusting machine settings",
+    "keywords": [
+     "adjusting",
+     "machine",
+     "settings",
+     "stand-by",
+     "time"
+    ],
+    "page_en": 6,
+    "answer": "5 steps (manual p.9)",
+    "steps": [
+     "Press the on/off button to switch off the machine.",
+     "When the machine is switched off: press and hold the Calc / Clean icon (Fig. 16) until the Calc / Clean light and the Aroma strength lights go on (Fig. 17).",
+     "Tap the Aroma strength icon to select the required stand-by time: 15, 30, 60 or 180 minutes. Respectively 1, 2, 3 or 4 lights of the Aroma strength icon light up.",
+     "When you have finished setting the stand-by time, press the start/stop button. The machine switches off.",
+     "Press the on/off button to switch on the machine again."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "programming_the_highest_default_setting_",
+    "title": "Programming the highest default setting of your drinks",
+    "chapter": "Adjusting machine settings",
+    "keywords": [
+     "adjusting",
+     "default",
+     "drinks",
+     "highest",
+     "machine",
+     "programming",
+     "setting",
+     "settings"
+    ],
+    "page_en": 6,
+    "answer": "3 steps (manual p.9)",
+    "steps": [
+     "To adjust the highest quantity setting, press and hold the icon of the drink you want to adjust for 3 seconds.",
+     "Press the start/stop",
+     "Press the start/stop"
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "machines_without_temperature_icon",
+    "title": "Machines without temperature icon",
+    "chapter": "Adjusting machine settings",
+    "keywords": [
+     "adjusting",
+     "icon",
+     "machine",
+     "machines",
+     "settings",
+     "temperature",
+     "without"
+    ],
+    "page_en": 7,
+    "answer": "5 steps (manual p.10)",
+    "steps": [
+     "Press the on/off button to switch off the machine.",
+     "When the machine is switched off: press and hold the coffee quantity icon until the lights in this icon go on (Fig. 18).",
+     "Tap the quantity icon to select the required temperature: normal, high or max.",
+     "When you have finished setting the coffee temperature, press the start/stop button.",
+     "Press the on/off button to switch on the machine again."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "restoring_factory_settings",
+    "title": "Restoring factory settings",
+    "chapter": "Adjusting machine settings",
+    "keywords": [
+     "adjusting",
+     "factory",
+     "machine",
+     "restoring",
+     "settings"
+    ],
+    "page_en": 7,
+    "answer": "4 steps (manual p.10)",
+    "steps": [
+     "Press the on/off button to switch the machine off.",
+     "Press and hold the espresso icon for 3 seconds. The middle lights in the drink setting icons light up. The start/stop light starts to pulse, indicating that the settings are ready to be restored.",
+     "Press the start/stop",
+     "Press the on/off button to switch on the machine again."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "adjusting_grinder_settings",
+    "title": "Adjusting grinder settings",
+    "chapter": "Adjusting machine settings",
+    "keywords": [
+     "adjusting",
+     "grinder",
+     "machine",
+     "settings"
+    ],
+    "page_en": 7,
+    "answer": "4 steps (manual p.10)",
+    "steps": [
+     "Place a cup under the coffee dispensing spout.",
+     "Open the lid of the coffee bean hopper.",
+     "Tap the espresso icon and then press the start/stop button.",
+     "When the grinder starts grinding, press down the grind setting knob and turn it to the left or right. (Fig. 19)"
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "removing_the_brew_group_from_the_machine",
+    "title": "Removing the brew group from the machine",
+    "chapter": "Removing and inserting the brew group",
+    "keywords": [
+     "brew",
+     "from",
+     "group",
+     "inserting",
+     "machine",
+     "removing"
+    ],
+    "page_en": 8,
+    "answer": "3 steps (manual p.11)",
+    "steps": [
+     "Switch off the machine.",
+     "Remove the water tank and open the service door (Fig. 20).",
+     "Press the PUSH handle (Fig. 21) and pull at the grip of the brew group to remove it from the machine (Fig. 22)."
+    ],
+    "task": "brewgroup"
+   },
+   {
+    "kind": "procedure",
+    "id": "reinserting_the_brew_group",
+    "title": "Reinserting the brew group",
+    "chapter": "Removing and inserting the brew group",
+    "keywords": [
+     "brew",
+     "group",
+     "inserting",
+     "reinserting",
+     "removing"
+    ],
+    "page_en": 8,
+    "answer": "3 steps (manual p.11)",
+    "steps": [
+     "Check if the brew group is in the correct position. The arrow on the yellow cylinder on the side of the brew group has to be aligned with the black arrow and N (Fig. 23).",
+     "Slide the brew group back into the machine along the guiding rails on the sides (Fig. 25) until it locks into position with a click (Fig. 26). Do not press the PUSH button.",
+     "Close the service door and place back the water tank."
+    ],
+    "task": "brewgroup"
+   },
+   {
+    "kind": "procedure",
+    "id": "cleaning_the_brew_group_under_the_tap",
+    "title": "Cleaning the brew group under the tap",
+    "chapter": "Cleaning and maintenance",
+    "keywords": [
+     "brew",
+     "cleaning",
+     "group",
+     "maintenance",
+     "tap",
+     "under"
+    ],
+    "page_en": 9,
+    "answer": "3 steps (manual p.12)",
+    "steps": [
+     "Remove the brew group (see 'Removing and inserting the brew group').",
+     "Rinse the brew group thoroughly with water. Carefully clean the upper filter (Fig. 30) of the brew group.",
+     "Let the brew group air-dry before you place it back. Do not dry the brew group with a cloth to prevent fibers from collecting inside the brew group."
+    ],
+    "task": "clean"
+   },
+   {
+    "kind": "procedure",
+    "id": "cleaning_the_brew_group_with_the_coffee_",
+    "title": "Cleaning the brew group with the coffee oil remover tablets",
+    "chapter": "Cleaning and maintenance",
+    "keywords": [
+     "brew",
+     "cleaning",
+     "coffee",
+     "group",
+     "maintenance",
+     "oil",
+     "remover",
+     "tablets"
+    ],
+    "page_en": 9,
+    "answer": "7 steps (manual p.12)",
+    "steps": [
+     "Put a cup under the coffee spout. Fill the water tank with fresh water. function (Fig. 2).",
+     "Do not add pre-ground coffee. Press the the start/stop button to start the brewing cycle. When half a cup of water has been brewed, unplug the machine.",
+     "Let the coffee oil remover solution act for at least 15 minutes.",
+     "Insert the mains plug back into a wall socket and switch on the machine to complete the brewing cycle. Empty the cup.",
+     "Remove the water tank and open the service door. Remove the brew group (see 'Removing the brew group from the machine') and rinse it thoroughly under the tap.",
+     "Reinsert the brew group and water tank and place a cup under the coffee spout.",
+     "Tap the coffee icon and then press the aroma strength icon for 3 seconds to select the pre-ground coffee function (Fig. 2). Do not add pre-ground coffee. Press the start/stop button to start the brewing cycle. Repeat this twice. Empty the cup."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "lubricating_the_brew_group",
+    "title": "Lubricating the brew group",
+    "chapter": "Cleaning and maintenance",
+    "keywords": [
+     "brew",
+     "cleaning",
+     "group",
+     "lubricating",
+     "maintenance"
+    ],
+    "page_en": 10,
+    "answer": "3 steps (manual p.13)",
+    "steps": [
+     "Apply a thin layer of grease on the piston (grey part) of the brew group (Fig. 31).",
+     "Apply a thin layer of grease around the shaft (yellow part) in the bottom of the brew group (Fig. 32).",
+     "Apply a thin layer of grease to the rails on both sides (Fig. 33)."
+    ],
+    "task": "clean"
+   },
+   {
+    "kind": "procedure",
+    "id": "cleaning_lattego_after_every_use",
+    "title": "Cleaning LatteGo after every use",
+    "chapter": "Cleaning and maintenance",
+    "keywords": [
+     "after",
+     "cleaning",
+     "every",
+     "lattego",
+     "maintenance",
+     "use"
+    ],
+    "page_en": 10,
+    "answer": "4 steps (manual p.13)",
+    "steps": [
+     "Remove LatteGo from the machine (Fig. 34).",
+     "Pour out any remaining milk.",
+     "Press the release button and remove the milk container from the frame of LatteGo (Fig. 35).",
+     "Clean all parts in the dishwasher or under the tap with lukewarm water and some washing-up liquid."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "cleaning_the_classic_milk_frother_after_",
+    "title": "Cleaning the classic milk frother after every use",
+    "chapter": "Cleaning and maintenance",
+    "keywords": [
+     "after",
+     "classic",
+     "cleaning",
+     "every",
+     "frother",
+     "maintenance",
+     "milk",
+     "use"
+    ],
+    "page_en": 10,
+    "answer": "4 steps (manual p.13)",
+    "steps": [
+     "Place a cup under the milk frother.",
+     "Tap the steam icon and then press the start/stop button to start dispensing steam and to remove any milk that may be left inside the milk frother.",
+     "To stop dispensing steam after a few seconds, press the start/stop button again.",
+     "Clean the milk frother with a damp cloth."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "daily_cleaning_of_the_classic_milk_froth",
+    "title": "Daily cleaning of the classic milk frother",
+    "chapter": "Cleaning and maintenance",
+    "keywords": [
+     "classic",
+     "cleaning",
+     "daily",
+     "frother",
+     "maintenance",
+     "milk"
+    ],
+    "page_en": 10,
+    "answer": "4 steps (manual p.13)",
+    "steps": [
+     "Let the milk frother cool down completely.",
+     "Tilt the milk frother to the left (Fig. 36) and remove both the metal part and the silicone part (Fig. 37).",
+     "Disassemble the two parts (Fig. 38) and rinse them with fresh water or clean them in the dishwasher. Make sure that the small hole on the metal tube (Fig. 39) is completely clean and not clogged by milk residues.",
+     "Reassemble the two milk frother parts and reattach the milk frother to the machine."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "activating_the_aquaclean_water_filter_5_",
+    "title": "Activating the AquaClean water filter (5 min.)",
+    "chapter": "Cleaning and maintenance",
+    "keywords": [
+     "activating",
+     "aquaclean",
+     "cleaning",
+     "filter",
+     "maintenance",
+     "min",
+     "water"
+    ],
+    "page_en": 11,
+    "answer": "11 steps (manual p.14)",
+    "steps": [
+     "Make sure that the machine is switched on.",
+     "Shake the filter for about 5 seconds (Fig. 41).",
+     "Immerse the filter upside down in a jug with cold water and shake/press it (Fig. 42).",
+     "The filter is now prepared for use and can be inserted into the water tank.",
+     "Insert the filter vertically onto the filter connection in the water tank. Press it down to the lowest possible point (Fig. 43).",
+     "Fill the water tank with fresh water and place it back into the machine.",
+     "If attached, remove the LatteGo.",
+     "Place a bowl under the hot water spout/milk frother.",
+     "Press the AquaClean icon for 3 seconds (Fig. 44). The start light starts to pulse.",
+     "Press the start/stop",
+     "Hot water will be dispensed from the hot water spout/milk frother (3 min.)."
+    ],
+    "task": "aqua"
+   },
+   {
+    "kind": "procedure",
+    "id": "replacing_the_aquaclean_water_filter_5_m",
+    "title": "Replacing the AquaClean water filter (5 min.)",
+    "chapter": "Cleaning and maintenance",
+    "keywords": [
+     "aquaclean",
+     "cleaning",
+     "filter",
+     "maintenance",
+     "min",
+     "replacing",
+     "water"
+    ],
+    "page_en": 12,
+    "answer": "2 steps (manual p.15)",
+    "steps": [
+     "Take out the old AquaClean water filter.",
+     "Install a new filter and activate it as described in chapter 'Activating the AquaClean water filter (5 min.)'."
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "set_the_machine_to_the_correct_water_har",
+    "title": "Set the machine to the correct water hardness:",
+    "chapter": "Setting the water hardness",
+    "keywords": [
+     "correct",
+     "hardness",
+     "machine",
+     "set",
+     "setting",
+     "water"
+    ],
+    "page_en": 12,
+    "answer": "4 steps (manual p.15)",
+    "steps": [
+     "Press the on/off button to switch off the machine.",
+     "When the machine is switched off, tap and hold the aroma strength icon until all lights in the icon go on (Fig. 2).",
+     "Tap the aroma strength icon 1, 2, 3 or 4 times. The number of lights that are on should be the same as the number of the water hardness table.",
+     "When you have set the correct water hardness, press the start/stop button. >21 dh >14 dh >7 dh <6 dh"
+    ],
+    "task": null
+   },
+   {
+    "kind": "procedure",
+    "id": "descaling_procedure_30_min_",
+    "title": "Descaling procedure (30 min.)",
+    "chapter": "Descaling procedure (30 min.)",
+    "keywords": [
+     "descaling",
+     "min",
+     "procedure"
+    ],
+    "page_en": 13,
+    "answer": "15 steps (manual p.16)",
+    "steps": [
+     "Make sure that the machine is switched on.",
+     "If attached remove LatteGo or milk frother.",
+     "Remove the drip tray and the coffee grounds container, empty them and put them back into place.",
+     "Remove the water tank and empty it. Then remove the AquaClean water filter.",
+     "Pour the whole bottle of Philips descaler in the water tank and then fill it with water up to the Calc / Clean indication (Fig. 45). Then place it back into the machine.",
+     "Place a large container (1.5 l) under the coffee dispensing spout and the water spout.",
+     "Press the Calc / Clean icon for 3 sec. and then press the start/stop button.",
+     "The first phase of the descaling procedure starts. The descaling procedure lasts approx. 30 minutes and consists of a descaling cycle and a rinsing cycle. During the descaling cycle the Calc / Clean light flashes to show that the descaling phase is in progress.",
+     "Let the machine dispense the descaling solution until the display reminds you that the water tank is empty.",
+     "Empty the water tank, rinse it and then refill it with fresh water up to the Calc / Clean indication.",
+     "Empty the container and place it back under the coffee dispensing spout and the water spout. Press the start/stop",
+     "The second phase of the descaling cycle, the rinsing phase, starts and lasts 3 minutes. During this phase the lights on the control panel go on and off to show that the rinsing phase is in progress.",
+     "Wait until the machine stops dispensing water. The descaling procedure is finished when the machine stops dispensing water.",
+     "The machine will now heat up again. When the lights in the drink icons light up continuously, the machine is ready for use again.",
+     "Install and activate a new AquaClean water filter in the water tank (see 'Activating the AquaClean water filter (5 min.)')."
+    ],
+    "task": "descale"
+   },
+   {
+    "kind": "procedure",
+    "id": "what_to_do_if_the_descaling_procedure_is",
+    "title": "What to do if the descaling procedure is interrupted",
+    "chapter": "Descaling procedure (30 min.)",
+    "keywords": [
+     "descaling",
+     "interrupted",
+     "min",
+     "procedure"
+    ],
+    "page_en": 13,
+    "answer": "3 steps (manual p.16)",
+    "steps": [
+     "Empty and rinse the water tank thoroughly.",
+     "Fill the water tank with fresh water up to the Calc / Clean level indication and switch the machine back on. The machine will heat up and perform an automatic rinsing cycle.",
+     "Before brewing any drinks, perform a manual rinsing cycle. To perform a manual rinsing cycle, first dispense half a water tank of hot water by repeatedly tapping the hot water icon (Fig. 14) and then brew 2 cups of pre-ground coffee without adding ground coffee."
+    ],
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts00",
+    "title": "The drip tray fills up quickly.",
+    "keywords": [
+     "brew",
+     "circuit",
+     "directly",
+     "drip",
+     "fills",
+     "flows",
+     "group",
+     "internal",
+     "into",
+     "machine",
+     "normal",
+     "quickly",
+     "rinse",
+     "some",
+     "system",
+     "through",
+     "tray",
+     "uses",
+     "water"
+    ],
+    "answer": "This is normal. The machine uses water to rinse the internal circuit and brew group. Some water flows through the internal system directly into the drip tray. → Empty the drip tray daily or as soon as the red 'drip tray full' indicator pops up through the drip tray cover. Tip: place a cup under the dispensing spout to collect rinsing water that comes out of it.",
+    "causes": [
+     {
+      "cause": "This is normal. The machine uses water to rinse the internal circuit and brew group. Some water flows through the internal system directly into the drip tray.",
+      "solution": "Empty the drip tray daily or as soon as the red 'drip tray full' indicator pops up through the drip tray cover. Tip: place a cup under the dispensing spout to collect rinsing water that comes out of it."
+     }
+    ],
+    "page_pdf": 18,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts01",
+    "title": "The 'empty coffee grounds container' light remains on.",
+    "keywords": [
+     "coffee",
+     "container",
+     "emptied",
+     "empty",
+     "grounds",
+     "light",
+     "machine",
+     "off",
+     "remains",
+     "switched",
+     "was",
+     "while"
+    ],
+    "answer": "You emptied the coffee grounds container while the machine was switched off. → Always empty the coffee grounds container while the machine is switched on. Remove the coffee grounds container, wait at least 5 sec. and then insert it again.",
+    "causes": [
+     {
+      "cause": "You emptied the coffee grounds container while the machine was switched off.",
+      "solution": "Always empty the coffee grounds container while the machine is switched on. Remove the coffee grounds container, wait at least 5 sec. and then insert it again."
+     }
+    ],
+    "page_pdf": 18,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts02",
+    "title": "The machine prompts to empty the coffee grounds container even though the container is not full.",
+    "keywords": [
+     "coffee",
+     "container",
+     "counter",
+     "did",
+     "emptied",
+     "empty",
+     "even",
+     "full",
+     "grounds",
+     "last",
+     "machine",
+     "not",
+     "prompts",
+     "reset",
+     "though",
+     "time"
+    ],
+    "answer": "The machine did not reset the counter the last time you emptied the coffee grounds container. → Always wait approx. 5 seconds when you place back the coffee grounds container. In this way the coffee grounds counter will be reset to zero. Always empty the coffee grounds container while the machine is switched on. If you empty the coffee grounds container when the machine is switched off, the coffee grounds counter won't reset.",
+    "causes": [
+     {
+      "cause": "The machine did not reset the counter the last time you emptied the coffee grounds container.",
+      "solution": "Always wait approx. 5 seconds when you place back the coffee grounds container. In this way the coffee grounds counter will be reset to zero. Always empty the coffee grounds container while the machine is switched on. If you empty the coffee grounds container when the machine is switched off, the coffee grounds counter won't reset."
+     }
+    ],
+    "page_pdf": 19,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts03",
+    "title": "The coffee grounds container is too full and the 'empty coffee grounds container' light did not go on.",
+    "keywords": [
+     "coffee",
+     "container",
+     "did",
+     "drip",
+     "empty",
+     "emptying",
+     "full",
+     "grounds",
+     "light",
+     "not",
+     "removed",
+     "too",
+     "tray",
+     "without"
+    ],
+    "answer": "You removed the drip tray without emptying the grounds container. → When you remove the drip tray, also empty the coffee grounds container even if it contains only a few coffee pucks. In this way the coffee grounds counter will be reset to zero, re-starting to correctly count the coffee pucks.",
+    "causes": [
+     {
+      "cause": "You removed the drip tray without emptying the grounds container.",
+      "solution": "When you remove the drip tray, also empty the coffee grounds container even if it contains only a few coffee pucks. In this way the coffee grounds counter will be reset to zero, re-starting to correctly count the coffee pucks."
+     }
+    ],
+    "page_pdf": 19,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts04",
+    "title": "I cannot remove the brew group.",
+    "keywords": [
+     "brew",
+     "cannot",
+     "correct",
+     "group",
+     "not",
+     "position",
+     "remove"
+    ],
+    "answer": "The brew group is not in the correct position. → Reset the machine in the following way: close the service door and place back the water tank. Switch the machine off and back on again. Try again to remove the brew group. See chapter 'Removing and inserting the brew group' for step by step instructions.",
+    "causes": [
+     {
+      "cause": "The brew group is not in the correct position.",
+      "solution": "Reset the machine in the following way: close the service door and place back the water tank. Switch the machine off and back on again. Try again to remove the brew group. See chapter 'Removing and inserting the brew group' for step by step instructions."
+     }
+    ],
+    "page_pdf": 19,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts05",
+    "title": "I cannot insert the brew group.",
+    "keywords": [
+     "brew",
+     "cannot",
+     "correct",
+     "group",
+     "insert",
+     "not",
+     "position"
+    ],
+    "answer": "The brew group is not in the correct position. → Reset the machine in the following way: close the service door and place back the water tank. Leave the brew group out. Switch the machine off and unplug it. Wait for 30 sec. and then plug the machine back in and switch it on. Then put the brew group in the correct position and reinsert it into the machine. See chapter 'Removing and inserting the brew group' for step by step instructions.",
+    "causes": [
+     {
+      "cause": "The brew group is not in the correct position.",
+      "solution": "Reset the machine in the following way: close the service door and place back the water tank. Leave the brew group out. Switch the machine off and unplug it. Wait for 30 sec. and then plug the machine back in and switch it on. Then put the brew group in the correct position and reinsert it into the machine. See chapter 'Removing and inserting the brew group' for step by step instructions."
+     }
+    ],
+    "page_pdf": 19,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts06",
+    "title": "The coffee is watery.",
+    "keywords": [
+     "adjustment",
+     "after",
+     "another",
+     "automatically",
+     "beans",
+     "brew",
+     "change",
+     "coarse",
+     "coffee",
+     "dirty",
+     "first",
+     "grinder",
+     "group",
+     "its",
+     "long",
+     "lubricated",
+     "machine",
+     "needs",
+     "non-use",
+     "performing",
+     "period",
+     "procedure",
+     "self-",
+     "set",
+     "setting",
+     "started",
+     "time",
+     "too",
+     "type",
+     "use",
+     "watery",
+     "when"
+    ],
+    "answer": "The brew group is dirty or needs to be lubricated. → Remove the brew group (see 'Removing the brew group from the machine'), rinse it under the tap and leave it to dry. Then lubricate the moving parts (see 'Lubricating the brew group'). / The machine is performing its self- adjustment procedure. This procedure is started automatically when you use the machine for the first time, when you change to another type of coffee beans or after a long period of non-use. → Brew 5 cups of coffee initially to allow the machine to complete its self-adjustment procedure. / The grinder is set to a too coarse setting. → Set the grinder to a finer (lower) setting. Brew 2 to 3 drinks to taste the full difference.",
+    "causes": [
+     {
+      "cause": "The brew group is dirty or needs to be lubricated.",
+      "solution": "Remove the brew group (see 'Removing the brew group from the machine'), rinse it under the tap and leave it to dry. Then lubricate the moving parts (see 'Lubricating the brew group')."
+     },
+     {
+      "cause": "The machine is performing its self- adjustment procedure. This procedure is started automatically when you use the machine for the first time, when you change to another type of coffee beans or after a long period of non-use.",
+      "solution": "Brew 5 cups of coffee initially to allow the machine to complete its self-adjustment procedure."
+     },
+     {
+      "cause": "The grinder is set to a too coarse setting.",
+      "solution": "Set the grinder to a finer (lower) setting. Brew 2 to 3 drinks to taste the full difference."
+     }
+    ],
+    "page_pdf": 19,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts07",
+    "title": "The coffee is not hot enough.",
+    "keywords": [
+     "adding",
+     "coffee",
+     "cold",
+     "cup",
+     "drink",
+     "enough",
+     "hot",
+     "low",
+     "milk",
+     "not",
+     "reduces",
+     "set",
+     "temperature",
+     "too"
+    ],
+    "answer": "The temperature is set too low. → Set the temperature to the maximum (see 'Adjusting the coffee temperature'). / A cold cup reduces the temperature of the drink. → Preheat the cups by rinsing them with hot water. / Adding milk reduces the temperature of the drink. → Regardless of whether you add hot or cold milk, adding milk always reduces the temperature of the coffee. Preheat the cups by rinsing them with hot water.",
+    "causes": [
+     {
+      "cause": "The temperature is set too low.",
+      "solution": "Set the temperature to the maximum (see 'Adjusting the coffee temperature')."
+     },
+     {
+      "cause": "A cold cup reduces the temperature of the drink.",
+      "solution": "Preheat the cups by rinsing them with hot water."
+     },
+     {
+      "cause": "Adding milk reduces the temperature of the drink.",
+      "solution": "Regardless of whether you add hot or cold milk, adding milk always reduces the temperature of the coffee. Preheat the cups by rinsing them with hot water."
+     }
+    ],
+    "page_pdf": 20,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts08",
+    "title": "Coffee does not come out or coffee comes out slowly.",
+    "keywords": [
+     "aquaclean",
+     "blocked",
+     "brew",
+     "circuit",
+     "clogged",
+     "coffee",
+     "come",
+     "comes",
+     "compartment",
+     "dirty",
+     "dispensing",
+     "filter",
+     "fine",
+     "grinder",
+     "group",
+     "installation",
+     "limescale",
+     "machine",
+     "not",
+     "out",
+     "pre-ground",
+     "prepared",
+     "properly",
+     "set",
+     "setting",
+     "slowly",
+     "spout",
+     "too",
+     "was",
+     "water"
+    ],
+    "answer": "The AquaClean water filter was not prepared properly for installation. → Remove the AquaClean water filter and try to brew a coffee again. If this works, make sure that you have prepared the AquaClean water filter properly before you place it back. See chapter 'AquaClean water filter' for step-by-step instructions. After a long period of non-use, you need to prepare the AquaClean water filter for use again and then place it back. See step 1 - 3 of chapter 'Activating the AquaClean water filter'. / The AquaClean water filter is clogged. → Replace the AquaClean water filter every 3 months. A filter that is older than 3 months can become clogged. / The grinder is set to a too fine setting. → Set the grinder to a coarser (higher) setting. Note that this will impact the coffee taste. / The brew group is dirty. → Remove the brew group and rinse it under the tap (see 'Cleaning the brew group under the tap'). / The coffee dispensing spout is dirty. → Clean the coffee dispensing spout and its holes with a pipe cleaner or needle. / The pre-ground coffee compartment is clogged → Switch off the machine and remove the brew group. Open the lid of the pre- ground coffee compartment and insert the spoon handle into it. Move the handle up and down until the clogged ground coffee falls down (Fig. 27). / The machine circuit is blocked by limescale. → Descale the machine. Always descale the machine when the descaling light starts to flash.",
+    "causes": [
+     {
+      "cause": "The AquaClean water filter was not prepared properly for installation.",
+      "solution": "Remove the AquaClean water filter and try to brew a coffee again. If this works, make sure that you have prepared the AquaClean water filter properly before you place it back. See chapter 'AquaClean water filter' for step-by-step instructions. After a long period of non-use, you need to prepare the AquaClean water filter for use again and then place it back. See step 1 - 3 of chapter 'Activating the AquaClean water filter'."
+     },
+     {
+      "cause": "The AquaClean water filter is clogged.",
+      "solution": "Replace the AquaClean water filter every 3 months. A filter that is older than 3 months can become clogged."
+     },
+     {
+      "cause": "The grinder is set to a too fine setting.",
+      "solution": "Set the grinder to a coarser (higher) setting. Note that this will impact the coffee taste."
+     },
+     {
+      "cause": "The brew group is dirty.",
+      "solution": "Remove the brew group and rinse it under the tap (see 'Cleaning the brew group under the tap')."
+     },
+     {
+      "cause": "The coffee dispensing spout is dirty.",
+      "solution": "Clean the coffee dispensing spout and its holes with a pipe cleaner or needle."
+     },
+     {
+      "cause": "The pre-ground coffee compartment is clogged",
+      "solution": "Switch off the machine and remove the brew group. Open the lid of the pre- ground coffee compartment and insert the spoon handle into it. Move the handle up and down until the clogged ground coffee falls down (Fig. 27)."
+     },
+     {
+      "cause": "The machine circuit is blocked by limescale.",
+      "solution": "Descale the machine. Always descale the machine when the descaling light starts to flash."
+     }
+    ],
+    "page_pdf": 20,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts09",
+    "title": "The machine grinds the coffee beans, but coffee does not come out.",
+    "keywords": [
+     "beans",
+     "but",
+     "clogged",
+     "coffee",
+     "come",
+     "compartment",
+     "grinds",
+     "machine",
+     "not",
+     "out",
+     "pre-ground"
+    ],
+    "answer": "The pre-ground coffee compartment is clogged. → Switch off the machine and remove the brew group. Open the lid of the pre- ground coffee compartment and insert the spoon handle into it. Move the handle up and down until the clogged ground coffee falls down (Fig. 27).",
+    "causes": [
+     {
+      "cause": "The pre-ground coffee compartment is clogged.",
+      "solution": "Switch off the machine and remove the brew group. Open the lid of the pre- ground coffee compartment and insert the spoon handle into it. Move the handle up and down until the clogged ground coffee falls down (Fig. 27)."
+     }
+    ],
+    "page_pdf": 21,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts10",
+    "title": "The milk does not froth.",
+    "keywords": [
+     "and/or",
+     "assembled",
+     "classic",
+     "container",
+     "dirty",
+     "frame",
+     "froth",
+     "frother",
+     "frothing",
+     "incorrectly",
+     "lattego",
+     "machines",
+     "milk",
+     "not",
+     "suitable",
+     "type",
+     "used"
+    ],
+    "answer": "Machines with LatteGo: LatteGo is incorrectly assembled. → Make sure that the milk container is properly assembled to the frame of LatteGo ('click'). / Machines with LatteGo: the milk container and/or frame of LatteGo are dirty. → Disassemble LatteGo and rinse both parts under the tap or clean them in the dishwasher (see 'Cleaning LatteGo after every use'). / Machines with classic milk frother: the milk frother is dirty. → Thoroughly clean the milk frother (see 'Cleaning the classic milk frother '). / The type of milk used is not suitable for frothing. → Different types of milk result in different amounts of froth and different froth qualities. We have tested the following milk types which proved to deliver a good milk froth result: semi-skimmed or full-fat cow's milk and lactose-free milk.",
+    "causes": [
+     {
+      "cause": "Machines with LatteGo: LatteGo is incorrectly assembled.",
+      "solution": "Make sure that the milk container is properly assembled to the frame of LatteGo ('click')."
+     },
+     {
+      "cause": "Machines with LatteGo: the milk container and/or frame of LatteGo are dirty.",
+      "solution": "Disassemble LatteGo and rinse both parts under the tap or clean them in the dishwasher (see 'Cleaning LatteGo after every use')."
+     },
+     {
+      "cause": "Machines with classic milk frother: the milk frother is dirty.",
+      "solution": "Thoroughly clean the milk frother (see 'Cleaning the classic milk frother ')."
+     },
+     {
+      "cause": "The type of milk used is not suitable for frothing.",
+      "solution": "Different types of milk result in different amounts of froth and different froth qualities. We have tested the following milk types which proved to deliver a good milk froth result: semi-skimmed or full-fat cow's milk and lactose-free milk."
+     }
+    ],
+    "page_pdf": 21,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts11",
+    "title": "Milk is leaking from the bottom of the LatteGo milk container.",
+    "keywords": [
+     "assembled",
+     "bottom",
+     "container",
+     "frame",
+     "from",
+     "lattego",
+     "leaking",
+     "milk",
+     "not",
+     "properly"
+    ],
+    "answer": "The frame and the milk container are not assembled properly. → First insert the top of the milk container under the hook at the top of the frame. Then press the bottom part of the container. You hear a click when it locks into place.",
+    "causes": [
+     {
+      "cause": "The frame and the milk container are not assembled properly.",
+      "solution": "First insert the top of the milk container under the hook at the top of the frame. Then press the bottom part of the container. You hear a click when it locks into place."
+     }
+    ],
+    "page_pdf": 21,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts12",
+    "title": "The machine seems to be leaking.",
+    "keywords": [
+     "air",
+     "brew",
+     "circuit",
+     "directly",
+     "dirty/clogged",
+     "drawn",
+     "drip",
+     "flows",
+     "full",
+     "fully",
+     "group",
+     "has",
+     "horizontal",
+     "inserted",
+     "internal",
+     "into",
+     "leaking",
+     "like",
+     "look",
+     "machine",
+     "makes",
+     "normal",
+     "not",
+     "overflowed",
+     "placed",
+     "rinse",
+     "seems",
+     "surface",
+     "system",
+     "tank",
+     "through",
+     "too",
+     "tray",
+     "uses",
+     "water",
+     "which"
+    ],
+    "answer": "The machine uses water to rinse the internal circuit and brew group. This water flows through the internal system directly into the drip tray. This is normal. → Empty the drip tray every day or as soon as the 'drip tray full' indicator pops up through the drip tray cover. Tip: Place a cup under the dispensing spout to collect rinsing water and reduce the amount of water in the drip tray. / The drip tray is too full and has overflowed which makes it look like the machine is leaking. → Empty the drip tray every day or as soon as the 'drip tray full' indicator pops up through the drip tray cover. / The water tank is not fully inserted and air is drawn into the machine. → Make sure the water tank is in the correct position: remove it and insert it again pushing it as far as possible. / The brew group is dirty/clogged. → Rinse the brew group. / The machine is not placed on a horizontal surface. → Place the machine on a horizontal surface so that the drip tray does not overflow and the 'drip tray full' indicator works properly. / The water tank is not fully inserted and air is drawn into the machine. → Make sure the water tank is in the correct position: remove it and insert it again pushing it as far as possible.",
+    "causes": [
+     {
+      "cause": "The machine uses water to rinse the internal circuit and brew group. This water flows through the internal system directly into the drip tray. This is normal.",
+      "solution": "Empty the drip tray every day or as soon as the 'drip tray full' indicator pops up through the drip tray cover. Tip: Place a cup under the dispensing spout to collect rinsing water and reduce the amount of water in the drip tray."
+     },
+     {
+      "cause": "The drip tray is too full and has overflowed which makes it look like the machine is leaking.",
+      "solution": "Empty the drip tray every day or as soon as the 'drip tray full' indicator pops up through the drip tray cover."
+     },
+     {
+      "cause": "The water tank is not fully inserted and air is drawn into the machine.",
+      "solution": "Make sure the water tank is in the correct position: remove it and insert it again pushing it as far as possible."
+     },
+     {
+      "cause": "The brew group is dirty/clogged.",
+      "solution": "Rinse the brew group."
+     },
+     {
+      "cause": "The machine is not placed on a horizontal surface.",
+      "solution": "Place the machine on a horizontal surface so that the drip tray does not overflow and the 'drip tray full' indicator works properly."
+     },
+     {
+      "cause": "The water tank is not fully inserted and air is drawn into the machine.",
+      "solution": "Make sure the water tank is in the correct position: remove it and insert it again pushing it as far as possible."
+     }
+    ],
+    "page_pdf": 21,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts13",
+    "title": "I cannot activate the AquaClean water filter and the machine asks for descaling.",
+    "keywords": [
+     "activate",
+     "after",
+     "aquaclean",
+     "asks",
+     "been",
+     "cannot",
+     "completely",
+     "descaling",
+     "filter",
+     "flash",
+     "free",
+     "has",
+     "installed",
+     "light",
+     "limescale",
+     "machine",
+     "means",
+     "not",
+     "replaced",
+     "started",
+     "time",
+     "water"
+    ],
+    "answer": "The filter has not been installed or replaced in time after the AquaClean water filter light started to flash. This means your machine is not completely limescale free. → Descale your machine first and then install the AquaClean water filter.",
+    "causes": [
+     {
+      "cause": "The filter has not been installed or replaced in time after the AquaClean water filter light started to flash. This means your machine is not completely limescale free.",
+      "solution": "Descale your machine first and then install the AquaClean water filter."
+     }
+    ],
+    "page_pdf": 22,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts14",
+    "title": "The new water filter does not fit.",
+    "keywords": [
+     "another",
+     "aquaclean",
+     "filter",
+     "fit",
+     "install",
+     "new",
+     "not",
+     "place",
+     "ring",
+     "rubber",
+     "than",
+     "trying",
+     "water"
+    ],
+    "answer": "You are trying to install another filter than the AquaClean water filter. → Only the AquaClean water filter fits into the machine. / The rubber ring on the AquaClean water filter is not in place. → Place back the rubber ring on the AquaClean water filter.",
+    "causes": [
+     {
+      "cause": "You are trying to install another filter than the AquaClean water filter.",
+      "solution": "Only the AquaClean water filter fits into the machine."
+     },
+     {
+      "cause": "The rubber ring on the AquaClean water filter is not in place.",
+      "solution": "Place back the rubber ring on the AquaClean water filter."
+     }
+    ],
+    "page_pdf": 22,
+    "task": null
+   },
+   {
+    "kind": "troubleshooting",
+    "id": "ts15",
+    "title": "The machine is making a loud noise.",
+    "keywords": [
+     "air",
+     "aquaclean",
+     "drawn",
+     "during",
+     "filter",
+     "fully",
+     "inserted",
+     "into",
+     "loud",
+     "machine",
+     "makes",
+     "making",
+     "noise",
+     "normal",
+     "not",
+     "now",
+     "prepared",
+     "properly",
+     "tank",
+     "use",
+     "was",
+     "water"
+    ],
+    "answer": "It is normal that your machine makes noise during use. → If the machine starts to make a different kind of noise, clean the brew group and lubricate it (see 'Lubricating the brew group'). / The AquaClean water filter was not prepared properly and air is now drawn into the machine. → Remove the AquaClean water filter from the water tank and properly prepare it for use before you place it back. See chapter 'AquaClean water filter' for step-by-step instructions. / The water tank is not fully inserted and air is drawn into the machine. → Make sure the water tank is in the correct position: remove it and insert it again pushing it as far as possible.",
+    "causes": [
+     {
+      "cause": "It is normal that your machine makes noise during use.",
+      "solution": "If the machine starts to make a different kind of noise, clean the brew group and lubricate it (see 'Lubricating the brew group')."
+     },
+     {
+      "cause": "The AquaClean water filter was not prepared properly and air is now drawn into the machine.",
+      "solution": "Remove the AquaClean water filter from the water tank and properly prepare it for use before you place it back. See chapter 'AquaClean water filter' for step-by-step instructions."
+     },
+     {
+      "cause": "The water tank is not fully inserted and air is drawn into the machine.",
+      "solution": "Make sure the water tank is in the correct position: remove it and insert it again pushing it as far as possible."
+     }
+    ],
+    "page_pdf": 22,
+    "task": null
+   },
+   {
+    "kind": "fact",
+    "id": "water_tank_capacity",
+    "title": "water tank capacity",
+    "keywords": [
+     "capacity",
+     "tank",
+     "water"
+    ],
+    "answer": "1.8 L, removable",
+    "page_pdf": 22,
+    "task": null
+   },
+   {
+    "kind": "fact",
+    "id": "bean_hopper_capacity",
+    "title": "bean hopper capacity",
+    "keywords": [
+     "bean",
+     "capacity",
+     "hopper"
+    ],
+    "answer": "275 g",
+    "page_pdf": 22,
+    "task": null
+   },
+   {
+    "kind": "fact",
+    "id": "grounds_container_capacity",
+    "title": "grounds container capacity",
+    "keywords": [
+     "capacity",
+     "container",
+     "grounds"
+    ],
+    "answer": "12 pucks",
+    "page_pdf": 22,
+    "task": null
+   },
+   {
+    "kind": "fact",
+    "id": "brew_group_lubrication_interval",
+    "title": "brew group lubrication interval",
+    "keywords": [
+     "brew",
+     "group",
+     "interval",
+     "lubrication"
+    ],
+    "answer": "every 2 months",
+    "page_pdf": 13,
+    "task": null
+   }
+  ],
+  "ko_lexicon": {
+   "물탱크": "water tank",
+   "물통": "water tank",
+   "원두": "bean",
+   "필터": "filter",
+   "정수": "aquaclean filter",
+   "아쿠아클린": "aquaclean",
+   "석회": "descale descaling calc",
+   "스케일": "descale",
+   "추출 그룹": "brew group",
+   "추출그룹": "brew group",
+   "브루": "brew group",
+   "세척": "clean cleaning rinse",
+   "청소": "clean cleaning",
+   "헹구": "rinse",
+   "윤활": "lubricate lubricating grease",
+   "그리스": "grease",
+   "우유": "milk",
+   "거품": "froth frothing",
+   "라떼": "lattego latte",
+   "온수": "hot water",
+   "뜨거운 물": "hot water",
+   "커피": "coffee",
+   "에스프레소": "espresso",
+   "묽": "watery",
+   "싱거": "watery",
+   "연해": "watery",
+   "안 나와": "does not come out",
+   "안나와": "does not come out",
+   "안 나": "does not come out",
+   "느리": "slowly",
+   "소음": "noise",
+   "시끄": "loud noise",
+   "물받이": "drip tray",
+   "찌꺼기": "coffee grounds container",
+   "전원": "on/off switch",
+   "켜": "switch on",
+   "꺼": "switch off",
+   "온도": "temperature",
+   "뜨겁지": "not hot enough",
+   "미지근": "not hot enough",
+   "분쇄": "grind grinder",
+   "그라인더": "grinder",
+   "버튼": "button icon",
+   "깜빡": "flashing flash",
+   "주황": "orange",
+   "빨간": "red",
+   "경고": "warning",
+   "초기화": "restoring factory settings",
+   "공장": "factory",
+   "대기": "stand-by",
+   "경도": "water hardness",
+   "새": "leaking",
+   "누수": "leaking",
+   "가루": "pre-ground",
+   "분쇄 커피": "pre-ground coffee",
+   "끼우": "insert",
+   "빼": "remove",
+   "꺼내": "remove",
+   "교체": "replace replacing",
+   "활성화": "activating",
+   "설치": "install activating",
+   "양": "quantity",
+   "진하": "aroma strength",
+   "연하": "aroma strength",
+   "물": "water"
+  },
+  "stop": [
+   "a",
+   "an",
+   "and",
+   "are",
+   "be",
+   "can",
+   "do",
+   "does",
+   "for",
+   "how",
+   "i",
+   "in",
+   "is",
+   "it",
+   "my",
+   "of",
+   "on",
+   "or",
+   "that",
+   "the",
+   "this",
+   "to",
+   "what",
+   "with",
+   "you",
+   "your"
+  ],
+  "method": "keyword overlap (English manual terms; Korean words mapped by a small lexicon)"
+ }
 }
