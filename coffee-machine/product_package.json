@@ -3630,8 +3630,8 @@
  },
  "procedure_auto": {
   "stats": {
-   "procedures": 26,
-   "steps": 120,
+   "procedures": 25,
+   "steps": 117,
    "triples": 174,
    "dictionary_from_figures": 31,
    "new_entities": 43
@@ -3646,31 +3646,6 @@
    "note": "gold = hand-made triples minus part_of and inferred system edges; relation families merged (slides_into~inserted_into)"
   },
   "procedures": [
-   {
-    "chapter": "Introduction",
-    "title": "Introduction",
-    "page_en": 2,
-    "steps": [
-     {
-      "no": 1,
-      "text": "The quick start guide with picture-based usage instructions and information on cleaning and maintenance.",
-      "responses": [],
-      "triples": []
-     },
-     {
-      "no": 2,
-      "text": "The separate safety booklet with instructions on how to use the machine in a safe way.",
-      "responses": [],
-      "triples": []
-     },
-     {
-      "no": 3,
-      "text": "For online support (this extended user manual, frequently asked questions, videos, etc.), scan the QR code on the cover of this booklet to download the HomeID app, or visit www.home.id/support.",
-      "responses": [],
-      "triples": []
-     }
-    ]
-   },
    {
     "chapter": "Brewing drinks",
     "title": "General steps",
@@ -6678,6 +6653,52 @@
     "on_surface": true,
     "confidence": 0.5,
     "panel_uv": null
+   },
+   {
+    "id": "anc_lattego",
+    "entity": "lattego",
+    "figure_label": "A19",
+    "kind": "accessory",
+    "position_m": [
+     0.0367,
+     0.1783,
+     0.03
+    ],
+    "face": "front",
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "method": "mounted_on:hot_water_spout",
+    "evidence": {
+     "page_pdf": 8,
+     "text": "Slightly tilt LatteGo and put it on the hot water spout (Fig. 6)."
+    },
+    "confidence": 0.5
+   },
+   {
+    "id": "anc_classic_milk_frother",
+    "entity": "classic_milk_frother",
+    "figure_label": "A18",
+    "kind": "accessory",
+    "position_m": [
+     0.0367,
+     0.1783,
+     0.03
+    ],
+    "face": "front",
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "method": "mounted_on:hot_water_spout",
+    "evidence": {
+     "page_pdf": 8,
+     "text": "Tilt the black silicone handle on the machine to the left and slide the milk frother onto it (Fig. 9)."
+    },
+    "confidence": 0.5
    }
   ],
   "panel": {
@@ -8484,8 +8505,8 @@
   },
   "note": "confidence is the extractor's own estimate; correctness on the real machine must be measured on device",
   "procedures_auto_detected": {
-   "value": 26,
-   "steps": 120,
+   "value": 25,
+   "steps": 117,
    "triples": 174,
    "target": ">= 5",
    "ok": true
@@ -8498,6 +8519,18 @@
    "recall": 0.769,
    "f1": 0.794,
    "note": "gold = hand-made triples minus part_of and inferred system edges; relation families merged (slides_into~inserted_into)"
+  },
+  "auto_content_coverage": {
+   "procedures": 25,
+   "steps": 117,
+   "steps_with_anchored_content": 77,
+   "ratio": 0.658,
+   "distinct_anchors_used": 20,
+   "links_by": {
+    "figure_label": 91,
+    "name": 13,
+    "drink_icon_list": 6
+   }
   }
  },
  "human_input": [
@@ -8706,23 +8739,6 @@
    },
    {
     "kind": "procedure",
-    "id": "introduction",
-    "title": "Introduction",
-    "chapter": "Introduction",
-    "keywords": [
-     "introduction"
-    ],
-    "page_en": 2,
-    "answer": "3 steps (manual p.5)",
-    "steps": [
-     "The quick start guide with picture-based usage instructions and information on cleaning and maintenance.",
-     "The separate safety booklet with instructions on how to use the machine in a safe way.",
-     "For online support (this extended user manual, frequently asked questions, videos, etc.), scan the QR code on the cover of this booklet to download the HomeID app, or visit www.home.id/support."
-    ],
-    "task": null
-   },
-   {
-    "kind": "procedure",
     "id": "general_steps",
     "title": "General steps",
     "chapter": "Brewing drinks",
@@ -8757,7 +8773,7 @@
      "Adjust the aroma strength by tapping the aroma strength icon (Fig. 2). There are 3 strengths, the lowest is the mildest and the highest is the strongest.",
      "Adjust the drink quantity by tapping the drink quantity (Fig. 3) and/or the milk quantity icon (specific types only). There are 3 quantities: low, medium and high."
     ],
-    "task": null
+    "task": "auto1"
    },
    {
     "kind": "procedure",
@@ -8802,7 +8818,7 @@
      "Press the start/stop",
      "To stop dispensing the complete drink (milk and coffee) before the machine is finished, press and hold the start/stop"
     ],
-    "task": null
+    "task": "auto3"
    },
    {
     "kind": "procedure",
@@ -8827,7 +8843,7 @@
      "Press the start/stop",
      "When the milk foam in the milk jug has reached the required volume, press the start/stop button again to stop frothing milk."
     ],
-    "task": null
+    "task": "auto4"
    },
    {
     "kind": "procedure",
@@ -8849,7 +8865,7 @@
      "Press the start/stop",
      "To stop dispensing coffee before the machine is finished, press the start/stop button again."
     ],
-    "task": null
+    "task": "auto5"
    },
    {
     "kind": "procedure",
@@ -8872,7 +8888,7 @@
      "Press the start/stop",
      "To stop dispensing hot water before the machine is finished, press the start/stop button again."
     ],
-    "task": null
+    "task": "auto6"
    },
    {
     "kind": "procedure",
@@ -8895,7 +8911,7 @@
      "When you have finished setting the stand-by time, press the start/stop button. The machine switches off.",
      "Press the on/off button to switch on the machine again."
     ],
-    "task": null
+    "task": "auto7"
    },
    {
     "kind": "procedure",
@@ -8919,7 +8935,7 @@
      "Press the start/stop",
      "Press the start/stop"
     ],
-    "task": null
+    "task": "auto8"
    },
    {
     "kind": "procedure",
@@ -8944,7 +8960,7 @@
      "When you have finished setting the coffee temperature, press the start/stop button.",
      "Press the on/off button to switch on the machine again."
     ],
-    "task": null
+    "task": "auto9"
    },
    {
     "kind": "procedure",
@@ -8966,7 +8982,7 @@
      "Press the start/stop",
      "Press the on/off button to switch on the machine again."
     ],
-    "task": null
+    "task": "auto10"
    },
    {
     "kind": "procedure",
@@ -8987,7 +9003,7 @@
      "Tap the espresso icon and then press the start/stop button.",
      "When the grinder starts grinding, press down the grind setting knob and turn it to the left or right. (Fig. 19)"
     ],
-    "task": null
+    "task": "auto11"
    },
    {
     "kind": "procedure",
@@ -9080,7 +9096,7 @@
      "Reinsert the brew group and water tank and place a cup under the coffee spout.",
      "Tap the coffee icon and then press the aroma strength icon for 3 seconds to select the pre-ground coffee function (Fig. 2). Do not add pre-ground coffee. Press the start/stop button to start the brewing cycle. Repeat this twice. Empty the cup."
     ],
-    "task": null
+    "task": "auto15"
    },
    {
     "kind": "procedure",
@@ -9124,7 +9140,7 @@
      "Press the release button and remove the milk container from the frame of LatteGo (Fig. 35).",
      "Clean all parts in the dishwasher or under the tap with lukewarm water and some washing-up liquid."
     ],
-    "task": null
+    "task": "auto17"
    },
    {
     "kind": "procedure",
@@ -9149,7 +9165,7 @@
      "To stop dispensing steam after a few seconds, press the start/stop button again.",
      "Clean the milk frother with a damp cloth."
     ],
-    "task": null
+    "task": "auto18"
    },
    {
     "kind": "procedure",
@@ -9172,7 +9188,7 @@
      "Disassemble the two parts (Fig. 38) and rinse them with fresh water or clean them in the dishwasher. Make sure that the small hole on the metal tube (Fig. 39) is completely clean and not clogged by milk residues.",
      "Reassemble the two milk frother parts and reattach the milk frother to the machine."
     ],
-    "task": null
+    "task": "auto19"
    },
    {
     "kind": "procedure",
@@ -9225,7 +9241,7 @@
      "Take out the old AquaClean water filter.",
      "Install a new filter and activate it as described in chapter 'Activating the AquaClean water filter (5 min.)'."
     ],
-    "task": null
+    "task": "auto21"
    },
    {
     "kind": "procedure",
@@ -9248,7 +9264,7 @@
      "Tap the aroma strength icon 1, 2, 3 or 4 times. The number of lights that are on should be the same as the number of the water hardness table.",
      "When you have set the correct water hardness, press the start/stop button. >21 dh >14 dh >7 dh <6 dh"
     ],
-    "task": null
+    "task": "auto22"
    },
    {
     "kind": "procedure",
@@ -9299,7 +9315,7 @@
      "Fill the water tank with fresh water up to the Calc / Clean level indication and switch the machine back on. The machine will heat up and perform an automatic rinsing cycle.",
      "Before brewing any drinks, perform a manual rinsing cycle. To perform a manual rinsing cycle, first dispense half a water tank of hot water by repeatedly tapping the hot water icon (Fig. 14) and then brew 2 cups of pre-ground coffee without adding ground coffee."
     ],
-    "task": null
+    "task": "auto24"
    },
    {
     "kind": "troubleshooting",
@@ -10073,5 +10089,3638 @@
    "your"
   ],
   "method": "keyword overlap (English manual terms; Korean words mapped by a small lexicon)"
+ },
+ "content_auto": {
+  "rules": "same as content.rules (C1-C9)",
+  "procedures": [
+   {
+    "chapter": "Brewing drinks",
+    "title": "General steps",
+    "page_en": 4,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Fill the water tank with tap water and fill the bean hopper with beans.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Fill the water tank with tap water and fill the bean hopper with beans.",
+        "cite": "p.7"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "fills"
+       },
+       {
+        "anchor": "anc_bean_hopper",
+        "position_m": [
+         0.1675,
+         0.372,
+         -0.433
+        ],
+        "anchor_confidence": 0.76,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "fills"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Press the on/off button to switch on the machine.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the on/off button to switch on the machine.",
+        "cite": "p.7"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "The machine starts heating up and performs the automatic rinsing cycle. During heating up, the lights in the drinks icons light up and go out slowly one by one."
+       },
+       {
+        "anchor": "anc_on_off_button",
+        "position_m": [
+         0.0068,
+         0.3359,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Place a cup under the coffee dispensing spout. Slide the coffee dispensing spout up or down to adjust its height to the size of the cup or glass you are using (Fig. 1).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Place a cup under the coffee dispensing spout. Slide the coffee dispensing spout up or down to adjust its height to the size of the cup or glass you are using (Fig. 1).",
+        "cite": "p.7"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_01.png",
+        "caption": "Fig. 1"
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "cup",
+        "uri": "lib/cup_200ml.glb",
+        "anchor": "anc_coffee_spout",
+        "relation": "under",
+        "position_m": [
+         0.1353,
+         0.2183,
+         0.0
+        ]
+       },
+       {
+        "anchor": "anc_coffee_spout",
+        "position_m": [
+         0.1353,
+         0.2183,
+         0.0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "slides",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Brewing drinks",
+    "title": "Personalizing drinks",
+    "page_en": 4,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Adjust the aroma strength by tapping the aroma strength icon (Fig. 2). There are 3 strengths, the lowest is the mildest and the highest is the strongest.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Adjust the aroma strength by tapping the aroma strength icon (Fig. 2). There are 3 strengths, the lowest is the mildest and the highest is the strongest.",
+        "cite": "p.7"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_02.png",
+        "caption": "Fig. 2"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Adjust the drink quantity by tapping the drink quantity (Fig. 3) and/or the milk quantity icon (specific types only). There are 3 quantities: low, medium and high.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Adjust the drink quantity by tapping the drink quantity (Fig. 3) and/or the milk quantity icon (specific types only). There are 3 quantities: low, medium and high.",
+        "cite": "p.7"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_03.png",
+        "caption": "Fig. 3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Brewing drinks",
+    "title": "Brewing coffee with beans",
+    "page_en": 4,
+    "steps": [
+     {
+      "no": 1,
+      "text": "To brew a coffee, tap the drink icon of your choice.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "To brew a coffee, tap the drink icon of your choice.",
+        "cite": "p.7"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "The aroma strength and quantity lights go on and show the previously selected setting."
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "You can now adjust the drink to your preferred taste (see 'Personalizing drinks')."
+       },
+       {
+        "anchor": "anc_drink_icons",
+        "position_m": [
+         0.076,
+         0.3525,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Press the start/stop the machine first dispenses an espresso and then water.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the start/stop the machine first dispenses an espresso and then water.",
+        "cite": "p.7"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "The light in the drink icon flashes while the drink is being dispensed. Specific types only: A (caffè) americano is made of espresso and water. When you brew an americano,"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "To stop dispensing coffee before the machine is finished, press the start/stop button again.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "To stop dispensing coffee before the machine is finished, press the start/stop button again.",
+        "cite": "p.7"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Brewing drinks",
+    "title": "Brewing milk-based drinks with LatteGo (milk container)",
+    "page_en": 4,
+    "steps": [
+     {
+      "no": 2,
+      "text": "Slightly tilt LatteGo and put it on the hot water spout (Fig. 6). Then press it home until it locks into place (Fig. 7).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Slightly tilt LatteGo and put it on the hot water spout (Fig. 6). Then press it home until it locks into place (Fig. 7).",
+        "cite": "p.8"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_06.png",
+        "caption": "Fig. 6"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_07.png",
+        "caption": "Fig. 7"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Fill LatteGo with milk up to the level indicated on the milk container for the drink you are brewing (Fig. 8). Do not fill the milk container beyond the maximum indication. milk than indicated for this drink on LatteGo.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Fill LatteGo with milk up to the level indicated on the milk container for the drink you are brewing (Fig. 8). Do not fill the milk container beyond the maximum indication. milk than indicated for this drink on LatteGo.",
+        "cite": "p.8"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_08.png",
+        "caption": "Fig. 8"
+       },
+       {
+        "anchor": "anc_lattego",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "fills"
+       },
+       {
+        "anchor": "anc_lattego",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "prohibition",
+        "rule": "C8",
+        "text": "하지 마세요: fill milk container"
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "Place a cup on the drip tray.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Place a cup on the drip tray.",
+        "cite": "p.8"
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "cup",
+        "uri": "lib/cup_200ml.glb",
+        "anchor": "anc_drip_tray",
+        "relation": "on",
+        "position_m": [
+         0.1224,
+         0.0106,
+         0.0
+        ]
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "text": "Tap the milk-based drink icon of your choice.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tap the milk-based drink icon of your choice.",
+        "cite": "p.8"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "You can now adjust the drink to your own preference (see 'Personalizing drinks')."
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "text": "Press the start/stop",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the start/stop",
+        "cite": "p.8"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "The light in the drink icon flashes while the drink is being dispensed. When you brew a cappuccino or latte macchiato, the machine first dispenses milk and then coffee."
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "To stop dispensing milk before the machine has dispensed the preset amount, press the start/stop button."
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "text": "To stop dispensing the complete drink (milk and coffee) before the machine is finished, press and hold the start/stop",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "To stop dispensing the complete drink (milk and coffee) before the machine is finished, press and hold the start/stop",
+        "cite": "p.8"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Brewing drinks",
+    "title": "Frothing milk with classic milk frother",
+    "page_en": 5,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Tilt the black silicone handle on the machine to the left and slide the milk frother onto it (Fig. 9).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tilt the black silicone handle on the machine to the left and slide the milk frother onto it (Fig. 9).",
+        "cite": "p.8"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_09.png",
+        "caption": "Fig. 9"
+       },
+       {
+        "anchor": "anc_classic_milk_frother",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "tilts",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_classic_milk_frother",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "slides",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Fill a milk jug with with approx. 100 ml milk for cappuccino and approx. 150 ml milk for latte macchiato.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Fill a milk jug with with approx. 100 ml milk for cappuccino and approx. 150 ml milk for latte macchiato.",
+        "cite": "p.8"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Insert the milk frother approx. 1 cm into the milk.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Insert the milk frother approx. 1 cm into the milk.",
+        "cite": "p.8"
+       },
+       {
+        "anchor": "anc_classic_milk_frother",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "inserts",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "Tap the steam icon (Fig. 10).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tap the steam icon (Fig. 10).",
+        "cite": "p.8"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_10.png",
+        "caption": "Fig. 10"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "The light in the steam icon goes on and the start light starts pulsing."
+       },
+       {
+        "anchor": "anc_drink_icons",
+        "position_m": [
+         0.076,
+         0.3525,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "text": "Press the start/stop",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the start/stop",
+        "cite": "p.8"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "The machine starts heating up, steam is forced into the milk and the milk is frothed."
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "text": "When the milk foam in the milk jug has reached the required volume, press the start/stop button again to stop frothing milk.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "When the milk foam in the milk jug has reached the required volume, press the start/stop button again to stop frothing milk.",
+        "cite": "p.8"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Brewing drinks",
+    "title": "Brewing coffee with pre-ground coffee",
+    "page_en": 5,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Press the on/off button to switch on the machine and wait until it is ready for use.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the on/off button to switch on the machine and wait until it is ready for use.",
+        "cite": "p.8"
+       },
+       {
+        "anchor": "anc_on_off_button",
+        "position_m": [
+         0.0068,
+         0.3359,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Open the lid of the pre-ground coffee compartment and pour 3 tea spoons of coffee powder (about 8 g) into it (Fig. 12). Then close the lid.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Open the lid of the pre-ground coffee compartment and pour 3 tea spoons of coffee powder (about 8 g) into it (Fig. 12). Then close the lid.",
+        "cite": "p.8"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_12.png",
+        "caption": "Fig. 12"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Place a cup under the coffee dispensing spout.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Place a cup under the coffee dispensing spout.",
+        "cite": "p.8"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "The pre-ground coffee light goes on and the start light starts pulsing."
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "cup",
+        "uri": "lib/cup_200ml.glb",
+        "anchor": "anc_coffee_spout",
+        "relation": "under",
+        "position_m": [
+         0.1353,
+         0.2183,
+         0.0
+        ]
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "text": "Press the start/stop",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the start/stop",
+        "cite": "p.9"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "text": "To stop dispensing coffee before the machine is finished, press the start/stop button again.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "To stop dispensing coffee before the machine is finished, press the start/stop button again.",
+        "cite": "p.9"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Brewing drinks",
+    "title": "Dispensing hot water",
+    "page_en": 6,
+    "steps": [
+     {
+      "no": 1,
+      "text": "If attached, remove LatteGo or the milk frother.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "If attached, remove LatteGo or the milk frother.",
+        "cite": "p.9"
+       },
+       {
+        "anchor": "anc_classic_milk_frother",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Tap the hot water icon (Fig. 14).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tap the hot water icon (Fig. 14).",
+        "cite": "p.9"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_14.png",
+        "caption": "Fig. 14"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "The drink quantity lights go on and show the previous selected drink setting for hot water."
+       },
+       {
+        "anchor": "anc_drink_icons",
+        "position_m": [
+         0.076,
+         0.3525,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Adjust the hot water quantity to your preference by tapping the drink quantity icon (Fig. 3).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Adjust the hot water quantity to your preference by tapping the drink quantity icon (Fig. 3).",
+        "cite": "p.9"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_03.png",
+        "caption": "Fig. 3"
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "Press the start/stop",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the start/stop",
+        "cite": "p.9"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "The light in the hot water icon flashes and hot water is dispensed from the hot water spout (Fig. 15)."
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "text": "To stop dispensing hot water before the machine is finished, press the start/stop button again.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "To stop dispensing hot water before the machine is finished, press the start/stop button again.",
+        "cite": "p.9"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Adjusting machine settings",
+    "title": "Adjusting the stand-by time",
+    "page_en": 6,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Press the on/off button to switch off the machine.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the on/off button to switch off the machine.",
+        "cite": "p.9"
+       },
+       {
+        "anchor": "anc_on_off_button",
+        "position_m": [
+         0.0068,
+         0.3359,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "When the machine is switched off: press and hold the Calc / Clean icon (Fig. 16) until the Calc / Clean light and the Aroma strength lights go on (Fig. 17).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "When the machine is switched off: press and hold the Calc / Clean icon (Fig. 16) until the Calc / Clean light and the Aroma strength lights go on (Fig. 17).",
+        "cite": "p.9"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_16.png",
+        "caption": "Fig. 16"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_17.png",
+        "caption": "Fig. 17"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Tap the Aroma strength icon to select the required stand-by time: 15, 30, 60 or 180 minutes. Respectively 1, 2, 3 or 4 lights of the Aroma strength icon light up.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tap the Aroma strength icon to select the required stand-by time: 15, 30, 60 or 180 minutes. Respectively 1, 2, 3 or 4 lights of the Aroma strength icon light up.",
+        "cite": "p.9"
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "When you have finished setting the stand-by time, press the start/stop button. The machine switches off.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "When you have finished setting the stand-by time, press the start/stop button. The machine switches off.",
+        "cite": "p.9"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "text": "Press the on/off button to switch on the machine again.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the on/off button to switch on the machine again.",
+        "cite": "p.9"
+       },
+       {
+        "anchor": "anc_on_off_button",
+        "position_m": [
+         0.0068,
+         0.3359,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Adjusting machine settings",
+    "title": "Programming the highest default setting of your drinks",
+    "page_en": 6,
+    "steps": [
+     {
+      "no": 1,
+      "text": "To adjust the highest quantity setting, press and hold the icon of the drink you want to adjust for 3 seconds.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "To adjust the highest quantity setting, press and hold the icon of the drink you want to adjust for 3 seconds.",
+        "cite": "p.9"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "The upper light of the drinks quantity icon and the upper light of the milk quantity icon (specific types only) starts to pulse and the start/stop programming mode."
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Press the start/stop",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the start/stop",
+        "cite": "p.9"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Press the start/stop",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the start/stop",
+        "cite": "p.10"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "In case of cappuccino or latte macchiato, first the milk will be dispensed. In case of caffè latte, first the coffee will be dispensed. Press the start/stop quantity (or coffee in case of caffè latte). The machine automatically starts dispensing the coffee (or milk in case of caffè latte). Press the start/stop quantity."
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Adjusting machine settings",
+    "title": "Machines without temperature icon",
+    "page_en": 7,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Press the on/off button to switch off the machine.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the on/off button to switch off the machine.",
+        "cite": "p.10"
+       },
+       {
+        "anchor": "anc_on_off_button",
+        "position_m": [
+         0.0068,
+         0.3359,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "When the machine is switched off: press and hold the coffee quantity icon until the lights in this icon go on (Fig. 18).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "When the machine is switched off: press and hold the coffee quantity icon until the lights in this icon go on (Fig. 18).",
+        "cite": "p.10"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_18.png",
+        "caption": "Fig. 18"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Tap the quantity icon to select the required temperature: normal, high or max.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tap the quantity icon to select the required temperature: normal, high or max.",
+        "cite": "p.10"
+       },
+       {
+        "type": "confirm",
+        "rule": "C9",
+        "text": "Respectively 1, 2 or 3 lights are on."
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "When you have finished setting the coffee temperature, press the start/stop button.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "When you have finished setting the coffee temperature, press the start/stop button.",
+        "cite": "p.10"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "text": "Press the on/off button to switch on the machine again.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the on/off button to switch on the machine again.",
+        "cite": "p.10"
+       },
+       {
+        "anchor": "anc_on_off_button",
+        "position_m": [
+         0.0068,
+         0.3359,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Adjusting machine settings",
+    "title": "Restoring factory settings",
+    "page_en": 7,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Press the on/off button to switch the machine off.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the on/off button to switch the machine off.",
+        "cite": "p.10"
+       },
+       {
+        "anchor": "anc_on_off_button",
+        "position_m": [
+         0.0068,
+         0.3359,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Press and hold the espresso icon for 3 seconds. The middle lights in the drink setting icons light up. The start/stop light starts to pulse, indicating that the settings are ready to be restored.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press and hold the espresso icon for 3 seconds. The middle lights in the drink setting icons light up. The start/stop light starts to pulse, indicating that the settings are ready to be restored.",
+        "cite": "p.10"
+       },
+       {
+        "anchor": "anc_drink_icons",
+        "position_m": [
+         0.076,
+         0.3525,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       },
+       {
+        "anchor": "anc_drink_icons",
+        "position_m": [
+         0.076,
+         0.3525,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "timer",
+        "rule": "C6",
+        "seconds": 3
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Press the start/stop",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the start/stop",
+        "cite": "p.10"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "Press the on/off button to switch on the machine again.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the on/off button to switch on the machine again.",
+        "cite": "p.10"
+       },
+       {
+        "anchor": "anc_on_off_button",
+        "position_m": [
+         0.0068,
+         0.3359,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Adjusting machine settings",
+    "title": "Adjusting grinder settings",
+    "page_en": 7,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Place a cup under the coffee dispensing spout.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Place a cup under the coffee dispensing spout.",
+        "cite": "p.11"
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "cup",
+        "uri": "lib/cup_200ml.glb",
+        "anchor": "anc_coffee_spout",
+        "relation": "under",
+        "position_m": [
+         0.1353,
+         0.2183,
+         0.0
+        ]
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Open the lid of the coffee bean hopper.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Open the lid of the coffee bean hopper.",
+        "cite": "p.11"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Tap the espresso icon and then press the start/stop button.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tap the espresso icon and then press the start/stop button.",
+        "cite": "p.11"
+       },
+       {
+        "anchor": "anc_drink_icons",
+        "position_m": [
+         0.076,
+         0.3525,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "When the grinder starts grinding, press down the grind setting knob and turn it to the left or right. (Fig. 19)",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "When the grinder starts grinding, press down the grind setting knob and turn it to the left or right. (Fig. 19)",
+        "cite": "p.11"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_19.png",
+        "caption": "Fig. 19"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Removing and inserting the brew group",
+    "title": "Removing the brew group from the machine",
+    "page_en": 8,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Switch off the machine.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Switch off the machine.",
+        "cite": "p.11"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Remove the water tank and open the service door (Fig. 20).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Remove the water tank and open the service door (Fig. 20).",
+        "cite": "p.11"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_20.png",
+        "caption": "Fig. 20"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_service_door",
+        "position_m": [
+         0.246,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.55,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "opens",
+        "direction": {
+         "vector": [
+          1,
+          0,
+          0
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Press the PUSH handle (Fig. 21) and pull at the grip of the brew group to remove it from the machine (Fig. 22).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the PUSH handle (Fig. 21) and pull at the grip of the brew group to remove it from the machine (Fig. 22).",
+        "cite": "p.11"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_21.png",
+        "caption": "Fig. 21"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_22.png",
+        "caption": "Fig. 22"
+       },
+       {
+        "anchor": "anc_push_handle",
+        "position_m": [
+         0.181,
+         0.2728,
+         -0.0824
+        ],
+        "anchor_confidence": 0.5,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       },
+       {
+        "anchor": "anc_brew_group",
+        "position_m": [
+         0.146,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.8,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "pulls",
+        "direction": {
+         "vector": [
+          1,
+          0,
+          0
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Removing and inserting the brew group",
+    "title": "Reinserting the brew group",
+    "page_en": 8,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Check if the brew group is in the correct position. The arrow on the yellow cylinder on the side of the brew group has to be aligned with the black arrow and N (Fig. 23).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Check if the brew group is in the correct position. The arrow on the yellow cylinder on the side of the brew group has to be aligned with the black arrow and N (Fig. 23).",
+        "cite": "p.11"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_23.png",
+        "caption": "Fig. 23"
+       },
+       {
+        "anchor": "anc_brew_group",
+        "position_m": [
+         0.146,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.8,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "checks"
+       },
+       {
+        "anchor": "anc_lever",
+        "position_m": [
+         0.167,
+         0.1368,
+         -0.0824
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "pushes_down",
+        "direction": {
+         "vector": [
+          -1,
+          0,
+          0
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Slide the brew group back into the machine along the guiding rails on the sides (Fig. 25) until it locks into position with a click (Fig. 26). Do not press the PUSH button.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Slide the brew group back into the machine along the guiding rails on the sides (Fig. 25) until it locks into position with a click (Fig. 26). Do not press the PUSH button.",
+        "cite": "p.11"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_25.png",
+        "caption": "Fig. 25"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_26.png",
+        "caption": "Fig. 26"
+       },
+       {
+        "anchor": "anc_brew_group",
+        "position_m": [
+         0.146,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.8,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "slides",
+        "direction": {
+         "vector": [
+          -1,
+          0,
+          0
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_push_handle",
+        "position_m": [
+         0.181,
+         0.2728,
+         -0.0824
+        ],
+        "anchor_confidence": 0.5,
+        "type": "prohibition",
+        "rule": "C8",
+        "text": "하지 마세요: press push button"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Close the service door and place back the water tank.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Close the service door and place back the water tank.",
+        "cite": "p.11"
+       },
+       {
+        "anchor": "anc_service_door",
+        "position_m": [
+         0.246,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.55,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "closes",
+        "direction": {
+         "vector": [
+          -1,
+          0,
+          0
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "places_back",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Cleaning and maintenance",
+    "title": "Cleaning the brew group under the tap",
+    "page_en": 9,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Remove the brew group (see 'Removing and inserting the brew group').",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Remove the brew group (see 'Removing and inserting the brew group').",
+        "cite": "p.12"
+       },
+       {
+        "anchor": "anc_brew_group",
+        "position_m": [
+         0.146,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.8,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          1,
+          0,
+          0
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_brew_group",
+        "position_m": [
+         0.146,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.8,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          1,
+          0,
+          0
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Rinse the brew group thoroughly with water. Carefully clean the upper filter (Fig. 30) of the brew group.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Rinse the brew group thoroughly with water. Carefully clean the upper filter (Fig. 30) of the brew group.",
+        "cite": "p.12"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_30.png",
+        "caption": "Fig. 30"
+       },
+       {
+        "anchor": "anc_brew_group",
+        "position_m": [
+         0.146,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.8,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "rinses"
+       },
+       {
+        "anchor": "anc_upper_filter",
+        "position_m": [
+         0.146,
+         0.2983,
+         -0.0824
+        ],
+        "anchor_confidence": 0.5,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "cleans"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Let the brew group air-dry before you place it back. Do not dry the brew group with a cloth to prevent fibers from collecting inside the brew group.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Let the brew group air-dry before you place it back. Do not dry the brew group with a cloth to prevent fibers from collecting inside the brew group.",
+        "cite": "p.12"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Cleaning and maintenance",
+    "title": "Cleaning the brew group with the coffee oil remover tablets",
+    "page_en": 9,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Put a cup under the coffee spout. Fill the water tank with fresh water. function (Fig. 2).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Put a cup under the coffee spout. Fill the water tank with fresh water. function (Fig. 2).",
+        "cite": "p.12"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_02.png",
+        "caption": "Fig. 2"
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "cup",
+        "uri": "lib/cup_200ml.glb",
+        "anchor": "anc_coffee_spout",
+        "relation": "under",
+        "position_m": [
+         0.1353,
+         0.2183,
+         0.0
+        ]
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "fills"
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "Do not add pre-ground coffee. Press the the start/stop button to start the brewing cycle. When half a cup of water has been brewed, unplug the machine.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Do not add pre-ground coffee. Press the the start/stop button to start the brewing cycle. When half a cup of water has been brewed, unplug the machine.",
+        "cite": "p.13"
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "text": "Let the coffee oil remover solution act for at least 15 minutes.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Let the coffee oil remover solution act for at least 15 minutes.",
+        "cite": "p.13"
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "text": "Insert the mains plug back into a wall socket and switch on the machine to complete the brewing cycle. Empty the cup.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Insert the mains plug back into a wall socket and switch on the machine to complete the brewing cycle. Empty the cup.",
+        "cite": "p.13"
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "text": "Remove the water tank and open the service door. Remove the brew group (see 'Removing the brew group from the machine') and rinse it thoroughly under the tap.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Remove the water tank and open the service door. Remove the brew group (see 'Removing the brew group from the machine') and rinse it thoroughly under the tap.",
+        "cite": "p.13"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_service_door",
+        "position_m": [
+         0.246,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.55,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "opens",
+        "direction": {
+         "vector": [
+          1,
+          0,
+          0
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_brew_group",
+        "position_m": [
+         0.146,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.8,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          1,
+          0,
+          0
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_brew_group",
+        "position_m": [
+         0.146,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.8,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "rinses"
+       }
+      ]
+     },
+     {
+      "no": 8,
+      "text": "Reinsert the brew group and water tank and place a cup under the coffee spout.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Reinsert the brew group and water tank and place a cup under the coffee spout.",
+        "cite": "p.13"
+       },
+       {
+        "anchor": "anc_brew_group",
+        "position_m": [
+         0.146,
+         0.2133,
+         -0.0824
+        ],
+        "anchor_confidence": 0.8,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "inserts",
+        "direction": {
+         "vector": [
+          -1,
+          0,
+          0
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "inserts",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "cup",
+        "uri": "lib/cup_200ml.glb",
+        "anchor": "anc_coffee_spout",
+        "relation": "under",
+        "position_m": [
+         0.1353,
+         0.2183,
+         0.0
+        ]
+       }
+      ]
+     },
+     {
+      "no": 9,
+      "text": "Tap the coffee icon and then press the aroma strength icon for 3 seconds to select the pre-ground coffee function (Fig. 2). Do not add pre-ground coffee. Press the start/stop button to start the brewing cycle. Repeat this twice. Empty the cup.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tap the coffee icon and then press the aroma strength icon for 3 seconds to select the pre-ground coffee function (Fig. 2). Do not add pre-ground coffee. Press the start/stop button to start the brewing cycle. Repeat this twice. Empty the cup.",
+        "cite": "p.13"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_02.png",
+        "caption": "Fig. 2"
+       },
+       {
+        "anchor": "anc_drink_icons",
+        "position_m": [
+         0.076,
+         0.3525,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Cleaning and maintenance",
+    "title": "Lubricating the brew group",
+    "page_en": 10,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Apply a thin layer of grease on the piston (grey part) of the brew group (Fig. 31).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Apply a thin layer of grease on the piston (grey part) of the brew group (Fig. 31).",
+        "cite": "p.13"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_31.png",
+        "caption": "Fig. 31"
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "grease",
+        "uri": "lib/grease_tube.glb",
+        "anchor": "anc_piston",
+        "relation": "on",
+        "position_m": [
+         0.146,
+         0.2473,
+         -0.0824
+        ]
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Apply a thin layer of grease around the shaft (yellow part) in the bottom of the brew group (Fig. 32).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Apply a thin layer of grease around the shaft (yellow part) in the bottom of the brew group (Fig. 32).",
+        "cite": "p.13"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_32.png",
+        "caption": "Fig. 32"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Apply a thin layer of grease to the rails on both sides (Fig. 33).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Apply a thin layer of grease to the rails on both sides (Fig. 33).",
+        "cite": "p.13"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_33.png",
+        "caption": "Fig. 33"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Cleaning and maintenance",
+    "title": "Cleaning LatteGo after every use",
+    "page_en": 10,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Remove LatteGo from the machine (Fig. 34).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Remove LatteGo from the machine (Fig. 34).",
+        "cite": "p.13"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_34.png",
+        "caption": "Fig. 34"
+       },
+       {
+        "anchor": "anc_lattego",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Pour out any remaining milk.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Pour out any remaining milk.",
+        "cite": "p.13"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Press the release button and remove the milk container from the frame of LatteGo (Fig. 35).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the release button and remove the milk container from the frame of LatteGo (Fig. 35).",
+        "cite": "p.13"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_35.png",
+        "caption": "Fig. 35"
+       },
+       {
+        "anchor": "anc_lattego",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "Clean all parts in the dishwasher or under the tap with lukewarm water and some washing-up liquid.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Clean all parts in the dishwasher or under the tap with lukewarm water and some washing-up liquid.",
+        "cite": "p.13"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Cleaning and maintenance",
+    "title": "Cleaning the classic milk frother after every use",
+    "page_en": 10,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Place a cup under the milk frother.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Place a cup under the milk frother.",
+        "cite": "p.13"
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "cup",
+        "uri": "lib/cup_200ml.glb",
+        "anchor": "anc_classic_milk_frother",
+        "relation": "under",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ]
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Tap the steam icon and then press the start/stop button to start dispensing steam and to remove any milk that may be left inside the milk frother.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tap the steam icon and then press the start/stop button to start dispensing steam and to remove any milk that may be left inside the milk frother.",
+        "cite": "p.13"
+       },
+       {
+        "anchor": "anc_drink_icons",
+        "position_m": [
+         0.076,
+         0.3525,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "To stop dispensing steam after a few seconds, press the start/stop button again.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "To stop dispensing steam after a few seconds, press the start/stop button again.",
+        "cite": "p.13"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "Clean the milk frother with a damp cloth.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Clean the milk frother with a damp cloth.",
+        "cite": "p.13"
+       },
+       {
+        "anchor": "anc_classic_milk_frother",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "cleans"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Cleaning and maintenance",
+    "title": "Daily cleaning of the classic milk frother",
+    "page_en": 10,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Let the milk frother cool down completely.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Let the milk frother cool down completely.",
+        "cite": "p.13"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Tilt the milk frother to the left (Fig. 36) and remove both the metal part and the silicone part (Fig. 37).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tilt the milk frother to the left (Fig. 36) and remove both the metal part and the silicone part (Fig. 37).",
+        "cite": "p.13"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_36.png",
+        "caption": "Fig. 36"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_37.png",
+        "caption": "Fig. 37"
+       },
+       {
+        "anchor": "anc_classic_milk_frother",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "tilts",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Disassemble the two parts (Fig. 38) and rinse them with fresh water or clean them in the dishwasher. Make sure that the small hole on the metal tube (Fig. 39) is completely clean and not clogged by milk residues.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Disassemble the two parts (Fig. 38) and rinse them with fresh water or clean them in the dishwasher. Make sure that the small hole on the metal tube (Fig. 39) is completely clean and not clogged by milk residues.",
+        "cite": "p.13"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_38.png",
+        "caption": "Fig. 38"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_39.png",
+        "caption": "Fig. 39"
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "Reassemble the two milk frother parts and reattach the milk frother to the machine.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Reassemble the two milk frother parts and reattach the milk frother to the machine.",
+        "cite": "p.13"
+       },
+       {
+        "anchor": "anc_classic_milk_frother",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "inserts",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Cleaning and maintenance",
+    "title": "Activating the AquaClean water filter (5 min.)",
+    "page_en": 11,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Make sure that the machine is switched on.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Make sure that the machine is switched on.",
+        "cite": "p.14"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Shake the filter for about 5 seconds (Fig. 41).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Shake the filter for about 5 seconds (Fig. 41).",
+        "cite": "p.14"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_41.png",
+        "caption": "Fig. 41"
+       },
+       {
+        "anchor": "anc_aquaclean_filter",
+        "position_m": [
+         0.049,
+         0.01,
+         0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "shakes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_aquaclean_filter",
+        "position_m": [
+         0.049,
+         0.01,
+         0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "timer",
+        "rule": "C6",
+        "seconds": 5
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Immerse the filter upside down in a jug with cold water and shake/press it (Fig. 42).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Immerse the filter upside down in a jug with cold water and shake/press it (Fig. 42).",
+        "cite": "p.14"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_42.png",
+        "caption": "Fig. 42"
+       },
+       {
+        "anchor": "anc_aquaclean_filter",
+        "position_m": [
+         0.049,
+         0.01,
+         0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "immerses",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "The filter is now prepared for use and can be inserted into the water tank.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "The filter is now prepared for use and can be inserted into the water tank.",
+        "cite": "p.14"
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "text": "Insert the filter vertically onto the filter connection in the water tank. Press it down to the lowest possible point (Fig. 43).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Insert the filter vertically onto the filter connection in the water tank. Press it down to the lowest possible point (Fig. 43).",
+        "cite": "p.14"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_43.png",
+        "caption": "Fig. 43"
+       },
+       {
+        "anchor": "anc_aquaclean_filter",
+        "position_m": [
+         0.049,
+         0.01,
+         0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "inserts",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "text": "Fill the water tank with fresh water and place it back into the machine.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Fill the water tank with fresh water and place it back into the machine.",
+        "cite": "p.14"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "fills"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "places_back",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "text": "If attached, remove the LatteGo.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "If attached, remove the LatteGo.",
+        "cite": "p.14"
+       },
+       {
+        "anchor": "anc_lattego",
+        "position_m": [
+         0.0367,
+         0.1783,
+         0.03
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 8,
+      "text": "Place a bowl under the hot water spout/milk frother.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Place a bowl under the hot water spout/milk frother.",
+        "cite": "p.14"
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "bowl",
+        "uri": "lib/bowl.glb",
+        "anchor": "anc_hot_water_spout",
+        "relation": "under",
+        "position_m": [
+         0.0367,
+         0.2183,
+         0.0
+        ]
+       }
+      ]
+     },
+     {
+      "no": 9,
+      "text": "Press the AquaClean icon for 3 seconds (Fig. 44). The start light starts to pulse.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the AquaClean icon for 3 seconds (Fig. 44). The start light starts to pulse.",
+        "cite": "p.14"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_44.png",
+        "caption": "Fig. 44"
+       },
+       {
+        "anchor": "anc_aquaclean_icon",
+        "position_m": [
+         0.1477,
+         0.3223,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       },
+       {
+        "anchor": "anc_aquaclean_icon",
+        "position_m": [
+         0.1477,
+         0.3223,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "timer",
+        "rule": "C6",
+        "seconds": 3
+       }
+      ]
+     },
+     {
+      "no": 10,
+      "text": "Press the start/stop",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the start/stop",
+        "cite": "p.14"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 11,
+      "text": "Hot water will be dispensed from the hot water spout/milk frother (3 min.).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Hot water will be dispensed from the hot water spout/milk frother (3 min.).",
+        "cite": "p.14"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Cleaning and maintenance",
+    "title": "Replacing the AquaClean water filter (5 min.)",
+    "page_en": 12,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Take out the old AquaClean water filter.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Take out the old AquaClean water filter.",
+        "cite": "p.15"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Install a new filter and activate it as described in chapter 'Activating the AquaClean water filter (5 min.)'.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Install a new filter and activate it as described in chapter 'Activating the AquaClean water filter (5 min.)'.",
+        "cite": "p.15"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Setting the water hardness",
+    "title": "Set the machine to the correct water hardness:",
+    "page_en": 12,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Press the on/off button to switch off the machine.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the on/off button to switch off the machine.",
+        "cite": "p.15"
+       },
+       {
+        "anchor": "anc_on_off_button",
+        "position_m": [
+         0.0068,
+         0.3359,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "When the machine is switched off, tap and hold the aroma strength icon until all lights in the icon go on (Fig. 2).",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "When the machine is switched off, tap and hold the aroma strength icon until all lights in the icon go on (Fig. 2).",
+        "cite": "p.15"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_02.png",
+        "caption": "Fig. 2"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Tap the aroma strength icon 1, 2, 3 or 4 times. The number of lights that are on should be the same as the number of the water hardness table.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Tap the aroma strength icon 1, 2, 3 or 4 times. The number of lights that are on should be the same as the number of the water hardness table.",
+        "cite": "p.15"
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "When you have set the correct water hardness, press the start/stop button. >21 dh >14 dh >7 dh <6 dh",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "When you have set the correct water hardness, press the start/stop button. >21 dh >14 dh >7 dh <6 dh",
+        "cite": "p.15"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Descaling procedure (30 min.)",
+    "title": "Descaling procedure (30 min.)",
+    "page_en": 13,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Make sure that the machine is switched on.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Make sure that the machine is switched on.",
+        "cite": "p.16"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "If attached remove LatteGo or milk frother.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "If attached remove LatteGo or milk frother.",
+        "cite": "p.16"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Remove the drip tray and the coffee grounds container, empty them and put them back into place.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Remove the drip tray and the coffee grounds container, empty them and put them back into place.",
+        "cite": "p.16"
+       },
+       {
+        "anchor": "anc_drip_tray",
+        "position_m": [
+         0.1224,
+         0.0106,
+         0.0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_grounds_container",
+        "position_m": [
+         0.1224,
+         0.0106,
+         -0.06
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_drip_tray",
+        "position_m": [
+         0.1224,
+         0.0106,
+         0.0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "empties"
+       },
+       {
+        "anchor": "anc_grounds_container",
+        "position_m": [
+         0.1224,
+         0.0106,
+         -0.06
+        ],
+        "anchor_confidence": 0.5,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "empties"
+       },
+       {
+        "anchor": "anc_drip_tray",
+        "position_m": [
+         0.1224,
+         0.0106,
+         0.0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "puts_back",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_grounds_container",
+        "position_m": [
+         0.1224,
+         0.0106,
+         -0.06
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "puts_back",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 4,
+      "text": "Remove the water tank and empty it. Then remove the AquaClean water filter.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Remove the water tank and empty it. Then remove the AquaClean water filter.",
+        "cite": "p.16"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "empties"
+       },
+       {
+        "anchor": "anc_aquaclean_filter",
+        "position_m": [
+         0.049,
+         0.01,
+         0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "removes",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 5,
+      "text": "Pour the whole bottle of Philips descaler in the water tank and then fill it with water up to the Calc / Clean indication (Fig. 45). Then place it back into the machine.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Pour the whole bottle of Philips descaler in the water tank and then fill it with water up to the Calc / Clean indication (Fig. 45). Then place it back into the machine.",
+        "cite": "p.16"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_45.png",
+        "caption": "Fig. 45"
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "philips_descaler",
+        "uri": "lib/descaler_bottle.glb",
+        "anchor": "anc_water_tank",
+        "relation": "in",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ]
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "fills"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "places_back",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       }
+      ]
+     },
+     {
+      "no": 6,
+      "text": "Place a large container (1.5 l) under the coffee dispensing spout and the water spout.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Place a large container (1.5 l) under the coffee dispensing spout and the water spout.",
+        "cite": "p.16"
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "large_container",
+        "uri": "lib/container_1500ml.glb",
+        "anchor": "anc_coffee_spout",
+        "relation": "under",
+        "position_m": [
+         0.1353,
+         0.2183,
+         0.0
+        ]
+       }
+      ]
+     },
+     {
+      "no": 7,
+      "text": "Press the Calc / Clean icon for 3 sec. and then press the start/stop button.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Press the Calc / Clean icon for 3 sec. and then press the start/stop button.",
+        "cite": "p.16"
+       },
+       {
+        "anchor": "anc_calc_clean_icon",
+        "position_m": [
+         0.1736,
+         0.3226,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       },
+       {
+        "anchor": "anc_calc_clean_icon",
+        "position_m": [
+         0.1736,
+         0.3226,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "timer",
+        "rule": "C6",
+        "seconds": 3
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 8,
+      "text": "The first phase of the descaling procedure starts. The descaling procedure lasts approx. 30 minutes and consists of a descaling cycle and a rinsing cycle. During the descaling cycle the Calc / Clean light flashes to show that the descaling phase is in progress.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "The first phase of the descaling procedure starts. The descaling procedure lasts approx. 30 minutes and consists of a descaling cycle and a rinsing cycle. During the descaling cycle the Calc / Clean light flashes to show that the descaling phase is in progress.",
+        "cite": "p.16"
+       }
+      ]
+     },
+     {
+      "no": 9,
+      "text": "Let the machine dispense the descaling solution until the display reminds you that the water tank is empty.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Let the machine dispense the descaling solution until the display reminds you that the water tank is empty.",
+        "cite": "p.16"
+       }
+      ]
+     },
+     {
+      "no": 10,
+      "text": "Empty the water tank, rinse it and then refill it with fresh water up to the Calc / Clean indication.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Empty the water tank, rinse it and then refill it with fresh water up to the Calc / Clean indication.",
+        "cite": "p.16"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "empties"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "rinses"
+       }
+      ]
+     },
+     {
+      "no": 11,
+      "text": "Empty the container and place it back under the coffee dispensing spout and the water spout. Press the start/stop",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Empty the container and place it back under the coffee dispensing spout and the water spout. Press the start/stop",
+        "cite": "p.16"
+       },
+       {
+        "anchor": "anc_start_stop",
+        "position_m": [
+         0.2271,
+         0.3352,
+         0.0
+        ],
+        "anchor_confidence": 0.6,
+        "type": "highlight",
+        "rule": "C3",
+        "style": "pulse"
+       }
+      ]
+     },
+     {
+      "no": 12,
+      "text": "The second phase of the descaling cycle, the rinsing phase, starts and lasts 3 minutes. During this phase the lights on the control panel go on and off to show that the rinsing phase is in progress.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "The second phase of the descaling cycle, the rinsing phase, starts and lasts 3 minutes. During this phase the lights on the control panel go on and off to show that the rinsing phase is in progress.",
+        "cite": "p.16"
+       }
+      ]
+     },
+     {
+      "no": 13,
+      "text": "Wait until the machine stops dispensing water. The descaling procedure is finished when the machine stops dispensing water.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Wait until the machine stops dispensing water. The descaling procedure is finished when the machine stops dispensing water.",
+        "cite": "p.16"
+       }
+      ]
+     },
+     {
+      "no": 14,
+      "text": "The machine will now heat up again. When the lights in the drink icons light up continuously, the machine is ready for use again.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "The machine will now heat up again. When the lights in the drink icons light up continuously, the machine is ready for use again.",
+        "cite": "p.16"
+       }
+      ]
+     },
+     {
+      "no": 15,
+      "text": "Install and activate a new AquaClean water filter in the water tank (see 'Activating the AquaClean water filter (5 min.)').",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Install and activate a new AquaClean water filter in the water tank (see 'Activating the AquaClean water filter (5 min.)').",
+        "cite": "p.16"
+       },
+       {
+        "anchor": "anc_aquaclean_filter",
+        "position_m": [
+         0.049,
+         0.01,
+         0
+        ],
+        "anchor_confidence": 0.5,
+        "type": "arrow",
+        "rule": "C4",
+        "motion": "inserts",
+        "direction": {
+         "vector": [
+          0,
+          0,
+          -1
+         ],
+         "vector_source": "rule: face normal",
+         "figures": []
+        }
+       },
+       {
+        "type": "model3d",
+        "rule": "C5",
+        "entity": "aquaclean_water_filter",
+        "uri": "lib/aquaclean_filter.glb",
+        "anchor": "anc_water_tank",
+        "relation": "in",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "chapter": "Descaling procedure (30 min.)",
+    "title": "What to do if the descaling procedure is interrupted",
+    "page_en": 13,
+    "steps": [
+     {
+      "no": 1,
+      "text": "Empty and rinse the water tank thoroughly.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Empty and rinse the water tank thoroughly.",
+        "cite": "p.16"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "rinses"
+       }
+      ]
+     },
+     {
+      "no": 2,
+      "text": "Fill the water tank with fresh water up to the Calc / Clean level indication and switch the machine back on. The machine will heat up and perform an automatic rinsing cycle.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Fill the water tank with fresh water up to the Calc / Clean level indication and switch the machine back on. The machine will heat up and perform an automatic rinsing cycle.",
+        "cite": "p.16"
+       },
+       {
+        "anchor": "anc_water_tank",
+        "position_m": [
+         0.049,
+         0.03,
+         0.0
+        ],
+        "anchor_confidence": 0.55,
+        "type": "highlight",
+        "rule": "C3b",
+        "style": "outline",
+        "action": "fills"
+       }
+      ]
+     },
+     {
+      "no": 3,
+      "text": "Before brewing any drinks, perform a manual rinsing cycle. To perform a manual rinsing cycle, first dispense half a water tank of hot water by repeatedly tapping the hot water icon (Fig. 14) and then brew 2 cups of pre-ground coffee without adding ground coffee.",
+      "items": [
+       {
+        "type": "text",
+        "rule": "C1",
+        "text": "Before brewing any drinks, perform a manual rinsing cycle. To perform a manual rinsing cycle, first dispense half a water tank of hot water by repeatedly tapping the hot water icon (Fig. 14) and then brew 2 cups of pre-ground coffee without adding ground coffee.",
+        "cite": "p.16"
+       },
+       {
+        "type": "image",
+        "rule": "C2",
+        "src": "evidence/fig_14.png",
+        "caption": "Fig. 14"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "coverage": {
+   "procedures": 25,
+   "steps": 117,
+   "steps_with_anchored_content": 77,
+   "ratio": 0.658,
+   "distinct_anchors_used": 20,
+   "links_by": {
+    "figure_label": 91,
+    "name": 13,
+    "drink_icon_list": 6
+   }
+  }
  }
 }

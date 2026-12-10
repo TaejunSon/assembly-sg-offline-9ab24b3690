@@ -1,34 +1,6 @@
 {
  "procedures": [
   {
-   "chapter": "Introduction",
-   "title": "Introduction",
-   "page": 2,
-   "steps": [
-    {
-     "no": 1,
-     "page": 2,
-     "text": "The quick start guide with picture-based usage instructions and information on cleaning and maintenance.",
-     "subs": [],
-     "triples": []
-    },
-    {
-     "no": 2,
-     "page": 2,
-     "text": "The separate safety booklet with instructions on how to use the machine in a safe way.",
-     "subs": [],
-     "triples": []
-    },
-    {
-     "no": 3,
-     "page": 2,
-     "text": "For online support (this extended user manual, frequently asked questions, videos, etc.), scan the QR code on the cover of this booklet to download the HomeID app, or visit www.home.id/support.",
-     "subs": [],
-     "triples": []
-    }
-   ]
-  },
-  {
    "chapter": "Brewing drinks",
    "title": "General steps",
    "page": 4,
@@ -3014,8 +2986,8 @@
   }
  },
  "stats": {
-  "procedures": 26,
-  "steps": 120,
+  "procedures": 25,
+  "steps": 117,
   "triples": 174,
   "dictionary_from_figures": 31,
   "new_entities": 43
