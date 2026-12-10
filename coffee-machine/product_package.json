@@ -8520,6 +8520,15 @@
    "f1": 0.794,
    "note": "gold = hand-made triples minus part_of and inferred system edges; relation families merged (slides_into~inserted_into)"
   },
+  "auto_vs_hand_anchor_agreement": {
+   "tp": 30,
+   "fp": 2,
+   "fn": 10,
+   "precision": 0.938,
+   "recall": 0.75,
+   "f1": 0.833,
+   "note": "anchor sets per step: automatic content vs human-reviewed content (29 steps)"
+  },
   "auto_content_coverage": {
    "procedures": 25,
    "steps": 117,
