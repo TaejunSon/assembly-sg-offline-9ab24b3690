@@ -1,0 +1,2291 @@
+{
+ "product": "Philips fully automatic espresso machine",
+ "bodySize": [
+  0.246,
+  0.372,
+  0.433
+ ],
+ "calibrationPoints": {
+  "p0_frontBottomLeft": [
+   0,
+   0,
+   0
+  ],
+  "p1_frontBottomRight": [
+   0.246,
+   0,
+   0
+  ],
+  "p2_frontTopLeft": [
+   0,
+   0.372,
+   0
+  ]
+ },
+ "anchors": [
+  {
+   "id": "anc_control_panel",
+   "label": "control panel",
+   "figureLabel": "A1",
+   "position": [
+    0.0286,
+    0.3501,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.8
+  },
+  {
+   "id": "anc_on_off_button",
+   "label": "on/off button",
+   "figureLabel": "B1",
+   "position": [
+    0.0068,
+    0.3359,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.6
+  },
+  {
+   "id": "anc_drink_icons",
+   "label": "drink icons",
+   "figureLabel": "B2",
+   "position": [
+    0.076,
+    0.3525,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.6
+  },
+  {
+   "id": "anc_start_stop",
+   "label": "start/stop button",
+   "figureLabel": "B9",
+   "position": [
+    0.2271,
+    0.3352,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.6
+  },
+  {
+   "id": "anc_aquaclean_icon",
+   "label": "AquaClean icon",
+   "figureLabel": "B11",
+   "position": [
+    0.1477,
+    0.3223,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.6
+  },
+  {
+   "id": "anc_calc_clean_icon",
+   "label": "Calc/Clean icon",
+   "figureLabel": "B10",
+   "position": [
+    0.1736,
+    0.3226,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.6
+  },
+  {
+   "id": "anc_bean_hopper",
+   "label": "bean hopper",
+   "figureLabel": "A7",
+   "position": [
+    0.1675,
+    0.372,
+    0.433
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "confidence": 0.76
+  },
+  {
+   "id": "anc_water_tank",
+   "label": "water tank",
+   "figureLabel": "A11",
+   "position": [
+    0.049,
+    0.03,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.55
+  },
+  {
+   "id": "anc_aquaclean_filter",
+   "label": "AquaClean filter",
+   "figureLabel": "",
+   "position": [
+    0.049,
+    0.01,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_service_door",
+   "label": "service door",
+   "figureLabel": "A9",
+   "position": [
+    0.246,
+    0.2133,
+    0.0824
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "confidence": 0.55
+  },
+  {
+   "id": "anc_brew_group",
+   "label": "brew group",
+   "figureLabel": "A8",
+   "position": [
+    0.146,
+    0.2133,
+    0.0824
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "confidence": 0.8
+  },
+  {
+   "id": "anc_push_handle",
+   "label": "PUSH handle",
+   "figureLabel": "",
+   "position": [
+    0.181,
+    0.2728,
+    0.0824
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_yellow_cylinder",
+   "label": "yellow cylinder",
+   "figureLabel": "",
+   "position": [
+    0.181,
+    0.1793,
+    0.0464
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_lever",
+   "label": "lever",
+   "figureLabel": "",
+   "position": [
+    0.167,
+    0.1368,
+    0.0824
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_upper_filter",
+   "label": "upper filter",
+   "figureLabel": "",
+   "position": [
+    0.146,
+    0.2983,
+    0.0824
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_piston",
+   "label": "piston (grey)",
+   "figureLabel": "",
+   "position": [
+    0.146,
+    0.2473,
+    0.0824
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_shaft",
+   "label": "shaft (yellow)",
+   "figureLabel": "",
+   "position": [
+    0.146,
+    0.1283,
+    0.0824
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_rails",
+   "label": "rails (both sides)",
+   "figureLabel": "",
+   "position": [
+    0.146,
+    0.2133,
+    0.0224
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_coffee_spout",
+   "label": "coffee spout",
+   "figureLabel": "A5",
+   "position": [
+    0.1353,
+    0.2183,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_hot_water_spout",
+   "label": "hot water spout",
+   "figureLabel": "A12",
+   "position": [
+    0.0367,
+    0.2183,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.8
+  },
+  {
+   "id": "anc_drip_tray",
+   "label": "drip tray",
+   "figureLabel": "A16",
+   "position": [
+    0.1224,
+    0.0106,
+    -0.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_grounds_container",
+   "label": "grounds container",
+   "figureLabel": "A13",
+   "position": [
+    0.1224,
+    0.0106,
+    0.06
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_lattego",
+   "label": "lattego",
+   "figureLabel": "A19",
+   "position": [
+    0.0367,
+    0.1783,
+    -0.03
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.5
+  },
+  {
+   "id": "anc_classic_milk_frother",
+   "label": "classic milk frother",
+   "figureLabel": "A18",
+   "position": [
+    0.0367,
+    0.1783,
+    -0.03
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "confidence": 0.5
+  }
+ ],
+ "tasks": [
+  {
+   "id": "brew",
+   "name": "커피 추출 기본 단계",
+   "goal": "원두로 커피 한 잔을 내린다.",
+   "steps": [
+    {
+     "id": "s03",
+     "section": "Brewing drinks › General steps",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Fill the water tank with tap water and fill the bean hopper with beans.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_bean_hopper",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s04",
+     "section": "Brewing drinks › General steps",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Press the on/off button to switch on the machine.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "When all lights in the drink icons light up continuously, the machine is ready for use.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_on_off_button",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "confirm",
+       "anchor": "",
+       "text": "on_off_button → machine 확인",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "confirm",
+       "anchor": "",
+       "text": "machine: off → heating/rinsing → ready",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s05",
+     "section": "Brewing drinks › General steps",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Place a cup under the coffee dispensing spout. Slide the coffee dispensing spout up or down to adjust its height to the size of the cup or glass you are using (Fig. 1).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 1",
+       "image": "evidence/fig_01.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/cup_200ml.glb",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "anc_coffee_spout",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/cup_200ml.glb",
+       "relation": "under"
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_coffee_spout",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        1,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s06",
+     "section": "Brewing drinks › Brewing coffee with beans",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "To brew a coffee, tap the drink icon of your choice.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Press the start/stop button.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "The light in the drink icon flashes while the drink is being dispensed.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_drink_icons",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_start_stop",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "confirm",
+       "anchor": "",
+       "text": "coffee_spout → cup 확인",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brewgroup",
+   "name": "추출 그룹 분리와 재삽입",
+   "goal": "추출 그룹(brew group)을 기계에서 꺼내고 다시 끼운다. 세척·문제 해결 절차가 이 절차를 호출한다.",
+   "steps": [
+    {
+     "id": "s07",
+     "section": "Removing the brew group",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Switch off the machine.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s08",
+     "section": "Removing the brew group",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Remove the water tank and open the service door (Fig. 20).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 20",
+       "image": "evidence/fig_20.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        -1
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_service_door",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        1,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s09",
+     "section": "Removing the brew group",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Press the PUSH handle (Fig. 21) and pull at the grip of the brew group to remove it from the machine (Fig. 22).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 21",
+       "image": "evidence/fig_21.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 22",
+       "image": "evidence/fig_22.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_push_handle",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_brew_group",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        1,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "section": "Reinserting the brew group",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Check if the brew group is in the correct position. The arrow on the yellow cylinder on the side of the brew group has to be aligned with the black arrow and N (Fig. 23).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 23",
+       "image": "evidence/fig_23.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_yellow_cylinder",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "section": "Reinserting the brew group",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "If they are not aligned, push down the lever until it is in contact with the base of the brew group (Fig. 24).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 24",
+       "image": "evidence/fig_24.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_lever",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        -1,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "question",
+       "anchor": "",
+       "text": "arrows not aligned?",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "section": "Reinserting the brew group",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Slide the brew group back into the machine along the guiding rails on the sides (Fig. 25) until it locks into position with a click (Fig. 26). Do not press the PUSH button.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 25",
+       "image": "evidence/fig_25.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 26",
+       "image": "evidence/fig_26.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_brew_group",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        -1,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "prohibition",
+       "anchor": "anc_push_handle",
+       "text": "하지 마세요: press PUSH handle",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "section": "Reinserting the brew group",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Close the service door and place back the water tank.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_service_door",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        -1,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clean",
+   "name": "추출 그룹 세척·윤활",
+   "goal": "추출 그룹을 물로 헹구고(매주), 움직이는 부분에 그리스를 바른다(2개월마다).",
+   "steps": [
+    {
+     "id": "s14",
+     "section": "Cleaning the brew group under the tap",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Remove the brew group (see 'Removing and inserting the brew group').",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_brew_group",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        1,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "section": "Cleaning the brew group under the tap",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Rinse the brew group thoroughly with water. Carefully clean the upper filter (Fig. 30) of the brew group.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Let the brew group air-dry before you place it back. Do not dry the brew group with a cloth to prevent fibers from collecting inside the brew group.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 30",
+       "image": "evidence/fig_30.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_brew_group",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_upper_filter",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "prohibition",
+       "anchor": "anc_brew_group",
+       "text": "하지 마세요: dry with cloth brew group",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "section": "Lubricating the brew group",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Lubricate the brew group every 2 months",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Apply a thin layer of grease on the piston (grey part) of the brew group (Fig. 31).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Apply a thin layer of grease around the shaft (yellow part) in the bottom of the brew group (Fig. 32).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Apply a thin layer of grease to the rails on both sides (Fig. 33).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 31",
+       "image": "evidence/fig_31.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 32",
+       "image": "evidence/fig_32.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 33",
+       "image": "evidence/fig_33.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_brew_group",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/grease_tube.glb",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "anc_piston",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/grease_tube.glb",
+       "relation": "applied_to"
+      },
+      {
+       "type": "model3d",
+       "anchor": "anc_shaft",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/grease_tube.glb",
+       "relation": "applied_to"
+      },
+      {
+       "type": "model3d",
+       "anchor": "anc_rails",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/grease_tube.glb",
+       "relation": "applied_to"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aqua",
+   "name": "AquaClean 필터 활성화",
+   "goal": "새 정수 필터를 준비해 물탱크에 끼우고, 기계에 활성화(등록)한다.",
+   "steps": [
+    {
+     "id": "s17",
+     "section": "Activating the AquaClean water filter",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Shake the filter for about 5 seconds (Fig. 41).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 41",
+       "image": "evidence/fig_41.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_aquaclean_filter",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        -1
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "timer",
+       "anchor": "anc_aquaclean_filter",
+       "text": "",
+       "image": "",
+       "seconds": 5,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "section": "Activating the AquaClean water filter",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Immerse the filter upside down in a jug with cold water and shake/press it (Fig. 42).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 42",
+       "image": "evidence/fig_42.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_aquaclean_filter",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        -1
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_aquaclean_filter",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        -1
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s19",
+     "section": "Activating the AquaClean water filter",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Insert the filter vertically onto the filter connection in the water tank. Press it down to the lowest possible point (Fig. 43).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 43",
+       "image": "evidence/fig_43.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_aquaclean_filter",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/aquaclean_filter.glb",
+       "relation": "inserted_into"
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_aquaclean_filter",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "section": "Activating the AquaClean water filter",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Fill the water tank with fresh water and place it back into the machine.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s21",
+     "section": "Activating the AquaClean water filter",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Place a bowl under the hot water spout/milk frother.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/bowl.glb",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "anc_hot_water_spout",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/bowl.glb",
+       "relation": "under"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "section": "Activating the AquaClean water filter",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Press the AquaClean icon for 3 seconds (Fig. 44). The start light starts to pulse.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 44",
+       "image": "evidence/fig_44.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_aquaclean_icon",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "timer",
+       "anchor": "anc_aquaclean_icon",
+       "text": "",
+       "image": "",
+       "seconds": 3,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "confirm",
+       "anchor": "",
+       "text": "start light: pulsing",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "section": "Activating the AquaClean water filter",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Press the start/stop button to start the activation process.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Hot water will be dispensed from the hot water spout/milk frother (3 min.).",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_start_stop",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "timer",
+       "anchor": "",
+       "text": "",
+       "image": "",
+       "seconds": 180,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "confirm",
+       "anchor": "",
+       "text": "hot_water_spout → bowl 확인",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "descale",
+   "name": "석회 제거 (30분)",
+   "goal": "기계 내부 물 회로에 쌓인 석회를 석회 제거제로 녹여 없앤다.",
+   "steps": [
+    {
+     "id": "s24",
+     "section": "Descaling procedure (30 min.)",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "When the Calc / Clean light starts to flash slowly, you need to descale the machine.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "question",
+       "anchor": "",
+       "text": "Calc/Clean light flashes slowly?",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s25",
+     "section": "Descaling procedure (30 min.)",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Remove the drip tray and the coffee grounds container, empty them and put them back into place.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_drip_tray",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        -1
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_grounds_container",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        -1
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_drip_tray",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_grounds_container",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_drip_tray",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_grounds_container",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "section": "Descaling procedure (30 min.)",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Remove the water tank and empty it. Then remove the AquaClean water filter.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        -1
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_aquaclean_filter",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        -1
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s27",
+     "section": "Descaling procedure (30 min.)",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Pour the whole bottle of Philips descaler in the water tank and then fill it with water up to the Calc / Clean indication (Fig. 45). Then place it back into the machine.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "image",
+       "anchor": "",
+       "text": "Fig. 45",
+       "image": "evidence/fig_45.png",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/descaler_bottle.glb",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/descaler_bottle.glb",
+       "relation": "poured_into"
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "arrow",
+       "anchor": "anc_water_tank",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    },
+    {
+     "id": "s28",
+     "section": "Descaling procedure (30 min.)",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Place a large container (1.5 l) under the coffee dispensing spout and the water spout.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/container_1500ml.glb",
+       "relation": ""
+      },
+      {
+       "type": "model3d",
+       "anchor": "anc_coffee_spout",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/container_1500ml.glb",
+       "relation": "under"
+      },
+      {
+       "type": "model3d",
+       "anchor": "anc_hot_water_spout",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "lib/container_1500ml.glb",
+       "relation": "under"
+      }
+     ]
+    },
+    {
+     "id": "s29",
+     "section": "Descaling procedure (30 min.)",
+     "items": [
+      {
+       "type": "text",
+       "anchor": "",
+       "text": "Press the Calc / Clean icon for 3 sec. and then press the start/stop button.",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_calc_clean_icon",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "timer",
+       "anchor": "anc_calc_clean_icon",
+       "text": "",
+       "image": "",
+       "seconds": 3,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      },
+      {
+       "type": "highlight",
+       "anchor": "anc_start_stop",
+       "text": "",
+       "image": "",
+       "seconds": 0,
+       "direction": [
+        0,
+        0,
+        0
+       ],
+       "model": "",
+       "relation": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "coordinateNote": "Unity left-handed; machine root +z points into the machine; units metres"
+}
