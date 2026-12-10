@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>매뉴얼 근거 → 절차 그래프 단계별 보기</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#e4e8f0;--blue:#2864d7;--blue2:#eaf1ff;--bg:#f7f9fc}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.6 "Segoe UI","Malgun Gothic",system-ui,sans-serif}
+a{color:var(--blue)}
+header{padding:22px 28px 6px;max-width:1700px;margin:auto}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.3px}
+.lead{color:#344054;margin:0;max-width:1100px}
+.lead small{color:var(--muted)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,249,252,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1700px;margin:auto;padding:9px 28px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 13px;cursor:pointer;color:#344054;font:inherit}
+.bar button:hover{background:var(--blue2);color:var(--blue)}
+.bar button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.counter{font-weight:800;color:var(--blue);min-width:70px;text-align:center}
+#slider{flex:1;min-width:160px;accent-color:var(--blue)}
+.procs{max-width:1700px;margin:auto;padding:0 28px 8px;display:flex;gap:6px;flex-wrap:wrap}
+.procs button{border:1px solid #d0d5dd;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;color:#475467}
+.procs button.on{background:#172033;border-color:#172033;color:#fff}
+.stage{max-width:1800px;margin:auto;padding:12px 28px 40px;display:grid;grid-template-columns:minmax(380px,37%) 1fr;gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.lbl span{text-transform:none;letter-spacing:0;font-weight:600}
+.pdfcol{position:sticky;top:58px}
+.viewer{height:calc(100vh - 140px);min-height:360px;overflow:auto;border:1px solid #cfd6e3;border-radius:8px;background:#e9edf3}
+.sheet{position:relative;margin:10px auto;width:calc(100% - 20px);box-shadow:0 2px 10px rgba(20,30,60,.15);background:#fff}
+.sheet img{display:block;width:100%}
+.hl{position:absolute;background:rgba(255,213,0,.38);border:1.5px solid #e0a800;border-radius:2px;mix-blend-mode:multiply;transition:all .25s}
+.hl.q1{background:rgba(64,190,255,.30);border-color:#1491d1}
+.hl.q2{background:rgba(120,220,120,.35);border-color:#3a9a3a}
+.hl.q3{background:rgba(255,140,200,.30);border-color:#d0408a}
+.figstrip{display:flex;gap:8px;margin:4px 0 6px;overflow-x:auto;min-height:20px}
+.fig{flex:0 1 auto;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px;text-align:center;font-size:11px;color:var(--muted)}
+.fig img{display:block;height:120px;border-radius:4px}
+.figab{position:relative;display:inline-block;line-height:0}
+.figab img{height:300px}
+.figab.B img{height:260px;width:auto}
+.mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #e11d48;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.proc{display:inline-block;background:#172033;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.where{color:var(--muted);font-size:12px;margin-left:6px}
+.quote{margin:9px 0;padding:9px 12px;border-left:4px solid #e0a800;background:#fffbea;border-radius:0 8px 8px 0;font-size:15px;line-height:1.85}
+.quote.q1{border-color:#1491d1;background:#eef8ff}.quote.q2{border-color:#3a9a3a;background:#f0fbf0}.quote.q3{border-color:#d0408a;background:#fff0f7}
+.quotes-inline .quote{display:inline-block;margin:4px 6px 4px 0;padding:3px 10px;font-size:14px}
+.r{border-radius:4px;padding:1px 3px;position:relative}
+.r-v{background:#dbe7ff;color:#1d4fb8;font-weight:700}
+.r-o{background:#dcf5e7;color:#11683f;font-weight:700}
+.r-t{background:#d9f3f6;color:#0b6b78}
+.r-m{background:#eef0f4;color:#475467}
+.r-c{background:#ffeccc;color:#9a4d00}
+.r-n{background:#ffe1e1;color:#b42318;font-weight:700}
+.r-r{background:#efe6ff;color:#6a3fc1}
+.r-s{background:#fff1d6;color:#8a5a00;font-weight:700}
+.r-x{outline:1.5px dashed #6a3fc1;color:#6a3fc1}
+.r-f{border-bottom:2px dotted #98a2b3;color:#475467}
+.roles{display:flex;flex-wrap:wrap;gap:5px;font-size:11px;margin:4px 0 2px}
+.rule{margin-top:8px;padding:9px 12px;background:#eef4ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0}
+.rule b{color:#1d4fb8}
+.state{margin-top:6px;font-size:12px;color:#6a3fc1}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}
+th{background:#172033;color:#fff;text-align:left;padding:6px 8px;font-weight:600}
+td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+tr.tri:hover td{background:#f5f8ff;cursor:pointer}
+.nd{font-weight:700}
+.act{font-family:Consolas,monospace;font-weight:700}
+.kind{display:inline-block;font-size:11px;border-radius:999px;padding:0 7px;font-weight:700;color:#fff}
+.k-action{background:#2864d7}.k-spatial{background:#16a36b}.k-part_of{background:#98a2b3}.k-system{background:#7a4fd6}.k-cond{background:#d97706}.k-neg{background:#d92d20}
+.attrs{color:var(--muted);font-size:12px}
+.new{color:#16794b;font-weight:800;font-size:12px}
+.reinf{color:#b85d12;font-weight:800;font-size:12px}
+.graphcard{margin-top:16px}
+.gwrap{border:1px solid var(--line);border-radius:10px;background:#fbfcfe;overflow:auto}
+svg{display:block;width:100%;min-width:760px;height:auto}
+.node{cursor:pointer;transition:opacity .25s}
+.node rect{stroke-width:1.5;transition:all .2s}
+.node text{font-family:"Segoe UI","Malgun Gothic",sans-serif;pointer-events:none}
+.node .t1{font-size:15px;font-weight:700;fill:#172033}
+.node .t2{font-size:12px;fill:#667085}
+.node .fg{font-size:11px;font-weight:800;fill:#e11d48}
+.node.hidden{display:none}
+.node.past{opacity:.55}
+.node.active rect{stroke:#172033;stroke-width:3}
+.node.isnew rect{stroke:#16a34a;stroke-width:3.5}
+.node.sel rect{stroke:#e11d48;stroke-width:3.5}
+.edge{fill:none;cursor:pointer;transition:opacity .25s}
+.edge.hidden,.elab.hidden{display:none}
+.edge.past{opacity:.35}
+.edge.cur{opacity:1;filter:drop-shadow(0 0 3px rgba(40,100,215,.45))}
+.edge.hot{stroke:#e11d48!important;opacity:1}
+.ehit{fill:none;stroke:transparent;stroke-width:12;cursor:pointer}
+.elab text{font:700 14px "Segoe UI","Malgun Gothic",sans-serif}
+.elab rect{fill:#fff;stroke:#d0d5dd}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#475467;margin:2px 0 8px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:4px;margin-right:4px}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:3px;border:1.5px solid}
+.info{margin-top:10px;padding:10px 13px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;min-height:44px;font-size:13px}
+.info .jump{border:0;background:none;color:var(--blue);cursor:pointer;padding:0;font:inherit;text-decoration:underline}
+.opts{display:flex;gap:12px;font-size:12px;color:#475467;align-items:center}
+details{margin-top:10px}summary{cursor:pointer;color:#475467;font-size:13px}
+pre{background:#131d30;color:#d8e5ff;border-radius:8px;padding:12px;overflow:auto;font-size:11.5px;max-height:340px}
+@media(max-width:1000px){.stage{grid-template-columns:1fr}.pdfcol{position:static}.viewer{height:60vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>공식 영어 매뉴얼 → Actor–Part–Action 절차 그래프: 근거 단계별 보기</h1>
+  <p class="lead">각 단계는 <b>① PDF 원문 위치(형광 표시)</b> → <b>② 문장 성분 표시와 추출 규칙</b> → <b>③ (주어, 행동, 대상) 트리플</b> → <b>④ 누적 그래프에서 새로 생긴 노드·엣지</b> 순서로 읽습니다.
+  ← → 키로 넘기고, 그래프의 노드나 엣지를 클릭하면 그 근거가 된 단계로 돌아갈 수 있습니다.<br>
+  <small>출처: Philips 800/1200/2200/3200 Series User Manual (APAC·KOREA·TW판) 영어 구간 — <a id="src" target="_blank" rel="noopener">공식 PDF</a>. 그림은 같은 PDF의 Fig. A/B와 Fig. 1–45 페이지에서 잘라 왔습니다. <a href="index.html">← 커피머신 페이지로</a></small></p>
+</header>
+<div class="bar"><div class="bar-in">
+  <button id="first" title="Home">⏮</button>
+  <button id="prev">◀ 이전</button>
+  <span class="counter" id="counter"></span>
+  <button id="next" class="primary">다음 ▶</button>
+  <input type="range" id="slider" min="0" value="0">
+  <span class="opts"><label><input type="checkbox" id="alllab"> 모든 엣지 라벨</label><label><input type="checkbox" id="showall"> 최종 그래프 미리보기</label></span>
+</div><div class="procs" id="procs"></div></div>
+
+<div class="stage">
+  <div class="pdfcol">
+    <div class="card">
+      <div class="lbl">① PDF 원문 <span id="pageinfo"></span></div>
+      <div class="viewer" id="viewer"><div class="sheet" id="sheet"><img id="pageimg" alt="manual page"></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="lbl">② 문장 성분 → 추출 규칙</div>
+      <div><span class="proc" id="proc"></span><span class="where" id="where"></span></div>
+      <div id="quotes"></div>
+      <div class="figstrip" id="figstrip"></div>
+      <div class="roles">
+        <span class="r r-v">행동 동사</span><span class="r r-o">대상 부품</span><span class="r r-t">위치·목표</span><span class="r r-m">속성</span>
+        <span class="r r-c">조건</span><span class="r r-n">금지</span><span class="r r-r">결과·목적</span><span class="r r-s">주어(사용자 아님)</span><span class="r r-f">그림 참조</span><span class="r r-x">절차 참조</span>
+      </div>
+      <div class="rule" id="rule"></div>
+      <div class="state" id="state"></div>
+      <div class="lbl" style="margin-top:12px">③ 추출된 트리플 <span>행에 마우스를 올리면 그래프에서 해당 엣지가 빨갛게 표시됩니다</span></div>
+      <div id="tri"></div>
+    </div>
+    <div class="card graphcard">
+      <div class="lbl">④ 누적 그래프 <span id="gstat"></span></div>
+      <div class="legend">
+        <span><b style="background:#fff2e6;border-color:#e5a86b"></b>actor</span>
+        <span><b style="background:#eef2f6;border-color:#475467"></b>machine</span>
+        <span><b style="background:#eaf1ff;border-color:#7ea2e6"></b>part</span>
+        <span><b style="background:#f5f9ff;border-color:#a9c0ec;border-style:dashed"></b>sub-part</span>
+        <span><b style="background:#f3efff;border-color:#9a7fe0"></b>interface</span>
+        <span><b style="background:#e8f7ef;border-color:#5fbf8f"></b>tool/consumable</span>
+        <span><i style="border-color:#2864d7"></i>action</span>
+        <span><i style="border-color:#16a36b;border-top-style:dashed"></i>spatial</span>
+        <span><i style="border-color:#98a2b3;border-top-style:dotted"></i>part_of</span>
+        <span><i style="border-color:#7a4fd6"></i>system</span>
+        <span><i style="border-color:#d97706;border-top-style:dashed"></i>conditional</span>
+        <span><i style="border-color:#d92d20;border-top-style:dashed"></i>prohibited</span>
+        <span>초록 테두리 = 이번 단계에 새로 생긴 노드, 선 굵기 = 근거 개수</span>
+      </div>
+      <div class="gwrap"><svg id="g" viewBox="0 0 1260 800" role="img" aria-label="누적 절차 그래프"></svg></div>
+      <div class="info" id="info">노드나 엣지를 클릭하면 근거 단계와 속성이 여기에 표시됩니다.</div>
+      <details><summary>현재 단계까지의 그래프 JSON (근거 포함)</summary><pre id="json"></pre></details>
+    </div>
+  </div>
+</div>
+
+<script>
+const D={"nodes": {"operator": {"label": "operator", "ko": "사용자 (생략된 주어)", "type": "actor", "fig": null, "x": 470, "y": 420, "aliases": ["you", "(imperative subject)"]}, "machine": {"label": "machine", "ko": "기계 본체", "type": "machine", "fig": null, "x": 820, "y": 310, "aliases": ["the machine"]}, "control_panel": {"label": "control panel", "ko": "조작부", "type": "part", "fig": "A1", "x": 650, "y": 60, "aliases": []}, "on_off_button": {"label": "on/off button", "ko": "전원 버튼", "type": "interface", "fig": "B1", "x": 330, "y": 175, "aliases": ["on/off button"]}, "drink_icons": {"label": "drink icons", "ko": "음료 아이콘", "type": "interface", "fig": "B2", "x": 490, "y": 175, "aliases": ["drink icon"]}, "start_stop": {"label": "start/stop button", "ko": "시작/정지 버튼", "type": "interface", "fig": "B9", "x": 650, "y": 175, "aliases": ["start/stop button"]}, "aquaclean_icon": {"label": "AquaClean icon", "ko": "AquaClean 아이콘", "type": "interface", "fig": "B11", "x": 810, "y": 175, "aliases": []}, "calc_clean_icon": {"label": "Calc/Clean icon", "ko": "석회 제거 아이콘", "type": "interface", "fig": "B10", "x": 970, "y": 175, "aliases": []}, "bean_hopper": {"label": "bean hopper", "ko": "원두 통", "type": "part", "fig": "A7", "x": 120, "y": 120, "aliases": ["coffee bean hopper"]}, "water_tank": {"label": "water tank", "ko": "물탱크", "type": "part", "fig": "A11", "x": 140, "y": 330, "aliases": []}, "aquaclean_filter": {"label": "AquaClean filter", "ko": "정수 필터", "type": "part", "fig": null, "x": 120, "y": 500, "aliases": ["the filter", "AquaClean water filter"]}, "jug": {"label": "jug (cold water)", "ko": "물 주전자", "type": "tool", "fig": null, "x": 120, "y": 630, "aliases": []}, "descaler": {"label": "Philips descaler", "ko": "석회 제거제", "type": "tool", "fig": null, "x": 300, "y": 250, "aliases": []}, "service_door": {"label": "service door", "ko": "서비스 도어", "type": "part", "fig": "A9", "x": 1000, "y": 300, "aliases": []}, "brew_group": {"label": "brew group", "ko": "추출 그룹", "type": "part", "fig": "A8", "x": 1000, "y": 480, "aliases": []}, "push_handle": {"label": "PUSH handle", "ko": "PUSH 손잡이", "type": "subpart", "fig": null, "x": 1170, "y": 300, "aliases": ["PUSH button"]}, "yellow_cylinder": {"label": "yellow cylinder", "ko": "노란 실린더", "type": "subpart", "fig": null, "x": 1170, "y": 370, "aliases": []}, "lever": {"label": "lever", "ko": "레버", "type": "subpart", "fig": null, "x": 1170, "y": 440, "aliases": []}, "upper_filter": {"label": "upper filter", "ko": "상부 필터", "type": "subpart", "fig": null, "x": 1170, "y": 510, "aliases": []}, "piston": {"label": "piston (grey)", "ko": "피스톤", "type": "subpart", "fig": null, "x": 1170, "y": 580, "aliases": []}, "shaft": {"label": "shaft (yellow)", "ko": "축", "type": "subpart", "fig": null, "x": 1170, "y": 650, "aliases": []}, "rails": {"label": "rails (both sides)", "ko": "양쪽 레일", "type": "subpart", "fig": null, "x": 1170, "y": 720, "aliases": []}, "grease": {"label": "Philips grease", "ko": "윤활 그리스", "type": "tool", "fig": null, "x": 900, "y": 640, "aliases": []}, "coffee_spout": {"label": "coffee spout", "ko": "커피 추출구", "type": "part", "fig": "A5", "x": 500, "y": 610, "aliases": ["coffee dispensing spout", "adjustable coffee spout"]}, "hot_water_spout": {"label": "hot water spout", "ko": "온수 추출구", "type": "part", "fig": "A12", "x": 700, "y": 610, "aliases": ["water spout"]}, "drip_tray": {"label": "drip tray", "ko": "물받이", "type": "part", "fig": "A16", "x": 100, "y": 750, "aliases": []}, "grounds_container": {"label": "grounds container", "ko": "찌꺼기 통", "type": "part", "fig": "A13", "x": 260, "y": 750, "aliases": []}, "cup": {"label": "cup", "ko": "컵", "type": "tool", "fig": null, "x": 420, "y": 750, "aliases": []}, "large_container": {"label": "large container 1.5 l", "ko": "큰 용기", "type": "tool", "fig": null, "x": 580, "y": 750, "aliases": []}, "bowl": {"label": "bowl", "ko": "그릇", "type": "tool", "fig": null, "x": 740, "y": 750, "aliases": []}}, "steps": [{"proc": "Machine overview (Fig. A)", "page": 1, "quotes": [{"parts": [["", "A1 "], ["o", "Control panel"]], "boxes": [[0.0425, 0.4668, 0.0761, 0.4853], [0.0975, 0.4668, 0.2232, 0.4853]], "figs": []}, {"parts": [["", "A11 "], ["o", "Water tank"]], "boxes": [[0.5369, 0.4959, 0.5815, 0.5144], [0.5919, 0.4959, 0.6971, 0.5144]], "figs": []}, {"parts": [["", "A7 "], ["o", "Coffee bean hopper"]], "boxes": [[0.0425, 0.6409, 0.0761, 0.6594], [0.0975, 0.6409, 0.2781, 0.6594]], "figs": []}, {"parts": [["", "A8 "], ["o", "Brew group"]], "boxes": [[0.0425, 0.6699, 0.0761, 0.6884], [0.0975, 0.6699, 0.2072, 0.6884]], "figs": []}, {"parts": [["", "A9 "], ["o", "Service door"]], "boxes": [[0.0425, 0.6989, 0.0761, 0.7174], [0.0975, 0.6989, 0.2117, 0.7174]], "figs": []}, {"parts": [["", "A5 "], ["o", "Adjustable coffee spout"]], "boxes": [[0.0425, 0.5829, 0.0761, 0.6014], [0.0975, 0.5829, 0.3097, 0.6014]], "figs": []}, {"parts": [["", "A12 "], ["o", "Hot water spout"]], "boxes": [[0.5369, 0.5249, 0.5815, 0.5434], [0.5919, 0.5249, 0.7401, 0.5434]], "figs": []}, {"parts": [["", "A16 "], ["o", "Drip tray"]], "boxes": [[0.5369, 0.6409, 0.5815, 0.6594], [0.5919, 0.6409, 0.675, 0.6594]], "figs": []}, {"parts": [["", "A13 "], ["o", "Coffee grounds container"]], "boxes": [[0.5369, 0.5539, 0.5815, 0.5724], [0.5919, 0.5539, 0.8193, 0.5724]], "figs": []}], "triples": [], "nodes": ["operator", "machine", "control_panel", "water_tank", "bean_hopper", "brew_group", "service_door", "coffee_spout", "hot_water_spout", "drip_tray", "grounds_container"], "figlabels": ["A1", "A11", "A7", "A8", "A9", "A5", "A12", "A16", "A13"], "rule": "부품 목록(Fig. A)을 먼저 <b>노드 사전</b>으로 만듭니다. 이후 문장에 나오는 명사구는 이 사전에 연결합니다 (예: 'coffee dispensing spout' → A5). <b>operator</b>는 명령문의 생략된 주어, <b>machine</b>은 제품 전체를 뜻하는 암묵 노드입니다.", "state": null}, {"proc": "Control panel (Fig. B)", "page": 2, "quotes": [{"parts": [["", "B1 "], ["o", "On/off button"]], "boxes": [[0.0425, 0.0573, 0.074, 0.0758], [0.0863, 0.0573, 0.218, 0.0758]], "figs": []}, {"parts": [["", "B2 "], ["o", "Drink icons"]], "boxes": [[0.0425, 0.0863, 0.074, 0.1048], [0.0863, 0.0863, 0.199, 0.1048]], "figs": []}, {"parts": [["", "B9 "], ["o", "Start/stop"], ["", " button"]], "boxes": [[0.5426, 0.1153, 0.5741, 0.1338], [0.6177, 0.1153, 0.7135, 0.1338], [0.7295, 0.1153, 0.7981, 0.1338]], "figs": []}, {"parts": [["", "B10 "], ["o", "Calc / Clean icon"]], "boxes": [[0.5426, 0.1443, 0.5851, 0.1628], [0.6177, 0.1443, 0.7685, 0.1628]], "figs": []}, {"parts": [["", "B11 "], ["o", "AquaClean icon"]], "boxes": [[0.5426, 0.1733, 0.5851, 0.1918], [0.6177, 0.1733, 0.7617, 0.1918]], "figs": []}], "triples": [{"s": "on_off_button", "a": "part_of", "o": "control_panel", "kind": "part_of", "attrs": {}}, {"s": "drink_icons", "a": "part_of", "o": "control_panel", "kind": "part_of", "attrs": {}}, {"s": "start_stop", "a": "part_of", "o": "control_panel", "kind": "part_of", "attrs": {}}, {"s": "calc_clean_icon", "a": "part_of", "o": "control_panel", "kind": "part_of", "attrs": {}}, {"s": "aquaclean_icon", "a": "part_of", "o": "control_panel", "kind": "part_of", "attrs": {}}], "nodes": [], "figlabels": ["B1", "B2", "B9", "B10", "B11"], "rule": "Fig. B의 버튼은 <b>interface 노드</b>로 만들고 control panel에 <b>part_of</b> 엣지로 묶습니다. 사용자는 이 노드에 press/tap 행동을 합니다.", "state": null}, {"proc": "Brewing drinks › General steps", "page": 4, "quotes": [{"parts": [["v", "Fill"], ["", " the "], ["o", "water tank"], ["", " with "], ["m", "tap water"], ["", " and "], ["v", "fill"], ["", " the "], ["o", "bean hopper"], ["", " with "], ["m", "beans"], ["", "."]], "boxes": [[0.0628, 0.2813, 0.6674, 0.2998]], "figs": []}], "triples": [{"s": "operator", "a": "fills", "o": "water_tank", "kind": "action", "attrs": {"with": "tap water"}}, {"s": "operator", "a": "fills", "o": "bean_hopper", "kind": "action", "attrs": {"with": "beans"}}], "nodes": [], "figlabels": [], "rule": "명령문: <b>동사 → action 엣지</b>, <b>목적어 → 대상 노드</b>, 생략된 주어 → operator. 'with X'는 노드가 아니라 엣지 속성(material)입니다. 'bean hopper'는 A7 Coffee bean hopper에 연결합니다.", "state": null}, {"proc": "Brewing drinks › General steps", "page": 4, "quotes": [{"parts": [["v", "Press"], ["", " the "], ["o", "on/off button"], ["", " to "], ["r", "switch on the machine"], ["", "."]], "boxes": [[0.0628, 0.3005, 0.4952, 0.319]], "figs": []}, {"parts": [["c", "When all lights in the drink icons light up continuously"], ["", ", the "], ["s", "machine"], ["", " is "], ["r", "ready for use"], ["", "."]], "boxes": [[0.0898, 0.3562, 0.8112, 0.3747]], "figs": []}], "triples": [{"s": "operator", "a": "presses", "o": "on_off_button", "kind": "action", "attrs": {}}, {"s": "on_off_button", "a": "switches_on", "o": "machine", "kind": "system", "attrs": {}}], "nodes": [], "figlabels": [], "rule": "'to + 동사'(목적절)는 버튼이 일으키는 <b>시스템 효과 엣지</b>가 됩니다 (on/off button → machine). 'When … , the machine is ready'는 노드가 아니라 <b>상태(state)</b>로 저장합니다.", "state": "machine: off → heating/rinsing → ready"}, {"proc": "Brewing drinks › General steps", "page": 4, "quotes": [{"parts": [["v", "Place"], ["", " a "], ["o", "cup"], ["", " "], ["t", "under the coffee dispensing spout"], ["", ". "], ["v", "Slide"], ["", " the "], ["o", "coffee dispensing spout"], ["", " up or down to adjust its height to the size of the cup or glass you are using ("], ["f", "Fig. 1"], ["", ")."]], "boxes": [[0.0628, 0.3754, 0.9587, 0.3939], [0.0628, 0.3929, 0.5636, 0.4114]], "figs": [1]}], "triples": [{"s": "operator", "a": "places", "o": "cup", "kind": "action", "attrs": {}}, {"s": "cup", "a": "under", "o": "coffee_spout", "kind": "spatial", "attrs": {}}, {"s": "operator", "a": "slides", "o": "coffee_spout", "kind": "action", "attrs": {"direction": "up/down", "goal": "match cup height"}}], "nodes": ["cup"], "figlabels": [], "rule": "Fig. A에 없는 'cup'은 <b>도구 노드</b>로 새로 추가합니다. 전치사구 <b>'under Y'</b>는 사람의 행동이 아니라 <b>부품–부품 공간 관계 엣지</b>(cup → coffee spout)가 됩니다.", "state": null}, {"proc": "Brewing drinks › Brewing coffee with beans", "page": 4, "quotes": [{"parts": [["", "To brew a coffee, "], ["v", "tap"], ["", " the "], ["o", "drink icon"], ["", " of your choice."]], "boxes": [[0.0628, 0.6704, 0.5025, 0.6889]], "figs": []}, {"parts": [["v", "Press"], ["", " the "], ["o", "start/stop"], ["", " button."]], "boxes": [[0.0628, 0.7278, 0.2366, 0.7463], [0.2526, 0.7278, 0.3257, 0.7463]], "figs": []}, {"parts": [["", "The light in the drink icon flashes while the drink is "], ["r", "being dispensed"], ["", "."]], "boxes": [[0.0898, 0.747, 0.6763, 0.7655]], "figs": []}], "triples": [{"s": "operator", "a": "taps", "o": "drink_icons", "kind": "action", "attrs": {}}, {"s": "operator", "a": "presses", "o": "start_stop", "kind": "action", "attrs": {}}, {"s": "coffee_spout", "a": "dispenses_to", "o": "cup", "kind": "system", "attrs": {"inferred": "cup under coffee spout (previous step)"}}], "nodes": [], "figlabels": [], "rule": "수동태 결과 문장('being dispensed')은 <b>시스템 엣지</b>입니다. 문장에 대상이 없어서 앞 단계의 'cup under coffee spout' 관계로 coffee spout → cup을 <b>추론</b>했습니다 (inferred 속성으로 표시).", "state": null}, {"proc": "Removing the brew group", "page": 8, "quotes": [{"parts": [["v", "Switch off"], ["", " the "], ["o", "machine"], ["", "."]], "boxes": [[0.0628, 0.3729, 0.2729, 0.3914]], "figs": []}], "triples": [{"s": "operator", "a": "switches_off", "o": "machine", "kind": "action", "attrs": {}}], "nodes": [], "figlabels": [], "rule": "절차 첫 단계. 'the machine'은 machine 노드에 연결합니다. 이 상태(off)가 다음 단계의 전제 조건이 됩니다.", "state": null}, {"proc": "Removing the brew group", "page": 8, "quotes": [{"parts": [["v", "Remove"], ["", " the "], ["o", "water tank"], ["", " and "], ["v", "open"], ["", " the "], ["o", "service door"], ["", " ("], ["f", "Fig. 20"], ["", ")."]], "boxes": [[0.0628, 0.392, 0.5738, 0.4105]], "figs": [20]}], "triples": [{"s": "operator", "a": "removes", "o": "water_tank", "kind": "action", "attrs": {}}, {"s": "operator", "a": "opens", "o": "service_door", "kind": "action", "attrs": {}}], "nodes": [], "figlabels": [], "rule": "'and'로 묶인 동사구 2개 → 엣지 2개. 순서(2a → 2b)는 엣지의 step 번호로 보존합니다.", "state": null}, {"proc": "Removing the brew group", "page": 8, "quotes": [{"parts": [["v", "Press"], ["", " the "], ["o", "PUSH handle"], ["", " ("], ["f", "Fig. 21"], ["", ") and "], ["v", "pull"], ["", " at the grip of the "], ["o", "brew group"], ["", " to "], ["r", "remove it from the machine"], ["", " ("], ["f", "Fig. 22"], ["", ")."]], "boxes": [[0.0628, 0.4112, 0.9259, 0.4297], [0.0628, 0.4286, 0.1451, 0.4471]], "figs": [21, 22]}], "triples": [{"s": "operator", "a": "presses", "o": "push_handle", "kind": "action", "attrs": {}}, {"s": "push_handle", "a": "part_of", "o": "brew_group", "kind": "part_of", "attrs": {}}, {"s": "operator", "a": "pulls", "o": "brew_group", "kind": "action", "attrs": {}}, {"s": "brew_group", "a": "removed_from", "o": "machine", "kind": "spatial", "attrs": {}}], "nodes": ["push_handle"], "figlabels": [], "rule": "'PUSH handle'은 Fig. A에 없으므로 brew group의 <b>하위 부품</b>으로 추가합니다 (part_of). 'remove <b>it</b>'의 it = brew group (대명사 해소) → brew group → machine 분리 관계.", "state": null}, {"proc": "Reinserting the brew group", "page": 8, "quotes": [{"parts": [["v", "Check"], ["", " if the "], ["o", "brew group"], ["", " is in the correct position. The arrow on the "], ["o", "yellow cylinder"], ["", " on the side of the brew group has to be "], ["r", "aligned with the black arrow and N"], ["", " ("], ["f", "Fig. 23"], ["", ")."]], "boxes": [[0.0628, 0.5313, 0.925, 0.5498], [0.0628, 0.5488, 0.6361, 0.5673]], "figs": [23]}], "triples": [{"s": "operator", "a": "checks", "o": "yellow_cylinder", "kind": "action", "attrs": {"expected": "arrow aligned with black arrow and N"}}, {"s": "yellow_cylinder", "a": "part_of", "o": "brew_group", "kind": "part_of", "attrs": {}}], "nodes": ["yellow_cylinder"], "figlabels": [], "rule": "확인(check) 행동은 <b>기대 상태</b>를 속성으로 저장합니다. 이 기대 상태가 다음 단계 조건 분기의 기준이 됩니다.", "state": null}, {"proc": "Reinserting the brew group", "page": 8, "quotes": [{"parts": [["c", "If they are not aligned"], ["", ", "], ["v", "push down"], ["", " the "], ["o", "lever"], ["", " until it is in contact with the base of the brew group ("], ["f", "Fig. 24"], ["", ")."]], "boxes": [[0.0898, 0.5679, 0.9545, 0.5864], [0.0898, 0.5854, 0.1318, 0.6039]], "figs": [24]}], "triples": [{"s": "operator", "a": "pushes_down", "o": "lever", "kind": "cond", "attrs": {"condition": "arrows not aligned", "until": "lever touches base"}}, {"s": "lever", "a": "part_of", "o": "brew_group", "kind": "part_of", "attrs": {}}], "nodes": ["lever"], "figlabels": [], "rule": "<b>If 절 → 조건부 엣지</b>(주황 점선). 앞 단계의 기대 상태가 거짓일 때만 실행됩니다. 'until …'은 종료 조건 속성입니다.", "state": null}, {"proc": "Reinserting the brew group", "page": 8, "quotes": [{"parts": [["v", "Slide"], ["", " the "], ["o", "brew group"], ["", " back "], ["t", "into the machine"], ["", " along the "], ["m", "guiding rails"], ["", " on the sides ("], ["f", "Fig. 25"], ["", ") until it "], ["r", "locks into position with a click"], ["", " ("], ["f", "Fig. 26"], ["", "). "], ["n", "Do not press the PUSH button"], ["", "."]], "boxes": [[0.0628, 0.6045, 0.9627, 0.623], [0.0628, 0.622, 0.5801, 0.6405]], "figs": [25, 26]}], "triples": [{"s": "operator", "a": "slides", "o": "brew_group", "kind": "action", "attrs": {}}, {"s": "brew_group", "a": "slides_into", "o": "machine", "kind": "spatial", "attrs": {"along": "guiding rails", "until": "click"}}, {"s": "operator", "a": "must_not_press", "o": "push_handle", "kind": "neg", "attrs": {}}], "nodes": [], "figlabels": [], "rule": "'until … click'은 <b>완료 신호</b>. <b>'Do not' → 금지 엣지</b>(빨간 점선). 'PUSH button'은 앞의 'PUSH handle'과 같은 노드로 병합합니다 (별칭).", "state": null}, {"proc": "Reinserting the brew group", "page": 8, "quotes": [{"parts": [["v", "Close"], ["", " the "], ["o", "service door"], ["", " and "], ["v", "place back"], ["", " the "], ["o", "water tank"], ["", "."]], "boxes": [[0.0628, 0.6411, 0.5234, 0.6597]], "figs": []}], "triples": [{"s": "operator", "a": "closes", "o": "service_door", "kind": "action", "attrs": {}}, {"s": "operator", "a": "places_back", "o": "water_tank", "kind": "action", "attrs": {}}, {"s": "water_tank", "a": "inserted_into", "o": "machine", "kind": "spatial", "attrs": {}}], "nodes": [], "figlabels": [], "rule": "분리 절차의 <b>역행동</b>(open↔close, remove↔place back)이 같은 노드 쌍에 추가됩니다. 그래프에서 되돌리기 쌍이 보입니다.", "state": null}, {"proc": "Cleaning the brew group under the tap", "page": 9, "quotes": [{"parts": [["v", "Remove"], ["", " the "], ["o", "brew group"], ["", " (see "], ["x", "'Removing and inserting the brew group'"], ["", ")."]], "boxes": [[0.0628, 0.827, 0.6828, 0.8455]], "figs": []}], "triples": [{"s": "operator", "a": "removes", "o": "brew_group", "kind": "action", "attrs": {"calls": "procedure 'Removing the brew group'"}}], "nodes": [], "figlabels": [], "rule": "'see …' 상호참조는 <b>하위 절차 호출</b>입니다. 새 노드를 만들지 않고, 앞에서 만든 분리 절차 엣지들을 재사용합니다.", "state": null}, {"proc": "Cleaning the brew group under the tap", "page": 9, "quotes": [{"parts": [["v", "Rinse"], ["", " the "], ["o", "brew group"], ["", " thoroughly with "], ["m", "water"], ["", ". Carefully "], ["v", "clean"], ["", " the "], ["o", "upper filter"], ["", " ("], ["f", "Fig. 30"], ["", ") of the brew group."]], "boxes": [[0.0628, 0.8461, 0.9554, 0.8646]], "figs": [30]}, {"parts": [["", "Let the brew group air-dry before you place it back. "], ["n", "Do not dry the brew group with a cloth"], ["", " to prevent fibers from collecting inside the brew group."]], "boxes": [[0.0628, 0.8653, 0.9378, 0.8838], [0.0628, 0.8828, 0.4492, 0.9013]], "figs": []}], "triples": [{"s": "operator", "a": "rinses", "o": "brew_group", "kind": "action", "attrs": {"with": "water"}}, {"s": "operator", "a": "cleans", "o": "upper_filter", "kind": "action", "attrs": {}}, {"s": "upper_filter", "a": "part_of", "o": "brew_group", "kind": "part_of", "attrs": {}}, {"s": "operator", "a": "must_not_dry_with_cloth", "o": "brew_group", "kind": "neg", "attrs": {"reason": "fibers collect inside"}}], "nodes": ["upper_filter"], "figlabels": [], "rule": "'X of the brew group' → 하위 부품 + part_of. 'Do not dry … with a cloth' → 금지 엣지, 이유(to prevent …)는 속성으로 저장합니다.", "state": null}, {"proc": "Lubricating the brew group", "page": 10, "quotes": [{"parts": [["v", "Lubricate"], ["", " the "], ["o", "brew group"], ["", " "], ["m", "every 2 months"]], "boxes": [[0.0358, 0.3594, 0.4017, 0.3779]], "figs": []}, {"parts": [["v", "Apply"], ["", " a thin layer of "], ["o", "grease"], ["", " "], ["t", "on the piston"], ["", " (grey part) of the brew group ("], ["f", "Fig. 31"], ["", ")."]], "boxes": [[0.0628, 0.3786, 0.7523, 0.3971]], "figs": [31]}, {"parts": [["v", "Apply"], ["", " a thin layer of "], ["o", "grease"], ["", " "], ["t", "around the shaft"], ["", " (yellow part) in the bottom of the brew group ("], ["f", "Fig. 32"], ["", ")."]], "boxes": [[0.0628, 0.3977, 0.9218, 0.4162]], "figs": [32]}, {"parts": [["v", "Apply"], ["", " a thin layer of "], ["o", "grease"], ["", " "], ["t", "to the rails on both sides"], ["", " ("], ["f", "Fig. 33"], ["", ")."]], "boxes": [[0.0628, 0.4169, 0.5934, 0.4354]], "figs": [33]}], "triples": [{"s": "operator", "a": "lubricates", "o": "brew_group", "kind": "action", "attrs": {"period": "every 2 months"}}, {"s": "operator", "a": "applies", "o": "grease", "kind": "action", "attrs": {"amount": "thin layer"}}, {"s": "grease", "a": "applied_to", "o": "piston", "kind": "spatial", "attrs": {}}, {"s": "grease", "a": "applied_to", "o": "shaft", "kind": "spatial", "attrs": {}}, {"s": "grease", "a": "applied_to", "o": "rails", "kind": "spatial", "attrs": {}}, {"s": "piston", "a": "part_of", "o": "brew_group", "kind": "part_of", "attrs": {}}, {"s": "shaft", "a": "part_of", "o": "brew_group", "kind": "part_of", "attrs": {}}, {"s": "rails", "a": "part_of", "o": "brew_group", "kind": "part_of", "attrs": {}}], "nodes": ["grease", "piston", "shaft", "rails"], "figlabels": [], "rule": "소모품 grease가 <b>매개 노드</b>가 됩니다: operator → grease → 부품. 같은 동사 3문장은 대상만 다른 엣지 3개. 'every 2 months'는 절차 주기 속성입니다.", "state": null}, {"proc": "Activating the AquaClean water filter", "page": 11, "quotes": [{"parts": [["v", "Shake"], ["", " the "], ["o", "filter"], ["", " for about "], ["m", "5 seconds"], ["", " ("], ["f", "Fig. 41"], ["", ")."]], "boxes": [[0.0628, 0.7613, 0.4506, 0.7798]], "figs": [41]}], "triples": [{"s": "operator", "a": "shakes", "o": "aquaclean_filter", "kind": "action", "attrs": {"duration": "5 s"}}], "nodes": ["aquaclean_filter"], "figlabels": [], "rule": "'the filter'는 장 제목(AquaClean water filter)의 문맥으로 <b>AquaClean filter 노드</b>에 연결합니다. 시간 표현 → duration 속성.", "state": null}, {"proc": "Activating the AquaClean water filter", "page": 11, "quotes": [{"parts": [["v", "Immerse"], ["", " the "], ["o", "filter"], ["", " upside down "], ["t", "in a jug with cold water"], ["", " and "], ["v", "shake/press"], ["", " it ("], ["f", "Fig. 42"], ["", ")."]], "boxes": [[0.0628, 0.7805, 0.7791, 0.799]], "figs": [42]}], "triples": [{"s": "operator", "a": "immerses", "o": "aquaclean_filter", "kind": "action", "attrs": {"orientation": "upside down"}}, {"s": "aquaclean_filter", "a": "in", "o": "jug", "kind": "spatial", "attrs": {}}, {"s": "operator", "a": "shakes_presses", "o": "aquaclean_filter", "kind": "action", "attrs": {}}], "nodes": ["jug"], "figlabels": [], "rule": "'in a jug' → 도구 노드 jug + 공간 관계. 방향(upside down)은 엣지 속성입니다.", "state": null}, {"proc": "Activating the AquaClean water filter", "page": 11, "quotes": [{"parts": [["v", "Insert"], ["", " the "], ["o", "filter"], ["", " vertically "], ["t", "onto the filter connection in the water tank"], ["", ". "], ["v", "Press"], ["", " it down to the lowest possible point ("], ["f", "Fig. 43"], ["", ")."]], "boxes": [[0.0628, 0.8188, 0.9605, 0.8373], [0.0628, 0.8363, 0.1951, 0.8548]], "figs": [43]}], "triples": [{"s": "operator", "a": "inserts", "o": "aquaclean_filter", "kind": "action", "attrs": {"orientation": "vertical"}}, {"s": "aquaclean_filter", "a": "inserted_into", "o": "water_tank", "kind": "spatial", "attrs": {"at": "filter connection"}}, {"s": "operator", "a": "presses_down", "o": "aquaclean_filter", "kind": "action", "attrs": {"until": "lowest possible point"}}], "nodes": [], "figlabels": [], "rule": "'onto … in the water tank' → filter → water tank <b>조립 관계</b>. 'filter connection'은 위치 속성으로 둡니다.", "state": null}, {"proc": "Activating the AquaClean water filter", "page": 11, "quotes": [{"parts": [["v", "Fill"], ["", " the "], ["o", "water tank"], ["", " with "], ["m", "fresh water"], ["", " and "], ["v", "place"], ["", " it back "], ["t", "into the machine"], ["", "."]], "boxes": [[0.0628, 0.8554, 0.6702, 0.8739]], "figs": []}], "triples": [{"s": "operator", "a": "fills", "o": "water_tank", "kind": "action", "attrs": {"with": "fresh water"}}, {"s": "operator", "a": "places_back", "o": "water_tank", "kind": "action", "attrs": {}}, {"s": "water_tank", "a": "inserted_into", "o": "machine", "kind": "spatial", "attrs": {}}], "nodes": [], "figlabels": [], "rule": "<b>이미 있는 엣지가 다시 나오면</b> 새 엣지를 만들지 않고 근거(evidence)만 추가합니다 → 그래프에서 선이 굵어집니다. 동사 정규화: 'place it back' = places_back.", "state": null}, {"proc": "Activating the AquaClean water filter", "page": 11, "quotes": [{"parts": [["v", "Place"], ["", " a "], ["o", "bowl"], ["", " "], ["t", "under the hot water spout"], ["", "/milk frother."]], "boxes": [[0.0628, 0.8937, 0.5211, 0.9122]], "figs": []}], "triples": [{"s": "operator", "a": "places", "o": "bowl", "kind": "action", "attrs": {}}, {"s": "bowl", "a": "under", "o": "hot_water_spout", "kind": "spatial", "attrs": {}}], "nodes": ["bowl"], "figlabels": [], "rule": "Brewing의 'cup under coffee spout'과 같은 패턴 → 도구 노드 + 공간 관계.", "state": null}, {"proc": "Activating the AquaClean water filter", "page": 11, "quotes": [{"parts": [["v", "Press"], ["", " the "], ["o", "AquaClean icon"], ["", " for "], ["m", "3 seconds"], ["", " ("], ["f", "Fig. 44"], ["", "). "], ["r", "The start light starts to pulse"], ["", "."]], "boxes": [[0.0628, 0.9129, 0.7307, 0.9314]], "figs": [44]}], "triples": [{"s": "operator", "a": "presses", "o": "aquaclean_icon", "kind": "action", "attrs": {"duration": "3 s"}}], "nodes": [], "figlabels": [], "rule": "길게 누르기(3 s)는 짧은 press와 같은 action이지만 duration 속성으로 구분합니다. 결과 표시등은 상태입니다.", "state": "start light: pulsing"}, {"proc": "Activating the AquaClean water filter", "page": 11, "quotes": [{"parts": [["v", "Press"], ["", " the "], ["o", "start/stop"], ["", " button to "], ["r", "start the activation process"], ["", "."]], "boxes": [[0.0628, 0.932, 0.2366, 0.9505], [0.2526, 0.932, 0.5804, 0.9505]], "figs": []}, {"parts": [["", "Hot water will be "], ["r", "dispensed from the hot water spout"], ["", "/milk frother (3 min.)."]], "boxes": [[0.0628, 0.9512, 0.7108, 0.9697]], "figs": []}], "triples": [{"s": "operator", "a": "presses", "o": "start_stop", "kind": "action", "attrs": {}}, {"s": "hot_water_spout", "a": "dispenses_to", "o": "bowl", "kind": "system", "attrs": {"duration": "3 min", "inferred": "bowl under hot water spout"}}], "nodes": [], "figlabels": [], "rule": "start/stop press는 기존 엣지 → 근거 추가. 'dispensed from the hot water spout' → 시스템 엣지, 대상 bowl은 앞 단계에서 추론.", "state": null}, {"proc": "Descaling procedure (30 min.)", "page": 13, "quotes": [{"parts": [["c", "When the Calc / Clean light starts to flash slowly"], ["", ", you need to "], ["v", "descale"], ["", " the "], ["o", "machine"], ["", "."]], "boxes": [[0.0358, 0.0922, 0.7475, 0.1107]], "figs": []}], "triples": [{"s": "operator", "a": "descales", "o": "machine", "kind": "cond", "attrs": {"condition": "Calc/Clean light flashes slowly"}}], "nodes": [], "figlabels": [], "rule": "경고 표시등 문장 → <b>절차 시작 조건(trigger)</b>. 조건부 엣지로 저장합니다.", "state": null}, {"proc": "Descaling procedure (30 min.)", "page": 13, "quotes": [{"parts": [["v", "Remove"], ["", " the "], ["o", "drip tray"], ["", " and the "], ["o", "coffee grounds container"], ["", ", "], ["v", "empty"], ["", " them and "], ["v", "put"], ["", " them back into place."]], "boxes": [[0.0628, 0.1496, 0.9107, 0.1681]], "figs": []}], "triples": [{"s": "operator", "a": "removes", "o": "drip_tray", "kind": "action", "attrs": {}}, {"s": "operator", "a": "removes", "o": "grounds_container", "kind": "action", "attrs": {}}, {"s": "operator", "a": "empties", "o": "drip_tray", "kind": "action", "attrs": {}}, {"s": "operator", "a": "empties", "o": "grounds_container", "kind": "action", "attrs": {}}, {"s": "operator", "a": "puts_back", "o": "drip_tray", "kind": "action", "attrs": {}}, {"s": "operator", "a": "puts_back", "o": "grounds_container", "kind": "action", "attrs": {}}], "nodes": [], "figlabels": [], "rule": "<b>분배 규칙</b>: 목적어 2개 × 동사 3개 → 엣지 6개. 'them'은 앞의 두 부품을 가리킵니다.", "state": null}, {"proc": "Descaling procedure (30 min.)", "page": 13, "quotes": [{"parts": [["v", "Remove"], ["", " the "], ["o", "water tank"], ["", " and "], ["v", "empty"], ["", " it. Then "], ["v", "remove"], ["", " the "], ["o", "AquaClean water filter"], ["", "."]], "boxes": [[0.0628, 0.1688, 0.7376, 0.1873]], "figs": []}], "triples": [{"s": "operator", "a": "removes", "o": "water_tank", "kind": "action", "attrs": {}}, {"s": "operator", "a": "empties", "o": "water_tank", "kind": "action", "attrs": {}}, {"s": "operator", "a": "removes", "o": "aquaclean_filter", "kind": "action", "attrs": {}}], "nodes": [], "figlabels": [], "rule": "AquaClean 절차의 insert에 대한 <b>역행동</b> remove가 같은 노드 쌍에 추가됩니다.", "state": null}, {"proc": "Descaling procedure (30 min.)", "page": 13, "quotes": [{"parts": [["v", "Pour"], ["", " the whole bottle of "], ["o", "Philips descaler"], ["", " "], ["t", "in the water tank"], ["", " and then "], ["v", "fill"], ["", " it with "], ["m", "water"], ["", " up to the "], ["m", "Calc / Clean indication"], ["", " ("], ["f", "Fig. 45"], ["", "). Then "], ["v", "place"], ["", " it back "], ["t", "into the machine"], ["", "."]], "boxes": [[0.0628, 0.1879, 0.9058, 0.2064], [0.0628, 0.2054, 0.5982, 0.2239]], "figs": [45]}], "triples": [{"s": "operator", "a": "pours", "o": "descaler", "kind": "action", "attrs": {}}, {"s": "descaler", "a": "poured_into", "o": "water_tank", "kind": "spatial", "attrs": {}}, {"s": "operator", "a": "fills", "o": "water_tank", "kind": "action", "attrs": {"with": "water", "up_to": "Calc/Clean indication"}}, {"s": "operator", "a": "places_back", "o": "water_tank", "kind": "action", "attrs": {}}, {"s": "water_tank", "a": "inserted_into", "o": "machine", "kind": "spatial", "attrs": {}}], "nodes": ["descaler"], "figlabels": [], "rule": "소모품 descaler → 도구 노드 + 'in the water tank' 공간 관계. fill / place back / inserted_into는 기존 엣지에 근거 추가.", "state": null}, {"proc": "Descaling procedure (30 min.)", "page": 13, "quotes": [{"parts": [["v", "Place"], ["", " a "], ["o", "large container"], ["", " (1.5 l) "], ["t", "under the coffee dispensing spout and the water spout"], ["", "."]], "boxes": [[0.0628, 0.2245, 0.794, 0.243]], "figs": []}], "triples": [{"s": "operator", "a": "places", "o": "large_container", "kind": "action", "attrs": {}}, {"s": "large_container", "a": "under", "o": "coffee_spout", "kind": "spatial", "attrs": {}}, {"s": "large_container", "a": "under", "o": "hot_water_spout", "kind": "spatial", "attrs": {}}], "nodes": ["large_container"], "figlabels": [], "rule": "'under A and B' → 공간 관계 2개. 'water spout'은 A12 hot water spout의 별칭으로 연결합니다.", "state": null}, {"proc": "Descaling procedure (30 min.)", "page": 13, "quotes": [{"parts": [["v", "Press"], ["", " the "], ["o", "Calc / Clean icon"], ["", " for "], ["m", "3 sec."], ["", " and then "], ["v", "press"], ["", " the "], ["o", "start/stop"], ["", " button."]], "boxes": [[0.0628, 0.2437, 0.6249, 0.2622], [0.6409, 0.2437, 0.7139, 0.2622]], "figs": []}], "triples": [{"s": "operator", "a": "presses", "o": "calc_clean_icon", "kind": "action", "attrs": {"duration": "3 s"}}, {"s": "operator", "a": "presses", "o": "start_stop", "kind": "action", "attrs": {}}], "nodes": [], "figlabels": [], "rule": "'and then' → 순서가 있는 엣지 2개. start/stop press는 세 번째 절차에서 다시 나와 근거가 3개가 됩니다.", "state": null}], "pages": {"1": {"img": "evidence/en_p01.png", "raw": 4, "ratio": 1.4189}, "2": {"img": "evidence/en_p02.png", "raw": 5, "ratio": 1.4189}, "4": {"img": "evidence/en_p04.png", "raw": 7, "ratio": 1.4189}, "8": {"img": "evidence/en_p08.png", "raw": 11, "ratio": 1.4189}, "9": {"img": "evidence/en_p09.png", "raw": 12, "ratio": 1.4189}, "10": {"img": "evidence/en_p10.png", "raw": 13, "ratio": 1.4189}, "11": {"img": "evidence/en_p11.png", "raw": 14, "ratio": 1.4189}, "13": {"img": "evidence/en_p13.png", "raw": 16, "ratio": 1.4189}}, "figlabels": {"A2": [0.2847, 0.0835], "A1": [0.2349, 0.0835], "A3": [0.3626, 0.0835], "A4": [0.4323, 0.0835], "A13": [0.3496, 0.5551], "A7": [0.7988, 0.169], "A6": [0.6847, 0.169], "A8": [0.8823, 0.5373], "A11": [0.4614, 0.7584], "A12": [0.4614, 0.5284], "A9": [0.9246, 0.5629], "A10": [0.8823, 0.5893], "A5": [0.1936, 0.3207], "A16": [0.4056, 0.7584], "A14": [0.1928, 0.5772], "B1": [0.0752, 0.2106], "B2": [0.3444, 0.2106], "B3": [0.6088, 0.2106], "B4": [0.6758, 0.2106], "B5": [0.7423, 0.2106], "B10": [0.7242, 0.8242], "B11": [0.6234, 0.8242], "B7": [0.8634, 0.2106], "B6": [0.8113, 0.2106], "B8": [0.9003, 0.1373], "B9": [0.932, 0.2106], "A17": [0.246, 0.8509], "A15": [0.1928, 0.6291], "A18": [0.7982, 0.8509], "A19": [0.8822, 0.8509]}, "source": "https://dam.versuni.com/m/555c5d415fb155dc/original/User-Manual-Philips-Series-1200-Fully-automatic-espresso-machines-EP1220-EP1224.pdf"};
+const S=D.steps, N=D.nodes;
+document.getElementById('src').href=D.source;
+const KCOL={action:'#2864d7',spatial:'#16a36b',part_of:'#98a2b3',system:'#7a4fd6',cond:'#d97706',neg:'#d92d20'};
+const KDASH={action:'',spatial:'7 5',part_of:'2 4',system:'',cond:'7 5',neg:'5 4'};
+const NSTYLE={actor:['#fff2e6','#e5a86b'],machine:['#eef2f6','#475467'],part:['#eaf1ff','#7ea2e6'],subpart:['#f5f9ff','#a9c0ec'],interface:['#f3efff','#9a7fe0'],tool:['#e8f7ef','#5fbf8f']};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const act=a=>a.replace(/_/g,' ');
+
+// ---------- precompute: node first-appearance, edge groups (s,o,kind) with evidence
+const nodeFirst={}, groups={}, gorder=[];
+S.forEach((st,i)=>{
+  st.nodes.forEach(n=>{if(!(n in nodeFirst))nodeFirst[n]=i});
+  st.triples.forEach((t,j)=>{
+    [t.s,t.o].forEach(n=>{if(!(n in nodeFirst))nodeFirst[n]=i});
+    const k=t.s+'>'+t.o+'>'+t.kind;
+    if(!groups[k]){groups[k]={key:k,s:t.s,o:t.o,kind:t.kind,ev:[]};gorder.push(k)}
+    groups[k].ev.push({step:i,j,a:t.a,attrs:t.attrs});
+    t.gkey=k;
+    t.isNewEdge=!S.slice(0,i).some(p=>p.triples.some(q=>q.s===t.s&&q.o===t.o&&q.a===t.a))&&!st.triples.slice(0,j).some(q=>q.s===t.s&&q.o===t.o&&q.a===t.a);
+  });
+});
+// parallel offsets for groups sharing the same node pair
+const pairCount={};
+gorder.forEach(k=>{const g=groups[k];const p=[g.s,g.o].sort().join('|');g.idx=(pairCount[p]=(pairCount[p]||0)+1)-1});
+
+// ---------- build SVG
+const svg=document.getElementById('g'), NS='http://www.w3.org/2000/svg';
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const a in attrs)e.setAttribute(a,attrs[a]);(parent||svg).appendChild(e);return e};
+const defs=mk('defs',{});
+Object.entries(KCOL).concat([['hot','#e11d48']]).forEach(([k,c])=>{const m=mk('marker',{id:'ar-'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse',markerUnits:'userSpaceOnUse'},defs);mk('path',{d:'M0 0L10 5L0 10z',fill:c},m)});
+const sz=n=>n==='operator'?[140,58]:[150,50];
+function clip(n,tx,ty){const c=N[n],[w,h]=sz(n),dx=tx-c.x,dy=ty-c.y;if(!dx&&!dy)return[c.x,c.y];const s=Math.min(Math.abs((w/2+3)/(dx||1e-9)),Math.abs((h/2+3)/(dy||1e-9)));return[c.x+dx*s,c.y+dy*s]}
+const gE=mk('g',{}),gL=mk('g',{}),gN=mk('g',{});
+gorder.forEach(k=>{
+  const g=groups[k],A=N[g.s],B=N[g.o];
+  const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1;
+  let off=g.idx?(g.idx%2?1:-1)*Math.ceil(g.idx/2)*34:0;
+  if(g.s>g.o)off=-off;
+  const cx=mx-dy/L*off,cy=my+dx/L*off;
+  const p0=clip(g.s,cx,cy),p1=clip(g.o,cx,cy);
+  const d=`M${p0[0]},${p0[1]} Q${cx},${cy} ${p1[0]},${p1[1]}`;
+  g.path=mk('path',{d,class:'edge hidden',stroke:KCOL[g.kind],'stroke-dasharray':KDASH[g.kind],'marker-end':`url(#ar-${g.kind})`},gE);
+  g.hit=mk('path',{d,class:'ehit'},gE);
+  g.hit.addEventListener('click',()=>showEdge(k));
+  g.lx=.25*p0[0]+.5*cx+.25*p1[0]; g.ly=.25*p0[1]+.5*cy+.25*p1[1];
+  g.lab=mk('g',{class:'elab hidden'},gL);
+  g.labR=mk('rect',{rx:4,height:21},g.lab); g.labT=mk('text',{},g.lab);
+  g.lab.addEventListener('click',()=>showEdge(k)); g.lab.style.cursor='pointer';
+  const tt=mk('title',{},g.hit);g.tt=tt;
+});
+Object.entries(N).forEach(([id,n])=>{
+  const [w,h]=sz(id),[f,s]=NSTYLE[n.type];
+  const e=mk('g',{class:'node hidden','data-id':id},gN);
+  mk('rect',{x:n.x-w/2,y:n.y-h/2,width:w,height:h,rx:9,fill:f,stroke:s,'stroke-dasharray':n.type==='subpart'?'5 3':''},e);
+  const t=mk('text',{x:n.x,y:n.y-4,'text-anchor':'middle'},e);
+  mk('tspan',{class:'t1'},t).textContent=n.label;
+  const t2=mk('tspan',{class:'t2',x:n.x,dy:17},t);t2.textContent=n.ko;
+  if(n.fig){mk('text',{x:n.x+w/2-4,y:n.y-h/2+11,'text-anchor':'end',class:'fg'},e).textContent=n.fig}
+  e.addEventListener('click',()=>showNode(id));
+  n.el=e;
+});
+
+// ---------- procedure chips
+const procs=[];S.forEach((s,i)=>{if(!procs.length||procs[procs.length-1].name!==s.proc)procs.push({name:s.proc,start:i})});
+const procBox=document.getElementById('procs');
+procs.forEach(p=>{const b=document.createElement('button');b.textContent=p.name;b.onclick=()=>go(p.start);p.btn=b;procBox.appendChild(b)});
+
+// ---------- render
+let cur=0;
+const slider=document.getElementById('slider');slider.max=S.length-1;
+function renderQuote(q,qi){
+  return `<div class="quote q${qi%4}">`+q.parts.map(([r,t])=>r?`<span class="r r-${r}">${esc(t)}</span>`:esc(t)).join('')+`</div>`;
+}
+function go(i){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  const st=S[cur],pm=D.pages[st.page];
+  slider.value=cur;
+  document.getElementById('counter').textContent=`${cur+1} / ${S.length}`;
+  procs.forEach(p=>p.btn.classList.toggle('on',p.name===st.proc));
+  document.getElementById('proc').textContent=st.proc;
+  document.getElementById('where').textContent=`영어판 p.${st.page} · 원본 PDF p.${pm.raw}`;
+  document.getElementById('pageinfo').textContent=`영어판 ${st.page}쪽 (원본 PDF ${pm.raw}쪽 / 인쇄 쪽번호 ${pm.raw})`;
+  // page + highlights
+  const img=document.getElementById('pageimg'),sheet=document.getElementById('sheet');
+  if(img.getAttribute('src')!==pm.img)img.src=pm.img;
+  sheet.querySelectorAll('.hl').forEach(e=>e.remove());
+  let firstTop=null;
+  st.quotes.forEach((q,qi)=>q.boxes.forEach(b=>{
+    const e=document.createElement('div');e.className='hl q'+(qi%4);
+    Object.assign(e.style,{left:b[0]*100+'%',top:b[1]*100+'%',width:(b[2]-b[0])*100+'%',height:(b[3]-b[1])*100+'%'});
+    sheet.appendChild(e); if(firstTop===null||b[1]<firstTop)firstTop=b[1];
+  }));
+  const scroll=()=>{const v=document.getElementById('viewer');v.scrollTo({top:Math.max(0,firstTop*sheet.offsetHeight+10-v.clientHeight*.3),behavior:'smooth'})};
+  img.complete?scroll():img.onload=scroll;
+  // figures
+  const fs=document.getElementById('figstrip');fs.innerHTML='';
+  if(st.figlabels.length){
+    const w=document.createElement('div');w.className='fig';const L=st.figlabels[0][0];
+    w.innerHTML=`<div class="figab ${L}"><img src="evidence/fig_${L}.png" alt="Fig ${L}">`+st.figlabels.map(l=>{const p=D.figlabels[l];return p?`<span class="mk" style="left:${p[0]*100}%;top:${p[1]*100}%" title="${l}"></span>`:''}).join('')+`</div><div style="line-height:1.4;margin-top:3px">Fig. ${L} — 빨간 원 = 이 단계에서 노드가 된 번호</div>`;
+    fs.appendChild(w);
+  }
+  st.quotes.forEach(q=>q.figs.forEach(n=>{const w=document.createElement('div');w.className='fig';w.innerHTML=`<img src="evidence/fig_${String(n).padStart(2,'0')}.png" alt="Fig ${n}">Fig. ${n}`;fs.appendChild(w)}));
+  if(!fs.children.length)fs.innerHTML='<span style="font-size:12px;color:#98a2b3">이 문장에는 그림 참조가 없습니다.</span>';
+  // extraction
+  const qb=document.getElementById('quotes');qb.className=st.quotes.every(q=>q.parts.map(p=>p[1]).join('').length<45)?'quotes-inline':'';qb.innerHTML=st.quotes.map(renderQuote).join('');
+  document.getElementById('rule').innerHTML='<b>규칙</b> · '+st.rule;
+  document.getElementById('state').textContent=st.state?'상태 변화: '+st.state:'';
+  const newNodes=Object.keys(nodeFirst).filter(n=>nodeFirst[n]===cur);
+  let html='';
+  if(newNodes.length)html+=`<div style="font-size:13px;margin-top:6px"><span class="new">새 노드</span> `+newNodes.map(n=>`<span class="nd">${esc(N[n].label)}</span>${N[n].fig?` <span class="attrs">(${N[n].fig})</span>`:''}`).join(', ')+'</div>';
+  if(st.triples.length){
+    html+='<table><tr><th>#</th><th>주어</th><th>행동 (엣지)</th><th>대상</th><th>종류</th><th>속성</th><th></th></tr>';
+    st.triples.forEach((t,j)=>{
+      const g=groups[t.gkey],n=g.ev.filter(e=>e.step<=cur&&e.a===t.a).length;
+      const at=Object.entries(t.attrs).map(([k,v])=>`${k}: ${esc(v)}`).join('<br>');
+      html+=`<tr class="tri" data-g="${t.gkey}"><td>${j+1}</td><td class="nd">${esc(N[t.s].label)}</td><td class="act">${esc(act(t.a))}</td><td class="nd">${esc(N[t.o].label)}</td><td><span class="kind k-${t.kind}">${t.kind.replace('_',' ')}</span></td><td class="attrs">${at}</td><td>${t.isNewEdge?'<span class="new">새 엣지</span>':`<span class="reinf">근거 +1 (총 ${n})</span>`}</td></tr>`;
+    });
+    html+='</table>';
+  }
+  const tri=document.getElementById('tri');tri.innerHTML=html;
+  tri.querySelectorAll('tr.tri').forEach(r=>{
+    const g=groups[r.dataset.g];
+    r.onmouseenter=()=>{g.path.classList.add('hot');g.path.setAttribute('marker-end','url(#ar-hot)')};
+    r.onmouseleave=()=>{g.path.classList.remove('hot');g.path.setAttribute('marker-end',`url(#ar-${g.kind})`)};
+    r.onclick=()=>showEdge(r.dataset.g);
+  });
+  drawGraph();
+}
+function drawGraph(){
+  const all=document.getElementById('showall').checked, alllab=document.getElementById('alllab').checked;
+  const lim=all?S.length-1:cur, st=S[cur];
+  const touched=new Set();st.nodes.forEach(n=>touched.add(n));st.triples.forEach(t=>{touched.add(t.s);touched.add(t.o)});
+  let nN=0,nE=0;
+  Object.entries(N).forEach(([id,n])=>{
+    const vis=id in nodeFirst&&nodeFirst[id]<=lim;
+    n.el.setAttribute('class','node'+(vis?'':' hidden')+(vis&&!touched.has(id)?' past':'')+(touched.has(id)?' active':'')+(nodeFirst[id]===cur?' isnew':'')+(selNode===id?' sel':''));
+    if(vis)nN++;
+  });
+  gorder.forEach(k=>{
+    const g=groups[k],ev=g.ev.filter(e=>e.step<=lim),curEv=g.ev.filter(e=>e.step===cur);
+    const vis=ev.length>0,isCur=curEv.length>0;
+    g.path.setAttribute('class','edge'+(vis?'':' hidden')+(vis&&!isCur?' past':'')+(isCur?' cur':''));
+    g.hit.style.display=vis?'':'none';
+    g.path.setAttribute('stroke-width',Math.min(7,(g.kind==='part_of'?1.2:1.8)+.9*(ev.length-1)+(isCur?1:0)));
+    const acts=[...new Set((isCur&&!alllab?curEv:ev).map(e=>e.a))];
+    g.tt.textContent=[...new Set(ev.map(e=>e.a))].map(a=>`${act(a)} ×${ev.filter(e=>e.a===a).length}`).join(', ');
+    const showLab=vis&&(isCur||(alllab&&g.kind!=='part_of'));
+    g.lab.setAttribute('class','elab'+(showLab?'':' hidden'));
+    if(showLab){
+      g.labT.textContent=acts.map(act).join(' · ');
+      g.labT.setAttribute('fill',KCOL[g.kind]);
+      const w=g.labT.textContent.length*7.8+12;
+      g.labR.setAttribute('x',g.lx-w/2);g.labR.setAttribute('y',g.ly-10.5);g.labR.setAttribute('width',w);
+      g.labR.setAttribute('stroke',isCur?KCOL[g.kind]:'#d0d5dd');
+      g.labT.setAttribute('x',g.lx);g.labT.setAttribute('y',g.ly+5);g.labT.setAttribute('text-anchor','middle');
+    }
+    if(vis)nE+=new Set(ev.map(e=>e.a)).size;
+  });
+  document.getElementById('gstat').textContent=`노드 ${nN}개 · 엣지 ${nE}개 (단계 1–${lim+1})`;
+  // JSON
+  const nodes=Object.keys(N).filter(id=>id in nodeFirst&&nodeFirst[id]<=lim).map(id=>({id,label:N[id].label,type:N[id].type,fig:N[id].fig||undefined,aliases:N[id].aliases.length?N[id].aliases:undefined}));
+  const edges=[];gorder.forEach(k=>{const g=groups[k];const by={};g.ev.filter(e=>e.step<=lim).forEach(e=>{(by[e.a]=by[e.a]||[]).push(e)});
+    Object.entries(by).forEach(([a,es])=>edges.push({from:g.s,action:a,to:g.o,kind:g.kind,attrs:Object.assign({},...es.map(e=>e.attrs)),evidence:es.map(e=>({step:e.step+1,page_en:S[e.step].page,page_pdf:D.pages[S[e.step].page].raw,quote:S[e.step].quotes.map(q=>q.parts.map(p=>p[1]).join('')).join(' ')}))}))});
+  document.getElementById('json').textContent=JSON.stringify({nodes,edges},null,1);
+}
+let selNode=null;
+const jump=i=>`<button class="jump" onclick="go(${i})">단계 ${i+1}</button>`;
+function showNode(id){
+  selNode=id;const n=N[id];
+  const rows=[];gorder.forEach(k=>{const g=groups[k];if(g.s!==id&&g.o!==id)return;
+    const by={};g.ev.forEach(e=>{(by[e.a]=by[e.a]||[]).push(e.step)});
+    Object.entries(by).forEach(([a,ss])=>rows.push(`<div>${esc(N[g.s].label)} —<span class="act">${esc(act(a))}</span>→ ${esc(N[g.o].label)} <span class="kind k-${g.kind}">${g.kind.replace('_',' ')}</span> · 근거 ${[...new Set(ss)].map(jump).join(', ')}</div>`))});
+  document.getElementById('info').innerHTML=`<b>${esc(n.label)}</b> (${esc(n.ko)}) · type: ${n.type}${n.fig?` · 매뉴얼 그림 번호 <b>${n.fig}</b>`:''}${n.aliases.length?` · 별칭: ${n.aliases.map(esc).join(', ')}`:''} · 처음 등장 ${jump(nodeFirst[id])}<div style="margin-top:6px">${rows.join('')||'연결된 엣지 없음'}</div>`;
+  drawGraph();
+}
+function showEdge(k){
+  const g=groups[k];selNode=null;
+  document.getElementById('info').innerHTML=`<b>${esc(N[g.s].label)} → ${esc(N[g.o].label)}</b> <span class="kind k-${g.kind}">${g.kind.replace('_',' ')}</span>`+
+    g.ev.map(e=>`<div style="margin-top:5px">${jump(e.step)} · <span class="act">${esc(act(e.a))}</span> · <i>${esc(S[e.step].proc)}</i> — “${esc(S[e.step].quotes.map(q=>q.parts.map(p=>p[1]).join('')).join(' '))}”${Object.keys(e.attrs).length?` <span class="attrs">[${Object.entries(e.attrs).map(([a,v])=>a+': '+esc(v)).join(', ')}]</span>`:''}</div>`).join('');
+  drawGraph();
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('first').onclick=()=>go(0);
+slider.oninput=()=>go(+slider.value);
+document.getElementById('showall').onchange=drawGraph;
+document.getElementById('alllab').onchange=drawGraph;
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range'&&e.target.type!=='checkbox')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){go(cur+1);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(cur-1);e.preventDefault()}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1)});
+const h=+(location.hash.match(/step=(\d+)/)||[])[1];go(h?h-1:0);
+</script>
+</body>
+</html>
