@@ -55,3 +55,9 @@
 - 3D 뷰어: https://taejunson.github.io/assembly-sg-offline-9ab24b3690/coffee-machine/anchor3d.html
 - 데이터 구조: https://taejunson.github.io/assembly-sg-offline-9ab24b3690/coffee-machine/ar-scene.html
 - 근거 단계별 보기: https://taejunson.github.io/assembly-sg-offline-9ab24b3690/coffee-machine/evidence.html
+
+## 추가: 제품 사진 단계 (A2b, 2026-12-11)
+
+- `tools/photo_stage.py` (.venv): 공식 제품 사진(EP1220/04) → 흰 배경 윤곽 → 정면 mm 좌표(몸통 폭 246 mm), RapidOCR로 버튼 글자·PHILIPS 로고, 조작부 확대 → 정면 닮음 변환(잔차 0.17 px). 그림 기반 앵커와 10–17 mm 차이.
+- `tools/recon_triposr.py` + `tools/align_recon.py` (.venv3d = sam2 conda env의 torch를 빌린 venv, TripoSR는 `third_party/TripoSR`, torchmcubes → PyMCubes로 교체): 대각선 사진 1장 → 메시 (RTX 5090 추론 1.7 s), z-위 규칙 + 컵 위치로 방향, 사양표 크기로 축별 스케일, 정면 윤곽 IoU 0.957. 앵커를 복원 표면에 광선 투사로 붙이면 조작부 버튼이 상자 앞면보다 5–7 cm 안쪽.
+- 웹: `web_offline/coffee-machine/photo.html` (사진 원본 미게시, 마스크·좌표·색 없는 메시만).
