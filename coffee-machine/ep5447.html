@@ -19,7 +19,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th{back
 </head><body><main>
 <h1>필립스 EP5447 (5400 시리즈 LatteGo) — 같은 시스템으로 새 제품 돌리기</h1>
 <p class="lead">1200 시리즈용으로 만든 파이프라인을 EP5447에 그대로 적용했습니다. 입력은 <b>공식 통합 매뉴얼(EU9, 4300/5400)</b>과 <b>공식 제품 정면 사진 1장</b>입니다. 사진 원본은 게시하지 않습니다.
-<br><span class="small"><a href="system.html">시스템 개요</a> · <a href="photo.html">1200 사진 단계</a> · <a href="anchor3d.html">1200 3D 뷰어</a> · 코드 <code>tools/ep5447_*.py</code></span></p>
+<br><span class="small"><a href="system.html">시스템 개요</a> · <a href="architecture.html"><b>통합 설계 · 평가</b></a> · <a href="photo.html">1200 사진 단계</a> · <a href="anchor3d.html">1200 3D 뷰어</a> · 코드 <code>tools/ep5447_*.py</code></span></p>
 
 <h2>1. 일반화: 무엇이 자동이었나</h2>
 <table><tr><th>단계</th><th>EP5447에서 일어난 일</th><th>사람 손</th></tr><tr><td><b>① 제품 식별 · 매뉴얼</b></td><td>EU9 4300/5400 통합 매뉴얼(598쪽)에서 EP5447 확인, 영어 4–22쪽 자동 분리</td><td>자동</td></tr><tr><td><b>② 절차 추출</b></td><td>절차 25 · 단계 111 · 트리플 181 · 그림 목록 사전 23 — <b>코드 변경 없음</b> (입력 경로만)</td><td>자동</td></tr><tr><td><b>③ 그림 카메라</b></td><td>Fig. A가 1200 매뉴얼과 같은 그림 → 이동량 [-0.0, 10.11] pt 자동 추정, 기존 카메라 재사용 (본체 라벨 최대 잔차 11.4 pt)</td><td>자동 (새 클릭 0)</td></tr><tr><td><b>④ 조작부 버튼</b></td><td>정면 사진에서 원형 버튼 2개(전원·시작) 검출 → 매뉴얼 Fig. C 배치를 사진에 맞춤 → 버튼 11개 mm 좌표. 검증: 'OK' 글자 예측 오차 <b>2.9 mm</b></td><td>자동</td></tr><tr><td><b>⑤ 3D 형상</b></td><td>정면 사진 1장 TripoSR은 깊이 실패 (폭/깊이 1.28, 사양 0.57) → <b>같은 몸체</b>인 1200 대각선 복원 메시를 EP5447 크기로 사용</td><td>자동 + 판단</td></tr><tr><td><b>⑥ 표면 붙이기</b></td><td>조작부 버튼이 상자 앞면보다 54–64 mm 안쪽 (1200과 같은 경향)</td><td>자동</td></tr><tr><td><b>⑦ 절차 ↔ 3D 연결</b></td><td>그림 번호·이름으로 부품 연결, 터치 메뉴 항목(tap/select)은 디스플레이 앵커로 — 새 규칙 1개</td><td>자동</td></tr></table>

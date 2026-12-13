@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>절차형 제품 매뉴얼 → 닫힌 루프 AR: 시스템 설계 · 오픈소스 · 논문/프로덕트 평가</title>
+<style>
+:root{
+  --ink:#172033;
+  --ink2:#344054;
+  --muted:#667085;
+  --line:#e4e8f0;
+  --bg:#f7f9fc;
+  --card:#ffffff;
+  --blue:#2864d7;
+  --blue-bg:#eaf1ff;
+  --blue-bd:#c2d6ff;
+  --green:#16794b;
+  --green-bg:#e8f7ef;
+  --green-bd:#a6e3c3;
+  --orange:#b85d12;
+  --orange-bg:#fff3e6;
+  --orange-bd:#f6cca0;
+  --red:#b42318;
+  --red-bg:#fef3f2;
+  --red-bd:#fecdca;
+  --purple:#6941c6;
+  --purple-bg:#f4f3ff;
+  --purple-bd:#d9d6fe;
+  --navy:#131d30;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Pretendard","Segoe UI","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:26px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-weight:800;font-size:17px;line-height:1.3;color:var(--ink)}
+.bsub{font-size:12px;color:var(--muted);margin-top:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.nav-group{margin-top:16px}
+.nav-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 10px 6px}
+.nav a{display:block;color:#475467;font-size:13.5px;padding:6px 10px;border-radius:7px;margin:1px 0;text-decoration:none}
+.nav a:hover{background:var(--blue-bg);color:var(--blue)}
+.nav a.active{background:var(--blue-bg);color:var(--blue);font-weight:700}
+.nav a.ext{font-size:12.5px;color:#667085}
+main{padding:38px 50px 96px;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-bd);border-radius:999px;padding:3px 11px;margin-bottom:10px}
+h1{font-size:30px;line-height:1.28;margin:0 0 10px;letter-spacing:-.5px}
+.lead{font-size:16px;color:var(--ink2);max-width:960px;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:12.8px;color:var(--muted);margin-bottom:26px}
+.meta b{color:var(--ink)}
+h2{font-size:21px;margin:46px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink);letter-spacing:-.3px}
+h3{font-size:16.5px;margin:26px 0 10px;color:var(--ink)}
+p{margin:10px 0}
+ul,ol{margin:8px 0;padding-left:20px}
+li{margin:4px 0}
+code{background:#eef2f9;border:1px solid #dde4f0;border-radius:4px;padding:1px 5px;font:12.5px "Cascadia Mono",Consolas,monospace;color:#1e3a6d}
+pre{background:var(--navy);color:#dce8ff;border-radius:10px;padding:16px 18px;overflow:auto;font:12.5px/1.6 "Cascadia Mono",Consolas,monospace;margin:12px 0}
+pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit}
+
+/* Callouts */
+.callout{padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0;border-left:4px solid var(--blue);background:#eef4ff}
+.callout.green{border-left-color:var(--green);background:var(--green-bg)}
+.callout.orange{border-left-color:var(--orange);background:var(--orange-bg)}
+.callout.red{border-left-color:var(--red);background:var(--red-bg)}
+.callout b{color:var(--ink)}
+
+/* Cards & Grids */
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3,.card h4{margin:0 0 6px;font-size:15px}
+.card.accent-blue{border-top:3px solid var(--blue)}
+.card.accent-green{border-top:3px solid var(--green)}
+.card.accent-orange{border-top:3px solid var(--orange)}
+.card.accent-purple{border-top:3px solid var(--purple)}
+.card.accent-navy{border-top:3px solid var(--ink)}
+.verdict-badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;margin-bottom:8px}
+.v-blue{background:var(--blue-bg);color:var(--blue)}
+.v-green{background:var(--green-bg);color:var(--green)}
+.v-orange{background:var(--orange-bg);color:var(--orange)}
+.v-red{background:var(--red-bg);color:var(--red)}
+.v-purple{background:var(--purple-bg);color:var(--purple)}
+
+/* Tags & Status badges */
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;vertical-align:1px;white-space:nowrap}
+.b-ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)}
+.b-cand{background:var(--orange-bg);color:var(--orange);border:1px solid var(--orange-bd)}
+.b-new{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-bd)}
+.b-warn{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+.b-info{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bd)}
+
+/* Tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13.3px}
+th{background:var(--ink);color:#fff;text-align:left;padding:9px 11px;font-weight:700;white-space:nowrap}
+th code{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+td{border-top:1px solid var(--line);padding:9px 11px;vertical-align:top;line-height:1.58}
+td.nowrap{white-space:nowrap}
+tbody tr:nth-child(even){background:#fafbfe}
+.mono-key{font:700 12.5px "Cascadia Mono",Consolas,monospace;color:var(--blue)}
+
+/* Interactive Tabs for 5-block schema */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
+.tabs button{border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#475467;padding:7px 14px;font:700 13px inherit;cursor:pointer;transition:.15s}
+.tabs button:hover{border-color:var(--blue);color:var(--blue)}
+.tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.tab-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.tab-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.tab-head h3{margin:0;font-size:17px}
+.small{font-size:12.5px;color:var(--muted)}
+
+/* SVG Diagram Container */
+.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:14px 0}
+.fig svg{display:block;width:100%;min-width:980px;height:auto}
+svg .lane-title{font:800 13.5px "Segoe UI","Malgun Gothic",sans-serif;fill:#344054}
+svg .box-t{font:700 12px "Segoe UI","Malgun Gothic",sans-serif;fill:#172033}
+svg .box-s{font:10.5px "Segoe UI","Malgun Gothic",sans-serif;fill:#667085}
+svg .box-w{font:700 12px "Segoe UI","Malgun Gothic",sans-serif;fill:#ffffff}
+svg .box-ws{font:10.5px "Segoe UI","Malgun Gothic",sans-serif;fill:#cbd5e1}
+svg .pill-t{font:800 10.5px "Cascadia Mono",Consolas,sans-serif;fill:#ffffff}
+svg .tag-t{font:800 10px "Segoe UI",sans-serif}
+
+/* Roadmap columns */
+.phase{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.phase-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.phase-head b{font-size:16px}
+.phase ul{margin:0;padding-left:18px}
+.phase li{margin:6px 0}
+
+/* Footer */
+.footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+@media(max-width:1080px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px}
+  .nav{display:flex;flex-wrap:wrap;gap:4px}
+  .nav-group{margin-top:10px}
+  main{padding:26px 20px 70px}
+  .grid-5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-4,.grid-3{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand">Procedural Manual → AR</div>
+  <div class="bsub">시스템 아키텍처 · 5블록 스키마 · 논문/프로덕트 평가</div>
+  <div class="nav">
+    <div class="nav-group">
+      <div class="nav-label">이 문서</div>
+      <a href="#direction">0. 도메인 확정 및 개요</a>
+      <a href="#io-schema">1. 입출력 정의 · 5블록 스키마</a>
+      <a href="#architecture">2. 통합 아키텍처 · 오픈소스 스택</a>
+      <a href="#evaluation">3. 논문화 · 제안서 · 프로덕트 평가</a>
+      <a href="#refinements">4. 구조 보완 · 2단계 로드맵</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">관련 페이지</div>
+      <a class="ext" href="index.html">↗ 절차 지식 그래프 (1200)</a>
+      <a class="ext" href="system.html">↗ 기존 시스템 개요</a>
+      <a class="ext" href="ar-scene.html">↗ AR 장면 데이터 층위</a>
+      <a class="ext" href="anchor3d.html">↗ 3D 앵커 + QA 뷰어</a>
+      <a class="ext" href="photo.html">↗ 사진 · TripoSR 3D 단계</a>
+      <a class="ext" href="ep5447.html">↗ EP5447 (0-Click 전이)</a>
+      <a class="ext" href="evidence.html">↗ 원문 근거 단계별 보기</a>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <span class="eyebrow">2026-12-13 설계 정리 · 창의자율과제 (From Product Manuals to AR)</span>
+  <h1>절차형 제품 매뉴얼 → 닫힌 루프 AR 시스템 설계 및 평가</h1>
+  <p class="lead">
+    사용자가 선택한 제품으로부터 <b>공식 매뉴얼 PDF</b>와 <b>웹 제품 이미지</b>를 입력받아,
+    <b>절차 지식 · 공간 정합 · 기계 신호 · 사용자 신호 · 실행 전이</b>의 5개 구조화 블록을 생성하고,
+    Quest 3 + PC 추론 서버에서 닫힌 루프(Closed-loop) AR 가이던스를 실행하는 통합 아키텍처와 학술·제품화 평가를 정리한 문서입니다.
+  </p>
+
+  <div class="meta">
+    <span><b>확정 도메인:</b> 커피머신류 절차형 제품 매뉴얼 (IKEA 무텍스트 조립 트랙 제외)</span>
+    <span><b>근거 문서:</b> 2026 창의자율과제 제안서 · 1주차 도구 실측(Qwen3-VL / Docling / PP-OCRv6 / LangExtract) · EP1220 &amp; EP5447 실행 결과</span>
+    <span><b>타깃 기기:</b> Meta Quest 3 (OpenXR) + PC 추론 서버 (RTX 5090)</span>
+  </div>
+
+  <!-- SECTION 0 -->
+  <section id="direction">
+    <h2>0. 도메인 방향 확정 및 핵심 개념</h2>
+    <div class="callout green">
+      <b>방향 확정:</b> 기존 IKEA 무텍스트 조립 설명서 트랙을 내려놓고, <b>커피머신처럼 다단계 사용·세척·소모품 교체·문제 해결 절차가 있는 제품 매뉴얼</b>로 연구와 시스템을 일원화합니다. 제안서 원안("스마트글래스로 커피머신을 바라보면 버튼 기능과 사용 절차가 해당 위치에 표시")과 100% 일치하며, <b>기계 출력 피드백(<code>machine_cues</code>)과 사용자 동작(<code>user_cues</code>)의 양방향 상태 전이</b>라는 독자적 학술 기여를 확보할 수 있습니다.
+    </div>
+
+    <div class="grid-5">
+      <div class="card accent-blue">
+        <div class="mono-key">① knowledge</div>
+        <h4>무엇을 (정적 사실)</h4>
+        <p class="small">매뉴얼 원문에서 추출한 부품·절차·트리플·조건·금지·문제해결 (전 항목 원문 근거 필수)</p>
+      </div>
+      <div class="card accent-green">
+        <div class="mono-key">② spatial</div>
+        <h4>어디에 (기하·정합)</h4>
+        <p class="small">제품 좌표계·3D 메시·부품/조작부 앵커·분리 부품 좌표계·정합 특징 및 fallback</p>
+      </div>
+      <div class="card accent-orange">
+        <div class="mono-key">③ machine_cues</div>
+        <h4>기계가 알려주는 것</h4>
+        <p class="small">표시등(색·깜빡임·맥동)·화면 문구·물리 표시 등 출력부 관찰로 이벤트를 판단</p>
+      </div>
+      <div class="card accent-purple">
+        <div class="mono-key">④ user_cues</div>
+        <h4>사용자가 하는 것</h4>
+        <p class="small">버튼 누르기·부품 빼기/끼우기·금지 영역 접촉 등 사용자 움직임과 물체 변화 판단</p>
+      </div>
+      <div class="card accent-navy">
+        <div class="mono-key">⑤ transitions</div>
+        <h4>언제 넘길지 (상태 기계)</h4>
+        <p class="small"><code>knowledge</code>에서 분리한 실행 전이층. ③⊕④ 조합과 신뢰도별 격하 규칙 정의</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <section id="io-schema">
+    <h2>1. 입출력 카테고리 정의 및 5블록 데이터 스키마</h2>
+    <p>
+      앞의 두 출력(<code>knowledge</code>, <code>spatial</code>)은 <b>오프라인에서 미리 정해지는 사실·기하 정보</b>이고,
+      뒤의 두 출력(<code>machine_cues</code>, <code>user_cues</code>)은 <b>실행 중에 관찰해 이벤트를 일으키는 증거(cues)</b>입니다.
+      여기에 초기 4분할 설계 평가에서 도출된 보완점을 반영해, <b>문서 사실과 실행 전이 규칙이 섞이지 않도록 <code>transitions</code> 층을 분리</b>하고,
+      모든 관찰·정합 층에 공통 <code>fallback</code>(Graceful Degradation)을 1급 필드로 두었습니다.
+    </p>
+
+    <h3>1.1 입출력 명명 체계</h3>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>한국어 명칭</th><th>키 이름</th><th>한 줄 정의</th><th>대안 키</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge b-info">입력</span></td><td>제품 선택</td><td class="mono-key">product_query</td><td>사용자가 고른 제품 이름·모델 번호 (예: Philips EP1220, EP5447)</td><td>—</td></tr>
+          <tr><td><span class="badge b-info">입력</span></td><td>매뉴얼 소스</td><td class="mono-key">manual_sources</td><td>공식 매뉴얼 PDF (언어 구간, 쪽 범위, 버전)</td><td>—</td></tr>
+          <tr><td><span class="badge b-info">입력</span></td><td>제품 이미지</td><td class="mono-key">product_images</td><td>웹·공식 페이지에서 수집한 제품 사진 (정면·대각선 시점 태그)</td><td>—</td></tr>
+          <tr><td><span class="badge b-ok">출력 ①</span></td><td>절차 지식</td><td class="mono-key">knowledge</td><td>매뉴얼 원문에서 얻은 선언적 구조화 정보 (100% 원문 근거)</td><td><code>procedure</code></td></tr>
+          <tr><td><span class="badge b-ok">출력 ②</span></td><td>공간 정합</td><td class="mono-key">spatial</td><td>실제 제품 위에 맞추기 위한 형상·앵커·정합 특징 및 오차 기준</td><td><code>registration</code></td></tr>
+          <tr><td><span class="badge b-new">출력 ③</span></td><td>기계 신호</td><td class="mono-key">machine_cues</td><td>제품 출력부(표시등·화면·물리 표시) 관찰 → 상태·이벤트 판정 정보</td><td><code>device_output</code></td></tr>
+          <tr><td><span class="badge b-new">출력 ④</span></td><td>사용자 신호</td><td class="mono-key">user_cues</td><td>사용자 손 움직임·부품 변화 관찰 → 단계 진행·금지 위반 판정 정보</td><td><code>user_motion</code></td></tr>
+          <tr><td><span class="badge b-cand">출력 ⑤</span></td><td>실행 상태 기계</td><td class="mono-key">transitions</td><td>단계별 완료 조건(③⊕④ 조합) + 신뢰도 기반 자동 전환·격하 규칙</td><td><code>execution</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1.2 블록별 세부 구성 및 실제 커피머신 스키마 예시</h3>
+    <p class="small">아래 탭을 눌러 각 블록의 세부 항목, 현재 구현 상태, 그리고 필립스 커피머신 기준 JSON 예시를 확인하세요.</p>
+    <div class="tabs" id="schema-tabs"></div>
+    <div class="tab-panel" id="schema-panel"></div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="architecture">
+    <h2>2. 통합 시스템 아키텍처 및 오픈소스 조합</h2>
+    <p>
+      전체 시스템은 <b>오프라인 파이프라인 9단계(P0–P8, 제품당 1회, RTX 5090 PC)</b>와
+      <b>실행 중 런타임 6단계(R1–R6, Quest 3 ↔ WebSocket ↔ PC 추론 서버)</b>로 나뉩니다.
+      1주차 도구 실험 결과에 따라 <b>"기하와 정확한 텍스트는 규칙·Docling이, 의미·검증·광택 패널 인식은 VLM이 맡는다"</b>는 하이브리드 원칙으로 오픈소스를 배치했습니다.
+    </p>
+
+    <div class="fig">
+      <svg viewBox="0 0 1220 618" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="오프라인 P0-P8 및 실행 중 R1-R6 통합 아키텍처">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#475467"/>
+          </marker>
+          <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#2864d7"/>
+          </marker>
+          <marker id="arr-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#b85d12"/>
+          </marker>
+        </defs>
+
+        <!-- Lane 1: Offline -->
+        <rect x="10" y="10" width="1200" height="270" rx="14" fill="#eef4ff" stroke="#cbd8f2"/>
+        <text x="26" y="34" class="lane-title">오프라인 파이프라인 — 제품당 1회 (PC · RTX 5090 · 32 GB VRAM)</text>
+
+        <!-- Inputs box -->
+        <rect x="26" y="54" width="168" height="196" rx="12" fill="#172033"/>
+        <text x="110" y="80" text-anchor="middle" class="box-w">입력 (Inputs)</text>
+        <rect x="40" y="96" width="140" height="38" rx="7" fill="#26344f" stroke="#475c82"/>
+        <text x="110" y="113" text-anchor="middle" class="box-w">product_query</text>
+        <text x="110" y="127" text-anchor="middle" class="box-ws">제품명 · 모델 번호</text>
+        <rect x="40" y="144" width="140" height="38" rx="7" fill="#26344f" stroke="#475c82"/>
+        <text x="110" y="161" text-anchor="middle" class="box-w">manual_sources</text>
+        <text x="110" y="175" text-anchor="middle" class="box-ws">공식 매뉴얼 PDF</text>
+        <rect x="40" y="192" width="140" height="38" rx="7" fill="#26344f" stroke="#475c82"/>
+        <text x="110" y="209" text-anchor="middle" class="box-w">product_images</text>
+        <text x="110" y="223" text-anchor="middle" class="box-ws">웹 정면·대각선 사진</text>
+
+        <!-- P0 -->
+        <path d="M194,152 L222,152" stroke="#475467" stroke-width="1.8" marker-end="url(#arr)"/>
+        <rect x="224" y="116" width="114" height="72" rx="10" fill="#fff" stroke="#7ea2e6" stroke-width="1.6"/>
+        <rect x="234" y="124" width="28" height="16" rx="8" fill="#2864d7"/><text x="248" y="136" text-anchor="middle" class="pill-t">P0</text>
+        <text x="281" y="156" text-anchor="middle" class="box-t">입력 확정</text>
+        <text x="281" y="172" text-anchor="middle" class="box-s">PDF · 사진 수집</text>
+
+        <!-- Split from P0 to top branch (Document) and bottom branch (Visual/3D) -->
+        <path d="M338,152 L362,152 L362,96 L386,96" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+        <path d="M362,152 L362,210 L386,210" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+
+        <!-- Top branch: P1 -> P2 -> P3 -->
+        <rect x="388" y="58" width="136" height="74" rx="10" fill="#fff" stroke="#7ea2e6" stroke-width="1.6"/>
+        <rect x="398" y="66" width="28" height="16" rx="8" fill="#2864d7"/><text x="412" y="78" text-anchor="middle" class="pill-t">P1</text>
+        <text x="456" y="98" text-anchor="middle" class="box-t">문서 파싱</text>
+        <text x="456" y="114" text-anchor="middle" class="box-s">PyMuPDF + Docling</text>
+
+        <path d="M524,96 L546,96" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="548" y="58" width="150" height="74" rx="10" fill="#fff" stroke="#7ea2e6" stroke-width="1.6"/>
+        <rect x="558" y="66" width="28" height="16" rx="8" fill="#2864d7"/><text x="572" y="78" text-anchor="middle" class="pill-t">P2</text>
+        <text x="623" y="98" text-anchor="middle" class="box-t">절차 지식 (이중추출)</text>
+        <text x="623" y="114" text-anchor="middle" class="box-s">규칙 ∪ Qwen3-VL · LangExtract</text>
+
+        <path d="M698,96 L720,96" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="722" y="58" width="136" height="74" rx="10" fill="#fff" stroke="#7ea2e6" stroke-width="1.6"/>
+        <rect x="732" y="66" width="28" height="16" rx="8" fill="#2864d7"/><text x="746" y="78" text-anchor="middle" class="pill-t">P3</text>
+        <text x="790" y="98" text-anchor="middle" class="box-t">그림 이해</text>
+        <text x="790" y="114" text-anchor="middle" class="box-s">벡터 지시선 + VLM 확인</text>
+
+        <!-- Bottom branch: P4 -> P5 -> P6 -->
+        <rect x="388" y="172" width="136" height="74" rx="10" fill="#fff" stroke="#16a36b" stroke-width="1.6"/>
+        <rect x="398" y="180" width="28" height="16" rx="8" fill="#16794b"/><text x="412" y="192" text-anchor="middle" class="pill-t">P4</text>
+        <text x="456" y="212" text-anchor="middle" class="box-t">제품 이미지 · 패널</text>
+        <text x="456" y="228" text-anchor="middle" class="box-s">Qwen3-VL + PP-OCRv6</text>
+
+        <path d="M524,210 L546,210" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="548" y="172" width="150" height="74" rx="10" fill="#fff" stroke="#16a36b" stroke-width="1.6"/>
+        <rect x="558" y="180" width="28" height="16" rx="8" fill="#16794b"/><text x="572" y="192" text-anchor="middle" class="pill-t">P5</text>
+        <text x="623" y="212" text-anchor="middle" class="box-t">3D 형상 복원</text>
+        <text x="623" y="228" text-anchor="middle" class="box-s">TripoSR / 패밀리 섀시</text>
+
+        <path d="M698,210 L720,210" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="722" y="172" width="136" height="74" rx="10" fill="#fff" stroke="#16a36b" stroke-width="1.6"/>
+        <rect x="732" y="180" width="28" height="16" rx="8" fill="#16794b"/><text x="746" y="192" text-anchor="middle" class="pill-t">P6</text>
+        <text x="790" y="212" text-anchor="middle" class="box-t">공간 정합 정보</text>
+        <text x="790" y="228" text-anchor="middle" class="box-s">역투영 · 앵커 · 0-Click</text>
+
+        <!-- Cross link P3 -> P6 -->
+        <path d="M790,132 L790,170" stroke="#475467" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+        <!-- Merge to P7 and P8 -->
+        <path d="M858,96 L882,96 L882,152 L904,152" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+        <path d="M858,210 L882,210 L882,152" fill="none" stroke="#475467" stroke-width="1.6"/>
+
+        <rect x="906" y="114" width="136" height="76" rx="10" fill="#fff" stroke="#8b5cf6" stroke-width="1.6"/>
+        <rect x="916" y="122" width="28" height="16" rx="8" fill="#6941c6"/><text x="930" y="134" text-anchor="middle" class="pill-t">P7</text>
+        <text x="974" y="155" text-anchor="middle" class="box-t">신호 · 전이 생성</text>
+        <text x="974" y="171" text-anchor="middle" class="box-s">machine + user cues</text>
+
+        <path d="M1042,152 L1062,152" stroke="#475467" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="1064" y="114" width="130" height="76" rx="10" fill="#fff" stroke="#172033" stroke-width="1.6"/>
+        <rect x="1074" y="122" width="28" height="16" rx="8" fill="#172033"/><text x="1088" y="134" text-anchor="middle" class="pill-t">P8</text>
+        <text x="1129" y="155" text-anchor="middle" class="box-t">검증 · 패키징</text>
+        <text x="1129" y="171" text-anchor="middle" class="box-s">스키마 · 근거 · Unity</text>
+
+        <!-- Bridge: product_package.json -->
+        <path d="M1129,190 L1129,306 L915,306" fill="none" stroke="#2864d7" stroke-width="2" marker-end="url(#arr-b)"/>
+        <rect x="305" y="286" width="608" height="40" rx="20" fill="#172033"/>
+        <text x="609" y="311" text-anchor="middle" class="box-w">product_package.json   { knowledge · spatial · machine_cues · user_cues · transitions }</text>
+        <path d="M609,326 L609,352" stroke="#2864d7" stroke-width="2" marker-end="url(#arr-b)"/>
+
+        <!-- Lane 2: Runtime -->
+        <rect x="10" y="354" width="1200" height="252" rx="14" fill="#fff6ea" stroke="#f2cfa6"/>
+        <text x="26" y="380" class="lane-title">실행 중 런타임 — Meta Quest 3 (OpenXR · 기기) ◄── WebSocket (ROI / JSON) ──► PC 추론 서버</text>
+
+        <!-- R1 -->
+        <rect x="28" y="424" width="168" height="86" rx="10" fill="#fff" stroke="#c2410c" stroke-width="1.6"/>
+        <rect x="38" y="432" width="28" height="16" rx="8" fill="#b85d12"/><text x="52" y="444" text-anchor="middle" class="pill-t">R1</text>
+        <text x="140" y="444" text-anchor="middle" class="tag-t" fill="#b85d12">기기 + PC</text>
+        <text x="112" y="470" text-anchor="middle" class="box-t">공간 정합</text>
+        <text x="112" y="486" text-anchor="middle" class="box-s">MVP: 모서리 4점(Horn)</text>
+        <text x="112" y="500" text-anchor="middle" class="box-s">2차: PCA solvePnP · ICP</text>
+
+        <path d="M196,467 L222,467" stroke="#b85d12" stroke-width="1.6" marker-end="url(#arr-o)"/>
+
+        <!-- R2 -->
+        <rect x="224" y="424" width="166" height="86" rx="10" fill="#fff" stroke="#c2410c" stroke-width="1.6"/>
+        <rect x="234" y="432" width="28" height="16" rx="8" fill="#b85d12"/><text x="248" y="444" text-anchor="middle" class="pill-t">R2</text>
+        <text x="348" y="444" text-anchor="middle" class="tag-t" fill="#2864d7">PC 서버</text>
+        <text x="307" y="470" text-anchor="middle" class="box-t">질문 → 작업 연결</text>
+        <text x="307" y="486" text-anchor="middle" class="box-s">BM25 + Qwen3-Embed</text>
+        <text x="307" y="500" text-anchor="middle" class="box-s">절차 · 트러블슈팅 탐색</text>
+
+        <!-- Branch to R3 & R4 -->
+        <path d="M390,467 L416,467 L416,438 L442,438" fill="none" stroke="#b85d12" stroke-width="1.6" marker-end="url(#arr-o)"/>
+        <path d="M416,467 L416,528 L442,528" fill="none" stroke="#b85d12" stroke-width="1.6" marker-end="url(#arr-o)"/>
+
+        <!-- R3 -->
+        <rect x="444" y="404" width="218" height="68" rx="10" fill="#fff" stroke="#d97706" stroke-width="1.6"/>
+        <rect x="454" y="412" width="28" height="16" rx="8" fill="#d97706"/><text x="468" y="424" text-anchor="middle" class="pill-t">R3</text>
+        <text x="600" y="424" text-anchor="middle" class="tag-t" fill="#b85d12">LED: 기기 / 화면: PC</text>
+        <text x="553" y="446" text-anchor="middle" class="box-t">기계 신호 감지 (machine_cues)</text>
+        <text x="553" y="461" text-anchor="middle" class="box-s">ROI 크롭 → 색/깜빡임 · VLM/OCR</text>
+
+        <!-- R4 -->
+        <rect x="444" y="494" width="218" height="68" rx="10" fill="#fff" stroke="#6941c6" stroke-width="1.6"/>
+        <rect x="454" y="502" width="28" height="16" rx="8" fill="#6941c6"/><text x="468" y="514" text-anchor="middle" class="pill-t">R4</text>
+        <text x="618" y="514" text-anchor="middle" class="tag-t" fill="#6941c6">기기 (OpenXR)</text>
+        <text x="553" y="536" text-anchor="middle" class="box-t">사용자 신호 감지 (user_cues)</text>
+        <text x="553" y="551" text-anchor="middle" class="box-s">손 근접·체류 · 금지 영역 · VLM 보완</text>
+
+        <!-- Merge R3 & R4 -> R5 -->
+        <path d="M662,438 L690,438 L690,482 L716,482" fill="none" stroke="#b85d12" stroke-width="1.6" marker-end="url(#arr-o)"/>
+        <path d="M662,528 L690,528 L690,482" fill="none" stroke="#b85d12" stroke-width="1.6"/>
+
+        <!-- R5 -->
+        <rect x="718" y="434" width="224" height="96" rx="10" fill="#fff" stroke="#172033" stroke-width="1.8"/>
+        <rect x="728" y="442" width="28" height="16" rx="8" fill="#172033"/><text x="742" y="454" text-anchor="middle" class="pill-t">R5</text>
+        <text x="896" y="454" text-anchor="middle" class="tag-t" fill="#172033">기기 (C#)</text>
+        <text x="830" y="478" text-anchor="middle" class="box-t">단계 상태 기계 (transitions)</text>
+        <text x="830" y="494" text-anchor="middle" class="box-s">높은 신뢰도 → 자동 전환</text>
+        <text x="830" y="509" text-anchor="middle" class="box-s">애매함 → 확인 제안 · 수동 fallback</text>
+
+        <path d="M942,482 L970,482" stroke="#b85d12" stroke-width="1.8" marker-end="url(#arr-o)"/>
+
+        <!-- R6 -->
+        <rect x="972" y="434" width="218" height="96" rx="10" fill="#172033"/>
+        <rect x="982" y="442" width="28" height="16" rx="8" fill="#2864d7"/><text x="996" y="454" text-anchor="middle" class="pill-t">R6</text>
+        <text x="1142" y="454" text-anchor="middle" class="tag-t" fill="#93c5fd">Quest 3 렌더링</text>
+        <text x="1081" y="480" text-anchor="middle" class="box-w">AR 콘텐츠 표시</text>
+        <text x="1081" y="497" text-anchor="middle" class="box-ws">하이라이트 · 화살표 · 3D · 타이머</text>
+        <text x="1081" y="512" text-anchor="middle" class="box-ws">금지 경고 · 가림막 메시 · 원문 근거</text>
+
+        <!-- Closed loop feedback arrow from R6 back to R3/R4 -->
+        <path d="M1081,530 L1081,586 L553,586 L553,564" fill="none" stroke="#b42318" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+        <text x="820" y="579" text-anchor="middle" class="tag-t" fill="#b42318">닫힌 루프: 다음 단계 관찰 조건(R3 · R4) 자동 갱신</text>
+      </svg>
+    </div>
+
+    <h3>2.1 오프라인 파이프라인 (P0–P8) 오픈소스 매핑</h3>
+    <p class="small"><span class="badge b-ok">✓ 실측 확인</span> = 1주차 실험 또는 프로토타입에서 직접 돌려 검증한 도구 · <span class="badge b-cand">△ 후보</span> = 조사 완료, 통합 시 검증 예정</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>순서</th><th>모듈</th><th>핵심 역할</th><th>오픈소스 스택</th><th>산출 블록</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>P0</b></td><td class="nowrap">입력 확정</td><td>제품 → 모델·기종 확정, 매뉴얼 PDF 수집·언어 구간 분리, 제품 이미지 확보</td><td><code>httpx</code> · PyMuPDF <span class="badge b-ok">✓</span> · Playwright <span class="badge b-cand">△</span></td><td><code>manual_sources</code>, <code>product_images</code></td></tr>
+          <tr><td><b>P1</b></td><td class="nowrap">문서 파싱</td><td>벡터 글꼴·위치·선 추출, 장 › 절차 › 단계 트리, 문제해결·사양 표</td><td>PyMuPDF 규칙 <span class="badge b-ok">✓</span> + <b>Docling</b> <span class="badge b-ok">✓</span> (잘린 문장 복구·병합 셀 표)</td><td>문서 트리, 표</td></tr>
+          <tr><td><b>P2</b></td><td class="nowrap">절차 지식</td><td>트리플·조건·금지·기계 반응 추출, 이름 정규화, 문제 해결 표 구조화</td><td>규칙 추출기 <span class="badge b-ok">✓</span> + <b>Qwen3-VL-8B</b> <span class="badge b-ok">✓</span> 이중 추출 · <b>LangExtract</b> <span class="badge b-ok">✓</span>(원문 위치) · Qwen3-Embedding <span class="badge b-cand">△</span></td><td class="mono-key">knowledge</td></tr>
+          <tr><td><b>P3</b></td><td class="nowrap">그림 이해</td><td>Fig. A/B 벡터 지시선 끝점 추적 → 부품 연결, 움직임 화살표 분석</td><td>벡터 추적 <span class="badge b-ok">✓</span> + Qwen3-VL 확인용 <span class="badge b-ok">✓</span> (단독 6/10이라 검증용만) · Florence-2 <span class="badge b-cand">△</span></td><td>그림 ↔ 부품 대응</td></tr>
+          <tr><td><b>P4</b></td><td class="nowrap">제품 이미지</td><td>시점 분류, 배경 제거, 검은 광택 패널 글자·버튼 위치, 부품 마스크</td><td><b>Qwen3-VL-8B</b> <span class="badge b-ok">✓</span> (조작부 12/12, 2–13 px) · <b>PP-OCRv6</b> <span class="badge b-ok">✓</span>(교차 확인) · OpenCV · rembg <span class="badge b-ok">✓</span> · SAM 2/3 <span class="badge b-cand">△</span></td><td>사진 앵커, 겉모양 ROI</td></tr>
+          <tr><td><b>P5</b></td><td class="nowrap">3D 형상</td><td>대각선 사진 → 메시 복원, 제품 좌표 정렬, 표면 붙이기 (실패 시 패밀리 섀시 재사용)</td><td><b>TripoSR</b> <span class="badge b-ok">✓</span> · trimesh <span class="badge b-ok">✓</span> · TRELLIS / Hunyuan3D-2 <span class="badge b-cand">△</span></td><td>형상 메시, 가림막</td></tr>
+          <tr><td><b>P6</b></td><td class="nowrap">공간 정합 정보</td><td>그림 카메라(동일 도면 틀이면 0-Click 재사용), 앵커, 분리 부품 좌표계, 정합 특징점</td><td>자체 역투영·도면 재사용 코드 <span class="badge b-ok">✓</span> · NumPy</td><td class="mono-key">spatial</td></tr>
+          <tr><td><b>P7</b></td><td class="nowrap">신호·전이 생성</td><td><b>기계 신호:</b> 표시등/화면 문구·경고 표 → 신호·상태·이벤트. <b>사용자 신호:</b> 트리플+앵커+움직임 → 기대 동작·금지 규칙. <b>전이:</b> 완료 조건 조합</td><td>Qwen3-VL 스키마 추출 + 결정론적 규칙 생성</td><td class="mono-key">machine_cues, user_cues, transitions</td></tr>
+          <tr><td><b>P8</b></td><td class="nowrap">검증·패키징</td><td>스키마·근거 검사, 교차 재투영, 정답 세트 점수, Unity 좌표 JSON 내보내기</td><td><code>pydantic</code> / <code>jsonschema</code> <span class="badge b-cand">△</span> · 자체 검증기 <span class="badge b-ok">✓</span></td><td><code>product_package.json</code>, Unity JSON</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.2 실행 중 런타임 (R1–R6) 모듈 및 처리 위치</h3>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>순서</th><th>모듈</th><th>하는 일</th><th>오픈소스 · SDK</th><th>처리 위치</th><th>1차 MVP 범위</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>R1</b></td><td class="nowrap">공간 정합</td><td>모서리 터치(Horn 최소제곱) → (2차) 카메라 특징점 보정 · 깊이 메시 정합</td><td>Unity C# <span class="badge b-ok">✓</span>(기기 미검증) · Meta Passthrough Camera API <span class="badge b-cand">△</span> · OpenCV <code>solvePnP</code> / Open3D ICP <span class="badge b-cand">△</span></td><td class="nowrap">기기 + PC</td><td><b>모서리 4점 터치 + Spatial Anchor</b>로 80% 목표 먼저 실측</td></tr>
+          <tr><td><b>R2</b></td><td class="nowrap">질문 → 작업</td><td>사용자 질문을 작업·절차·문제 해결로 연결하고 근거와 함께 응답</td><td>키워드·IDF <span class="badge b-ok">✓</span> → BM25 + Qwen3-Embedding/Reranker <span class="badge b-cand">△</span></td><td class="nowrap">PC 서버</td><td>기존 색인 연결 후 하이브리드 RAG 교체</td></tr>
+          <tr><td><b>R3</b></td><td class="nowrap">기계 신호 감지</td><td>앵커 투영 ROI 크롭 → 표시등(색·깜빡임 주기) 및 화면 문구(OCR/VLM) 판정</td><td>OpenCV · PP-OCRv6 <span class="badge b-ok">✓</span> · Qwen3-VL <span class="badge b-ok">✓</span></td><td class="nowrap">표시등: 기기<br>문구: PC</td><td><b>표시등 ROI 1종 + 화면 키워드 1종</b> PoC 우선</td></tr>
+          <tr><td><b>R4</b></td><td class="nowrap">사용자 신호 감지</td><td>손끝 앵커 근접·체류 → 누름 / 부품 변화 → 빼기·열기 / 금지 앵커 접촉 → 경고</td><td>OpenXR Hand Tracking <span class="badge b-cand">△</span> · (보조) VLM 단일 프레임</td><td class="nowrap">기기 (+PC 보조)</td><td><b>Hand Tracking 근접·체류</b> 우선 (Depth 착탈 감지 보류)</td></tr>
+          <tr><td><b>R5</b></td><td class="nowrap">단계 상태 기계</td><td><code>transitions</code> 규칙에 따라 ③⊕④ 판정 → 자동 전환 / 확인 제안 / 수동 확인</td><td>Unity C# FSM</td><td class="nowrap">기기</td><td>수동 + 신뢰도 격하 제안형 우선 구현</td></tr>
+          <tr><td><b>R6</b></td><td class="nowrap">콘텐츠 표시</td><td>텍스트·그림·하이라이트·화살표·3D 도구·타이머·금지 경고·가림막 렌더링</td><td>Unity + OpenXR <span class="badge b-ok">✓</span> · glTFast</td><td class="nowrap">기기</td><td>기존 로더 실기기 컴파일 및 5작업 표시</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>핵심 공학 결정 3가지:</b>
+      (1) <b>연산 분리:</b> Quest 3는 렌더링·손 추적·경량 LED ROI만, PC는 VLM·OCR·정합 보정 담당 (WebSocket 왕복 지연 실측 필수).
+      (2) <b>구조화 출력 실행기:</b> Windows Ollama 기본 유지, 스키마 정확도 부족 시 WSL2 + vLLM(xgrammar, 32B 4-bit) 전환.
+      (3) <b>실기기 일정:</b> 실물 커피머신과 Quest 3 확보 시점이 Phase 1 실측 착수일.
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="evaluation">
+    <h2>3. 비판적 평가: 논문화 · 제안서 정합성 · 프로덕트 가능성</h2>
+
+    <div class="grid-3">
+      <div class="card accent-green">
+        <span class="verdict-badge v-green">제안서 PDF 정합성 · 매우 높음 (단, 초과 설계)</span>
+        <h4>원안과 100% 일치, 일정 관리 필요</h4>
+        <p class="small">커피머신 중심의 원안("버튼 기능·사용 절차를 실제 위치에 AR 표시")에 정확히 맞습니다. 다만 R3·R4·R5는 제안서 필수 범위(①–⑤)를 넘어서므로, <b>R1·R6 실기기 80% 목표 검증이 먼저</b>입니다.</p>
+      </div>
+      <div class="card accent-blue">
+        <span class="verdict-badge v-blue">논문화 가능성 · 탑티어 가능 (프레이밍 조건부)</span>
+        <h4>ISMAR / IEEE VR / UIST급 차별점 보유</h4>
+        <p class="small">14개 모듈을 나열하면 "엔지니어링 통합 보고서"로 보입니다. <b>① 양방향 cue 닫힌 루프, ② 하이브리드·근거성, ③ CAD-free + 패밀리 0-Click 전이</b>로 압축하고 이종 제품 일반화를 증명해야 합니다.</p>
+      </div>
+      <div class="card accent-orange">
+        <span class="verdict-badge v-orange">실제 프로덕트 · 시제품 상 / 상용 중하</span>
+        <h4>오프라인–런타임 분리는 정석, 5대 병목 존재</h4>
+        <p class="small">패키지 분리 구조는 제품화 친화적이나, <b>신규 브랜드 콜드스타트(3D·정합)</b>, 광택면 반사, 투명 물탱크 깊이 오류, 상용 라이선스(AGPL/비상업) 해결이 필요합니다.</p>
+      </div>
+    </div>
+
+    <h3>3.1 논문화 평가: 강력한 차별점 vs 심사위원의 예상 공격</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h3>학술적 강점 (선행연구 대비 공백)</h3>
+        <ul>
+          <li><b>양방향 닫힌 루프(<code>machine_cues</code> ⊕ <code>user_cues</code>):</b> Guided Reality(UIST '25)와 Seiler et al.(VRW '26)은 수동 전환에 의존(Seiler 20명 중 9명이 "끝났는지 확신 없음"). 수동 부품 조립이 아닌 <b>기계 피드백이 있는 절차형 기기</b>에서 출력 신호와 사용자 동작을 통합한 최초 프레임워크.</li>
+          <li><b>검증된 하이브리드 원칙 + 원문 근거성:</b> VLM 단독의 지시선 오정렬(Enginuity F1 0.09, 자체 6/10)과 단계 환각(Guided Reality 65%)을 규칙+VLM 이중 추출(P 0.94–0.96, R 0.92)과 <code>evidence</code>로 극복.</li>
+          <li><b>CAD-free 3D 그라운딩 &amp; 패밀리 0-Click 전이:</b> Mohr et al.(CHI '15)과 달리 CAD/스캔 없이 매뉴얼 도면+사진으로 앵커를 생성하고, EP1220 → EP5447 전이에서 사람 클릭 8→0회 실증.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>심사위원 공격 포인트 &amp; 방어 전략</h3>
+        <ul>
+          <li><b>공격 ① "백화점식 파이프라인, 핵심 기여가 모호":</b> 전체 모듈 나열을 피하고 5블록 중간표현 + 닫힌 루프 + Ablation(규칙 vs VLM vs 이중추출, 수동 AR vs 닫힌 루프 AR)으로 초점 집중.</li>
+          <li><b>공격 ② "필립스 1–2종 과적합":</b> Quest 3 실물은 1–2종에 집중하되, 오프라인 P1–P4·P7은 <b>이종 제조사·이종 카테고리 5–8종</b>에서 일반화 점수를 반드시 보고.</li>
+          <li><b>공격 ③ "자동 판정 오류 시 수동보다 나쁨":</b> HoloAssist RGB 실수 검출도 F1 35.1%. 완전 자동을 고집하지 않고 <b>Confidence-gated Graceful Degradation</b>을 1급 설계 원칙으로 제시.</li>
+          <li><b>공격 ④ "EP5447 정면 사진 3D 복원 실패":</b> 실패를 숨기지 않고 필요 입력 조건(대각선 1장 또는 패밀리 섀시 전이)으로 정식화.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>3.2 논문 오프라인 일반화 평가용 제품군 포트폴리오 (5–8종)</h3>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>대상 제품 예시</th><th>검증 목적</th><th>핵심 신호(<code>machine_cues</code> / <code>user_cues</code>)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>기준 모델 (확보)</b></td><td>Philips EP1220 (1200 시리즈)</td><td>End-to-End 기준선 + Quest 3 실물 평가</td><td>표시등(주황/파랑 깜빡임·맥동), 버튼, 물탱크·추출그룹</td></tr>
+          <tr><td><b>패밀리 전이 (확보)</b></td><td>Philips EP5447 (5400 LatteGo)</td><td>동일 도면 틀 0-Click 전이 + 터치 화면 분기</td><td>디스플레이 텍스트 메뉴, Clean/OK/Settings 터치, LatteGo</td></tr>
+          <tr><td><b>이종 제조사 (1–2종)</b></td><td>De'Longhi Magnifica · Nespresso Vertuo</td><td>타사 매뉴얼 레이아웃·도면·용어 일반화</td><td>다이얼·버튼, 석회 제거 램프, 캡슐/물탱크 착탈</td></tr>
+          <tr><td><b>타 카테고리 (2–4종)</b></td><td>복합기(Canon/HP) · 공기청정기 · 로봇청소기 · 식기세척기</td><td>"커피머신 전용" 비판 방어 · 절차형 기기 범용성</td><td>용지 걸림·잉크/필터 교체·에러 코드·세척 절차</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.3 제안서 목표 대조 &amp; 실제 프로덕트화 5대 병목</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h3>제안서 정량 목표 대비 현재 상태</h3>
+        <div class="tw" style="margin:8px 0 0">
+          <table>
+            <thead><tr><th>제안서 목표</th><th>현재 상태</th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><td>주요 사용 절차 ≥ 5개 추출</td><td>EP1220 25개 · EP5447 25개</td><td><span class="badge b-ok">초과 달성</span></td></tr>
+              <tr><td>주요 부품·기능 ≥ 5개 AR 콘텐츠</td><td>21개 부품·기능 생성</td><td><span class="badge b-ok">초과 달성</span></td></tr>
+              <tr><td>자동화 수준 평가</td><td>트리플 F1 0.79, 앵커 일치 F1 0.83</td><td><span class="badge b-info">이중추출 보강 중</span></td></tr>
+              <tr><td><b>주요 콘텐츠 ≥ 80% 올바른 위치·기능 연결</b></td><td><b>Unity 미컴파일 · 실물 오차 미측정</b></td><td><span class="badge b-warn">최우선 과제</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>상용 프로덕트화 시 걸리는 5대 현실 병목</h3>
+        <ol style="margin:6px 0 0">
+          <li><b>콜드스타트 3D 확보:</b> 웹에 대각선 사진이 없으면 단일 이미지 복원 실패 → 실제 서비스는 10초 스마트폰 둘러찍기 입력 경로 필요.</li>
+          <li><b>광택 표면 정합(R1):</b> 매번 모서리 4점 터치는 번거롭고, 검은 광택 가전의 자동 <code>solvePnP</code>/ICP는 반사·텍스처 부족에 취약.</li>
+          <li><b>LED/화면 센싱(R3):</b> Quest 3 패스스루 카메라의 노출 변화·머리 흔들림 속에서 작은 LED 깜빡임 vs 맥동 구분 난이도 높음.</li>
+          <li><b>가림 &amp; 투명 부품(R4):</b> 측면/내부 작업 시 손 가림, 투명 물탱크에서 Quest Depth API 깊이 실패.</li>
+          <li><b>상용 라이선스:</b> <code>PyMuPDF</code>(AGPL-3.0), <code>SAM 3</code>(SAM License), <code>FoundationPose</code>(비상업)는 제품화 시 <code>pypdfium2</code>·Docling(MIT)·Qwen3-VL(Apache-2.0) 중심으로 교체 필요.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="refinements">
+    <h2>4. 구조 보완 원칙 및 2단계 실행 로드맵</h2>
+    <div class="callout orange">
+      <b>핵심 전략:</b> 지금 설계한 5블록 구조와 아키텍처 골격은 그대로 유지하되, <b>1차(과제 완수)와 2차(논문화)의 구현 범위를 명확히 절단</b>해 일정 리스크를 차단합니다.
+    </div>
+
+    <div class="grid-2">
+      <div class="phase">
+        <div class="phase-head">
+          <b>Phase 1 · 과제 MVP &amp; 제안서 목표 달성</b>
+          <span class="badge b-info">단기 · End-to-End 실측</span>
+        </div>
+        <ul>
+          <li><b>오프라인 보강 (P1·P2·P4):</b> Docling 문장 복구·표 추출 반영, 규칙+Qwen3-VL 이중 추출(PDF 원문 직접 입력으로 공정 재측정), 물받이/찌꺼기통 좌표 중복 오류 수정.</li>
+          <li><b>5블록 스키마 고정:</b> EP1220/EP5447 대표 작업 5개에 <code>machine_cues</code>·<code>user_cues</code>·<code>transitions</code> 실제 값 채우기.</li>
+          <li><b>Quest 3 실기기 최우선 (R1·R5·R6):</b> 모서리 4점 터치(Horn) + Spatial Anchor로 커피머신 실물 앵커 오차(mm)와 <b>80% 올바른 연결 목표</b> 실측.</li>
+          <li><b>R3·R4 최소 PoC 컷:</b> 표시등 ROI 1종 + 화면 키워드 1종 + Hand Tracking 근접·체류 1종을 녹화 영상 → 실기기 순으로 검증.</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head">
+          <b>Phase 2 · 논문화 (IEEE ISMAR / IEEE VR / UIST)</b>
+          <span class="badge b-new">중기 · 일반화 &amp; 사용자 실험</span>
+        </div>
+        <ul>
+          <li><b>이종 제품 오프라인 벤치마크 (5–8종):</b> 타사 커피머신·복합기·공기청정기 등 5–8종 매뉴얼에 P1–P4·P7 적용 → 규칙 vs VLM vs 이중추출 Ablation + 근거 연결률 보고.</li>
+          <li><b>닫힌 루프 고도화:</b> <code>transitions</code>의 Confidence-gated Graceful Degradation(자동 전환 / 확인 제안 / 수동 fallback) 완성 및 WebSocket 지연 실측.</li>
+          <li><b>사용자 실험 (N = 16–20):</b> Within-subjects 3조건 — C1 종이 매뉴얼 vs C2 수동 텍스트 AR vs C3 본 시스템(3D 앵커 + <code>machine/user_cues</code> 닫힌 루프).</li>
+          <li><b>핵심 종속변수:</b> 완료 시간, 오류 수, <b>단계 완료 확신도</b>(Seiler 한계 직접 대응), NASA-TLX, SUS, 거짓 전환율.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      작성 기준: 2026-12-13 대화 정리 (입출력 카테고리 설계 → 통합 오픈소스 아키텍처 → 논문화·제안서·프로덕트 비판적 평가 → 절차형 제품 매뉴얼 방향 확정) ·
+      관련 페이지: <a href="index.html">절차 지식 그래프</a> · <a href="system.html">기존 시스템 개요</a> · <a href="anchor3d.html">3D 뷰어</a> · <a href="ep5447.html">EP5447 적용</a>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+const BLOCKS = [
+  {
+    key: "knowledge",
+    label: "① knowledge · 절차 지식",
+    subtitle: "매뉴얼 원문에서 추출한 선언적 사실 (100% 원문 근거 필수)",
+    status: "대부분 구현 (Docling·이중추출로 보강 중)",
+    statusClass: "b-ok",
+    rows: [
+      ["product", "모델 번호, 기종별 차이(LatteGo/거품기, 터치/버튼), 사양(크기·용량), 출처 PDF", "구현됨"],
+      ["parts", "부품 id, 이름(영/한), 별칭, 그림 번호(A11 등), 종류(부품·버튼·표시등·도구·소모품), 부모·자식, 분리 가능 여부", "구현됨"],
+      ["tasks", "작업 목적, 시작 조건(트리거 신호), 시작·완료 상태, 주기(매주·2개월)", "일부 구현"],
+      ["steps", "순서, 원문 문장(+한국어), 행동 트리플(주어·동사·대상·위치·속성), 조건 분기, 금지, 하위 절차 호출, 반복, 대기 시간, 그림 참조", "트리플까지 구현"],
+      ["troubleshooting", "문제 → 원인 → 해결 (작업 id 연결)", "구현됨 (Docling 보강)"],
+      ["facts / warnings / care", "수치 사양, 안전 경고, 식기세척기 가능 여부 등 관리 규칙", "구현됨"],
+      ["evidence (전 항목 공통)", "쪽 번호, 위치 bbox, 원문 인용 스팬, 추출기(규칙 / VLM / 둘 다), 신뢰도", "구현됨 (LangExtract 연계)"]
+    ],
+    json: {
+      product: { id: "philips_ep1220", series: "1200", size_mm: [246, 372, 433] },
+      step_example: {
+        step_id: "aquaclean_05",
+        text: "Press the AquaClean icon for 3 seconds until the start light starts to pulse.",
+        triples: [{ s: "operator", v: "presses_and_holds", o: "aquaclean_icon", duration_s: 3 }],
+        machine_reaction_text: "The start light starts to pulse.",
+        evidence: { page: 12, bbox: [72, 410, 310, 448], extractor: "rule+vlm", confidence: 0.96 }
+      }
+    }
+  },
+  {
+    key: "spatial",
+    label: "② spatial · 공간 정합",
+    subtitle: "실제 제품 위에 맞추기 위한 형상·3D 앵커·정합 특징 및 격하 규칙",
+    status: "오프라인 구현 완료 / Quest 3 실측 예정",
+    statusClass: "b-info",
+    rows: [
+      ["frame", "제품 좌표계 정의 (원점, 축 방향, 사양표 기준 W×H×D 크기)", "구현됨"],
+      ["geometry", "3D 형상 메시(출처: 사진 TripoSR 복원 / 패밀리 섀시 / 스캔), 면 정의, 가림막용 메시", "구현됨"],
+      ["anchors", "부품·버튼 id → 3D 위치, 법선, 크기, 면, 표면 붙이기 여부, 신뢰도, 생성 방법", "구현됨 (오류 1건 수정 예정)"],
+      ["object_frames", "분리 부품(추출 그룹, 물탱크)의 자체 좌표계와 하위 부품 위치", "구현됨"],
+      ["articulation", "움직임 종류(분리 / 미끄럼 / 회전), 축, 방향, 범위, 빼는 경로", "일부 (방향 보강 필요)"],
+      ["visibility", "앵커가 보이는 조건 (예: 서비스 도어가 열렸을 때만 brew_group 노출)", "일부 구현"],
+      ["registration_features", "특징점 3D 위치 + 겉모양(사진 크롭, 인쇄 글자, 아이콘), 조작부 배치, 시점별 윤곽", "일부 구현"],
+      ["registration_methods & fallback", "정합 순서(모서리 터치 → 카메라 보정)와 합격 오차 기준, 정합 불확실 시 2D 안내·원문 그림 격하", "기준 수치·fallback 신규"]
+    ],
+    json: {
+      frame: { origin: "front_bottom_left", units: "m", size: [0.246, 0.372, 0.433] },
+      anchor_example: {
+        id: "aquaclean_icon",
+        pos: [0.052, 0.329, -0.063],
+        normal: [0, 0.35, 0.94],
+        snapped_to_mesh: true,
+        method: "front_photo:FigC_layout_2circles"
+      },
+      fallback: { if_registration_error_mm_gt: 15, degrade_to: "2d_panel_with_manual_figure" }
+    }
+  },
+  {
+    key: "machine_cues",
+    label: "③ machine_cues · 기계 신호",
+    subtitle: "제품 출력부(표시등·화면·물리 표시) 관찰로 기계 상태와 이벤트를 판정",
+    status: "신규 구축 (핵심 논문 기여층)",
+    statusClass: "b-new",
+    rows: [
+      ["outputs", "출력부 목록: 화면 ROI(조작부 내 영역), 표시등·아이콘(앵커 id 연결), 물리 표시(물받이 빨간 부표), 소리", "신규"],
+      ["signals", "신호 id, 출력부, 관찰 패턴(색, 켜짐/깜빡임/천천히 깜빡임/맥동, 화면 문구, 아이콘), 판정법(ROI 크롭·색 범위·주기·VLM/OCR 닫힌 집합), 지속 시간", "신규"],
+      ["states", "신호 패턴 → 기계 상태 매핑 (필터 소진, 석회 제거 필요, 추출 중, 준비됨)", "일부 → 확장"],
+      ["events", "상태 변화 → 이벤트 (작업 시작 제안, 단계 완료 확인, 경고)", "신규"],
+      ["applicability", "기종별 적용 분기 (1200 = 표시등 패턴 / 5400 = 디스플레이 문구)", "신규"],
+      ["fallback", "조명 반사·판정 애매 시 사용자 확인 질문 (예: '주황 불이 깜빡이나요?')", "신규"]
+    ],
+    json: {
+      output_id: "start_stop_led",
+      anchor_ref: "start_stop",
+      signal: {
+        id: "sig_start_pulse",
+        pattern: "pulsing",
+        color: "white",
+        period_s: [0.8, 1.8],
+        detector: { kind: "roi_luma_fft", device: "headset", min_duration_s: 1.5 }
+      },
+      state: "ready_to_confirm_activation",
+      event: "aquaclean_hold_accepted",
+      fallback_question: "시작/정지 버튼 불빛이 천천히 깜빡이나요?"
+    }
+  },
+  {
+    key: "user_cues",
+    label: "④ user_cues · 사용자 신호",
+    subtitle: "사용자 손 움직임과 물체 변화 관찰로 단계 진행·금지 동작을 판정",
+    status: "신규 구축 (①·②에서 반자동 생성)",
+    statusClass: "b-new",
+    rows: [
+      ["expected_actions", "단계별 기대 동작: 종류(누르기·빼기·끼우기·열기·채우기·놓기), 대상 앵커, 접촉 영역, 손(한 손/두 손), 이동 방향·거리, 체류 시간", "신규"],
+      ["object_changes", "동작 결과로 바뀌는 물체 상태와 판정법 (부품 영역 비움·도어 열림 등; 투명 물탱크 등은 VLM 1프레임 또는 fallback)", "신규"],
+      ["violations", "금지 동작 감지: 금지 엣지의 앵커 접촉 (예: 추출 그룹 삽입 중 PUSH 버튼 접촉 → 즉시 경고)", "신규"],
+      ["thresholds", "손끝 반경, 최소 체류 시간, 이동 거리, 최소 신뢰도 기준", "신규"],
+      ["fallback", "손 가림(본체 측면·내부) 또는 타임아웃 시 확인 버튼·음성 확인으로 격하", "신규"]
+    ],
+    json: {
+      action_id: "uc_hold_aquaclean_3s",
+      kind: "press_and_hold",
+      target_anchor: "aquaclean_icon",
+      hand_rule: { fingertip_radius_m: 0.015, dwell_s: 3.0 },
+      violation_watch: [],
+      fallback: { on_hand_occluded_s: 4.0, prompt: "3초간 길게 누르셨나요? [예]" }
+    }
+  },
+  {
+    key: "transitions",
+    label: "⑤ transitions · 실행 상태 기계",
+    subtitle: "knowledge와 분리된 실행 전이층: ③⊕④ 조합 + 신뢰도 기반 점진적 격하",
+    status: "구조 평가 후 신설",
+    statusClass: "b-cand",
+    rows: [
+      ["binding", "step_id → 완료 조건 식 (예: user_cue AND machine_cue, 또는 timeout / 수동 확인)", "신규"],
+      ["allowed_now", "현재 단계에서 수락하는 이벤트 집합 (순서 오류·무관한 트리거 차단)", "신규"],
+      ["confidence_gating", "신뢰도 ≥ θ_high → 자동 전환 / θ_low ≤ c < θ_high → '다음으로 넘어갈까요?' 제안 / < θ_low → 수동 확인", "신규 (Graceful Degradation)"],
+      ["error_recovery", "금지 동작(violation) 또는 예상 외 기계 경고(machine_cue) 발생 시 경고 오버레이 및 복구 절차 분기", "신규"]
+    ],
+    json: {
+      step_ref: "aquaclean_05",
+      completion_rule: {
+        all_of: ["uc_hold_aquaclean_3s", "sig_start_pulse"],
+        or_manual_confirm: true
+      },
+      gating: { auto_advance_min_conf: 0.85, suggest_confirm_min_conf: 0.55 },
+      on_success_next: "aquaclean_06",
+      on_violation: "warn_and_hold"
+    }
+  }
+];
+
+const tabHost = document.getElementById("schema-tabs");
+const panelHost = document.getElementById("schema-panel");
+
+function renderTab(idx) {
+  const b = BLOCKS[idx];
+  [...tabHost.children].forEach((btn, i) => btn.classList.toggle("active", i === idx));
+  const rowsHtml = b.rows.map(r =>
+    `<tr><td class="mono-key">${r[0]}</td><td>${r[1]}</td><td><span class="small">${r[2]}</span></td></tr>`
+  ).join("");
+  panelHost.innerHTML = `
+    <div class="tab-head">
+      <div>
+        <h3>${b.label}</h3>
+        <div class="small">${b.subtitle}</div>
+      </div>
+      <span class="badge ${b.statusClass}">${b.status}</span>
+    </div>
+    <div class="tw" style="margin-top:10px">
+      <table>
+        <thead><tr><th style="width:200px">하위 묶음</th><th>세부 포함 정보</th><th style="width:170px">현재 상태</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+    <div class="small" style="margin-top:12px;font-weight:700">커피머신 적용 JSON 예시</div>
+    <pre><code>${JSON.stringify(b.json, null, 2)}</code></pre>
+  `;
+}
+
+BLOCKS.forEach((b, i) => {
+  const btn = document.createElement("button");
+  btn.textContent = b.label;
+  btn.onclick = () => renderTab(i);
+  tabHost.appendChild(btn);
+});
+renderTab(0);
+</script>
+</body>
+</html>
