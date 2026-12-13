@@ -163,6 +163,7 @@ svg .tag-t{font:800 10px "Segoe UI",sans-serif}
     </div>
     <div class="nav-group">
       <div class="nav-label">관련 페이지</div>
+      <a class="ext" href="week2.html"><b>↗ 2주차: 차별점·정합 단서·실험</b></a>
       <a class="ext" href="index.html">↗ 절차 지식 그래프 (1200)</a>
       <a class="ext" href="system.html">↗ 기존 시스템 개요</a>
       <a class="ext" href="ar-scene.html">↗ AR 장면 데이터 층위</a>
@@ -193,7 +194,7 @@ svg .tag-t{font:800 10px "Segoe UI",sans-serif}
   <section id="direction">
     <h2>0. 도메인 방향 확정 및 핵심 개념</h2>
     <div class="callout green">
-      <b>방향 확정:</b> 기존 IKEA 무텍스트 조립 설명서 트랙을 내려놓고, <b>커피머신처럼 다단계 사용·세척·소모품 교체·문제 해결 절차가 있는 제품 매뉴얼</b>로 연구와 시스템을 일원화합니다. 제안서 원안("스마트글래스로 커피머신을 바라보면 버튼 기능과 사용 절차가 해당 위치에 표시")과 100% 일치하며, <b>기계 출력 피드백(<code>machine_cues</code>)과 사용자 동작(<code>user_cues</code>)의 양방향 상태 전이</b>라는 독자적 학술 기여를 확보할 수 있습니다.
+      <b>방향 확정:</b> 기존 IKEA 무텍스트 조립 설명서 트랙을 내려놓고, <b>커피머신처럼 다단계 사용·세척·소모품 교체·문제 해결 절차가 있는 제품 매뉴얼</b>로 연구와 시스템을 일원화합니다. 제안서 원안("스마트글래스로 커피머신을 바라보면 버튼 기능과 사용 절차가 해당 위치에 표시")과 방향이 같습니다. 학술적 차별점은 <b>공식 매뉴얼 한 부에 근거해, 각 단계를 매뉴얼 문장·그림 영역·3D 앵커·유형화된 관찰 완료 조건(<code>machine_cues</code>·<code>user_cues</code>)에 근거와 함께 연결한 사람용 AR 단계 상태 기계</b>로 좁혀집니다. 개별 요소(매뉴얼→상태 기계, 카메라 기반 가전 상태 추적, AR 단계 완료 판정)는 선행연구가 있습니다 → <a href="week2.html#related">2주차 관련 연구 검증</a>.
     </div>
 
     <div class="grid-5">
@@ -245,7 +246,7 @@ svg .tag-t{font:800 10px "Segoe UI",sans-serif}
           <tr><td><span class="badge b-info">입력</span></td><td>제품 선택</td><td class="mono-key">product_query</td><td>사용자가 고른 제품 이름·모델 번호 (예: Philips EP1220, EP5447)</td><td>—</td></tr>
           <tr><td><span class="badge b-info">입력</span></td><td>매뉴얼 소스</td><td class="mono-key">manual_sources</td><td>공식 매뉴얼 PDF (언어 구간, 쪽 범위, 버전)</td><td>—</td></tr>
           <tr><td><span class="badge b-info">입력</span></td><td>제품 이미지</td><td class="mono-key">product_images</td><td>웹·공식 페이지에서 수집한 제품 사진 (정면·대각선 시점 태그)</td><td>—</td></tr>
-          <tr><td><span class="badge b-ok">출력 ①</span></td><td>절차 지식</td><td class="mono-key">knowledge</td><td>매뉴얼 원문에서 얻은 선언적 구조화 정보 (100% 원문 근거)</td><td><code>procedure</code></td></tr>
+          <tr><td><span class="badge b-ok">출력 ①</span></td><td>절차 지식</td><td class="mono-key">knowledge</td><td>매뉴얼 원문에서 얻은 선언적 구조화 정보 (모든 항목에 원문 근거)</td><td><code>procedure</code></td></tr>
           <tr><td><span class="badge b-ok">출력 ②</span></td><td>공간 정합</td><td class="mono-key">spatial</td><td>실제 제품 위에 맞추기 위한 형상·앵커·정합 특징 및 오차 기준</td><td><code>registration</code></td></tr>
           <tr><td><span class="badge b-new">출력 ③</span></td><td>기계 신호</td><td class="mono-key">machine_cues</td><td>제품 출력부(표시등·화면·물리 표시) 관찰 → 상태·이벤트 판정 정보</td><td><code>device_output</code></td></tr>
           <tr><td><span class="badge b-new">출력 ④</span></td><td>사용자 신호</td><td class="mono-key">user_cues</td><td>사용자 손 움직임·부품 변화 관찰 → 단계 진행·금지 위반 판정 정보</td><td><code>user_motion</code></td></tr>
@@ -491,12 +492,12 @@ svg .tag-t{font:800 10px "Segoe UI",sans-serif}
 
     <div class="grid-3">
       <div class="card accent-green">
-        <span class="verdict-badge v-green">제안서 PDF 정합성 · 매우 높음 (단, 초과 설계)</span>
-        <h4>원안과 100% 일치, 일정 관리 필요</h4>
+        <span class="verdict-badge v-green">제안서 PDF 정합성 · 높음 (단, 초과 설계)</span>
+        <h4>원안과 방향 일치, 일정 관리 필요</h4>
         <p class="small">커피머신 중심의 원안("버튼 기능·사용 절차를 실제 위치에 AR 표시")에 정확히 맞습니다. 다만 R3·R4·R5는 제안서 필수 범위(①–⑤)를 넘어서므로, <b>R1·R6 실기기 80% 목표 검증이 먼저</b>입니다.</p>
       </div>
       <div class="card accent-blue">
-        <span class="verdict-badge v-blue">논문화 가능성 · 탑티어 가능 (프레이밍 조건부)</span>
+        <span class="verdict-badge v-blue">논문화 가능성 · 가능 (차별점 좁히기 + 실측 조건부)</span>
         <h4>ISMAR / IEEE VR / UIST급 차별점 보유</h4>
         <p class="small">14개 모듈을 나열하면 "엔지니어링 통합 보고서"로 보입니다. <b>① 양방향 cue 닫힌 루프, ② 하이브리드·근거성, ③ CAD-free + 패밀리 0-Click 전이</b>로 압축하고 이종 제품 일반화를 증명해야 합니다.</p>
       </div>
@@ -512,7 +513,7 @@ svg .tag-t{font:800 10px "Segoe UI",sans-serif}
       <div class="card">
         <h3>학술적 강점 (선행연구 대비 공백)</h3>
         <ul>
-          <li><b>양방향 닫힌 루프(<code>machine_cues</code> ⊕ <code>user_cues</code>):</b> Guided Reality(UIST '25)와 Seiler et al.(VRW '26)은 수동 전환에 의존(Seiler 20명 중 9명이 "끝났는지 확신 없음"). 수동 부품 조립이 아닌 <b>기계 피드백이 있는 절차형 기기</b>에서 출력 신호와 사용자 동작을 통합한 최초 프레임워크.</li>
+          <li><b>양방향 닫힌 루프(<code>machine_cues</code> ⊕ <code>user_cues</code>):</b> Guided Reality(UIST '25)와 Seiler et al.(VRW '26)은 수동 전환에 의존(Seiler 20명 중 9명이 "끝났는지 확신 없음"). 수동 부품 조립이 아닌 <b>기계 피드백이 있는 절차형 기기</b>에서 출력 신호와 사용자 동작을 함께 완료 조건으로 씀. <i>(2주차 정정: "최초" 주장은 철회. ApBot(매뉴얼→가전 상태 기계, 로봇), StateLens(가전 화면 상태 추적), RegulAR·JARVIS(Quest 3 단계 완료 판정)가 각 요소를 이미 다룸. 차별점은 매뉴얼 근거 + 유형화된 LED/디스플레이/행동 조건 + 3D 앵커의 결합으로 한정.)</i></li>
           <li><b>검증된 하이브리드 원칙 + 원문 근거성:</b> VLM 단독의 지시선 오정렬(Enginuity F1 0.09, 자체 6/10)과 단계 환각(Guided Reality 65%)을 규칙+VLM 이중 추출(P 0.94–0.96, R 0.92)과 <code>evidence</code>로 극복.</li>
           <li><b>CAD-free 3D 그라운딩 &amp; 패밀리 0-Click 전이:</b> Mohr et al.(CHI '15)과 달리 CAD/스캔 없이 매뉴얼 도면+사진으로 앵커를 생성하고, EP1220 → EP5447 전이에서 사람 클릭 8→0회 실증.</li>
         </ul>
@@ -620,7 +621,7 @@ const BLOCKS = [
   {
     key: "knowledge",
     label: "① knowledge · 절차 지식",
-    subtitle: "매뉴얼 원문에서 추출한 선언적 사실 (100% 원문 근거 필수)",
+    subtitle: "매뉴얼 원문에서 추출한 선언적 사실 (모든 항목에 원문 근거 필수)",
     status: "대부분 구현 (Docling·이중추출로 보강 중)",
     statusClass: "b-ok",
     rows: [

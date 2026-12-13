@@ -1,0 +1,282 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>2주차: 차별점 · 정합 단서 · 모듈 다듬기</title><style>
+:root{
+  --ink:#172033;
+  --ink2:#344054;
+  --muted:#667085;
+  --line:#e4e8f0;
+  --bg:#f7f9fc;
+  --card:#ffffff;
+  --blue:#2864d7;
+  --blue-bg:#eaf1ff;
+  --blue-bd:#c2d6ff;
+  --green:#16794b;
+  --green-bg:#e8f7ef;
+  --green-bd:#a6e3c3;
+  --orange:#b85d12;
+  --orange-bg:#fff3e6;
+  --orange-bd:#f6cca0;
+  --red:#b42318;
+  --red-bg:#fef3f2;
+  --red-bd:#fecdca;
+  --purple:#6941c6;
+  --purple-bg:#f4f3ff;
+  --purple-bd:#d9d6fe;
+  --navy:#131d30;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Pretendard","Segoe UI","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:26px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-weight:800;font-size:17px;line-height:1.3;color:var(--ink)}
+.bsub{font-size:12px;color:var(--muted);margin-top:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.nav-group{margin-top:16px}
+.nav-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 10px 6px}
+.nav a{display:block;color:#475467;font-size:13.5px;padding:6px 10px;border-radius:7px;margin:1px 0;text-decoration:none}
+.nav a:hover{background:var(--blue-bg);color:var(--blue)}
+.nav a.active{background:var(--blue-bg);color:var(--blue);font-weight:700}
+.nav a.ext{font-size:12.5px;color:#667085}
+main{padding:38px 50px 96px;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-bd);border-radius:999px;padding:3px 11px;margin-bottom:10px}
+h1{font-size:30px;line-height:1.28;margin:0 0 10px;letter-spacing:-.5px}
+.lead{font-size:16px;color:var(--ink2);max-width:960px;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:12.8px;color:var(--muted);margin-bottom:26px}
+.meta b{color:var(--ink)}
+h2{font-size:21px;margin:46px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink);letter-spacing:-.3px}
+h3{font-size:16.5px;margin:26px 0 10px;color:var(--ink)}
+p{margin:10px 0}
+ul,ol{margin:8px 0;padding-left:20px}
+li{margin:4px 0}
+code{background:#eef2f9;border:1px solid #dde4f0;border-radius:4px;padding:1px 5px;font:12.5px "Cascadia Mono",Consolas,monospace;color:#1e3a6d}
+pre{background:var(--navy);color:#dce8ff;border-radius:10px;padding:16px 18px;overflow:auto;font:12.5px/1.6 "Cascadia Mono",Consolas,monospace;margin:12px 0}
+pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit}
+
+/* Callouts */
+.callout{padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0;border-left:4px solid var(--blue);background:#eef4ff}
+.callout.green{border-left-color:var(--green);background:var(--green-bg)}
+.callout.orange{border-left-color:var(--orange);background:var(--orange-bg)}
+.callout.red{border-left-color:var(--red);background:var(--red-bg)}
+.callout b{color:var(--ink)}
+
+/* Cards & Grids */
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3,.card h4{margin:0 0 6px;font-size:15px}
+.card.accent-blue{border-top:3px solid var(--blue)}
+.card.accent-green{border-top:3px solid var(--green)}
+.card.accent-orange{border-top:3px solid var(--orange)}
+.card.accent-purple{border-top:3px solid var(--purple)}
+.card.accent-navy{border-top:3px solid var(--ink)}
+.verdict-badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;margin-bottom:8px}
+.v-blue{background:var(--blue-bg);color:var(--blue)}
+.v-green{background:var(--green-bg);color:var(--green)}
+.v-orange{background:var(--orange-bg);color:var(--orange)}
+.v-red{background:var(--red-bg);color:var(--red)}
+.v-purple{background:var(--purple-bg);color:var(--purple)}
+
+/* Tags & Status badges */
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;vertical-align:1px;white-space:nowrap}
+.b-ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)}
+.b-cand{background:var(--orange-bg);color:var(--orange);border:1px solid var(--orange-bd)}
+.b-new{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-bd)}
+.b-warn{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+.b-info{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bd)}
+
+/* Tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13.3px}
+th{background:var(--ink);color:#fff;text-align:left;padding:9px 11px;font-weight:700;white-space:nowrap}
+th code{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+td{border-top:1px solid var(--line);padding:9px 11px;vertical-align:top;line-height:1.58}
+td.nowrap{white-space:nowrap}
+tbody tr:nth-child(even){background:#fafbfe}
+.mono-key{font:700 12.5px "Cascadia Mono",Consolas,monospace;color:var(--blue)}
+
+/* Interactive Tabs for 5-block schema */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
+.tabs button{border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#475467;padding:7px 14px;font:700 13px inherit;cursor:pointer;transition:.15s}
+.tabs button:hover{border-color:var(--blue);color:var(--blue)}
+.tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.tab-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.tab-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.tab-head h3{margin:0;font-size:17px}
+.small{font-size:12.5px;color:var(--muted)}
+
+/* SVG Diagram Container */
+.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:14px 0}
+.fig svg{display:block;width:100%;min-width:980px;height:auto}
+svg .lane-title{font:800 13.5px "Segoe UI","Malgun Gothic",sans-serif;fill:#344054}
+svg .box-t{font:700 12px "Segoe UI","Malgun Gothic",sans-serif;fill:#172033}
+svg .box-s{font:10.5px "Segoe UI","Malgun Gothic",sans-serif;fill:#667085}
+svg .box-w{font:700 12px "Segoe UI","Malgun Gothic",sans-serif;fill:#ffffff}
+svg .box-ws{font:10.5px "Segoe UI","Malgun Gothic",sans-serif;fill:#cbd5e1}
+svg .pill-t{font:800 10.5px "Cascadia Mono",Consolas,sans-serif;fill:#ffffff}
+svg .tag-t{font:800 10px "Segoe UI",sans-serif}
+
+/* Roadmap columns */
+.phase{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.phase-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.phase-head b{font-size:16px}
+.phase ul{margin:0;padding-left:18px}
+.phase li{margin:6px 0}
+
+/* Footer */
+.footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+@media(max-width:1080px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px}
+  .nav{display:flex;flex-wrap:wrap;gap:4px}
+  .nav-group{margin-top:10px}
+  main{padding:26px 20px 70px}
+  .grid-5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-4,.grid-3{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+}
+</style></head><body><div class="shell">
+<aside class="side">
+  <div class="brand">Procedural Manual → AR</div>
+  <div class="bsub">2주차 · 차별점 · 정합 단서 · 모듈 다듬기</div>
+  <div class="nav">
+    <div class="nav-group">
+      <div class="nav-label">이 문서</div>
+      <a href="#summary">0. 요약</a>
+      <a href="#related">1. 관련 연구와 차별점</a>
+      <a href="#cues">2. 실행 블록 · 관찰 가능성</a>
+      <a href="#panel">3. 조작부 평면 마커 정합</a>
+      <a href="#regcues">4. 정합 단서 확장 · 다중 단서 R1</a>
+      <a href="#modules">5. 모듈 다듬기 (출력 고정)</a>
+      <a href="#next">6. 다음 실험 · 남은 일</a>
+      <a href="#papers">7. 논문 목록 (DOI)</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">관련 페이지</div>
+      <a class="ext" href="architecture.html">↗ 설계 · 5블록 스키마 (정정 반영)</a>
+      <a class="ext" href="system.html">↗ 기존 시스템 개요</a>
+      <a class="ext" href="photo.html">↗ 사진 · TripoSR 3D 단계</a>
+    </div>
+  </div>
+</aside>
+<main>
+<span class="eyebrow">2026-12-13 · 2주차 정리 · 출력(5블록)은 그대로, 모듈과 정합 단서만 다듬음</span>
+<h1>차별점 검증 · 정합 단서 확장 · 모듈 다듬기</h1>
+<p class="lead">관련 연구 31편을 원문으로 검증해 차별점을 다시 쓰고, EP1220 작업 5개에 실행 블록을 실제로 채우고, 웹 이미지만으로 조작부 평면 마커 정합을 시험했습니다. 이어서 정합 단서 문헌·오픈소스 171건을 조사해 다중 단서 정합 설계와 모듈 개선안을 정리했습니다. 모든 실험에 독립 검토가 붙었고, 이 페이지의 수치는 <b>검토 후 정정한 값</b>입니다.</p>
+<div class="meta"><span><b>하지 않은 것:</b> Quest 3 실기기 측정, 실물 커피머신 측정, 실제 패스스루 프레임 평가</span><span><b>Quest 앱:</b> 시작했다가 중단 (APK 미설치)</span></div>
+
+<section id="summary"><h2>0. 요약</h2>
+<table><tr><th>질문</th><th>결론</th></tr>
+<tr><td>차별점이 있나</td><td>있지만 좁다. 매뉴얼→상태 기계(ApBot), 카메라 가전 상태 추적(StateLens·VizLens), AR 단계 완료 판정(RegulAR·JARVIS·XaiR)은 각각 이미 있음. 남는 것은 <b>공식 매뉴얼 근거 + 유형화된 관찰 완료 조건(LED 색·깜빡임, 디스플레이 문구, 버튼·부품 행동) + 제품 위 3D 앵커를 한 단계 단위로 묶은 사람용 AR 상태 기계</b>. 이전의 "최초" 주장 8개는 철회.</td></tr>
+<tr><td>단계 완료를 관찰할 수 있나</td><td>자동 추출 117단계 중 <b>84%</b>가 어떤 신호로든 관찰 가능. 기계 출력으로 볼 수 있는 단계는 <b>27–37%</b>, 손 동작 약 77%. 기계 신호만으로는 닫힌 루프가 안 되고, 16%는 수동 확인이 필요.</td></tr>
+<tr><td>웹 이미지로 조작부 정합이 되나</td><td>패널 평면 위 <b>약 2 mm</b> (템플릿과 무관한 렌더 3장). 반사광이 강하거나 패널이 80 px 미만이면 실패. 다른 기종(EP5447) 전이 0/12. 패널 밖 앵커는 그림 좌표 때문에 크게 틀림.</td></tr>
+<tr><td>모서리 터치 정합 기대치</td><td>손 추적 오차를 문헌값(약 15 mm)으로 바꿔 모의하면, 앞면 4점일 때 버튼 15 / 27 mm(평균/95%), 뒤쪽 모서리 33 / 65 mm. 기존 4.4 mm는 손떨림 5 mm 가정 → <b>1차 수단이 아니라 fallback·평가 기준</b>.</td></tr>
+<tr><td>정합 방향</td><td>중력 + 작업대 평면으로 6→4자유도(외관 무관) → 조작부 호모그래피로 정밀 → 윤곽 추적·확인된 버튼 접촉으로 보정. 앵커별 오차 등급(A ≤ 10 mm / B ≤ 20 mm / C)에 따라 표시 방식을 낮춤.</td></tr>
+<tr><td>가장 먼저 고칠 것</td><td>오프라인 앵커 출처 충돌: 그림 기반 on/off 버튼이 웹 템플릿과 <b>42.9 mm</b> 차이 (Fig. B를 조작부 전체로 늘린 버그). 정합 방법 비교보다 먼저.</td></tr>
+</table></section>
+
+<section id="related"><h2>1. 관련 연구와 차별점</h2>
+<p>세 방향(가전 패널·상태 인식, 매뉴얼→상태 기계, AR 단계 완료 판정)으로 찾고, 후보마다 존재와 요약을 반박하는 검증을 거쳤습니다. 위협도 "부분" 17편, "없음" 14편.</p>
+<table><tr><th>논문</th><th>겹치는 부분</th><th>우리 대비 없는 것</th></tr>
+<tr><td><b>ApBot</b> (arXiv 2505.20424, 2025)</td><td>가장 가까움. LVLM이 가전 매뉴얼 → 상태 기계, 웹 사진 패널 그라운딩, 디스플레이 관찰로 폐루프</td><td>로봇용 설정값 상태 기계. 사람·AR·3D 앵커 없음, LED 의미 없음, 부품 착탈(유지보수) 제외</td></tr>
+<tr><td><b>RegulAR</b> (UIST 2026)</td><td>Quest 3, LLM이 단계 그래프 + 지각 기반 완료 기준 생성</td><td>공식 매뉴얼·그림 미사용, 3D 앵커 없음, 기기 출력 단서 없음</td></tr>
+<tr><td><b>JARVIS</b> (arXiv 2604.10108, 2026)</td><td>Quest 3, 단계별 검증 조건, VLM 점 + 깊이 → 3D 앵커</td><td>입력이 웹 튜토리얼, 근거 추적 없음, 자유형 VLM 판정</td></tr>
+<tr><td><b>XaiR</b> (ISMAR 2024)</td><td>MLLM 출력의 3D 앵커화, 단계 완료 판정</td><td>입력이 시연 영상, 유형화된 조건·상태 기계 없음</td></tr>
+<tr><td><b>StateLens</b> (UIST 2019) · <b>VizLens</b> (UIST 2016)</td><td>가전 화면 상태도 역설계·카메라 상태 추적 (커피머신 사례 포함)</td><td>매뉴얼 미사용, 터치스크린 외형만, 3D·AR 없음 (폰 음성)</td></tr>
+<tr><td><b>InstruMentAR</b> (CHI 2023)</td><td>패널 기기 AR 튜토리얼 자동 생성, 버튼 누름으로 자동 진행</td><td>시연 + 웨어러블 센서 입력, 기기 출력 미사용</td></tr>
+<tr><td>TIM (CG&amp;A 2025), SIGMA (VRW 2024), Manuri 2019, Dvorak 2017</td><td>객체 상태로 AR 단계 전이·검증</td><td>매뉴얼 컴파일·기기 출력 단서·근거 없음</td></tr>
+</table>
+<div class="callout green"><b>차별점 문장 (논문용):</b> Unlike prior work that compiles documents into state machines for robots (ApBot), tracks appliance screens without documentation (StateLens), or lets a VLM judge step completion in AR from free-form criteria (RegulAR, JARVIS), we compile a single official manual into evidence-linked step units, each tying manual text, a figure region, a 3D anchor on the product, and a typed, observable completion condition drawn from the manual, and execute them as a step state machine for head-mounted AR guidance.</div>
+<p><b>방어에 필요한 증거:</b> (1) ApBot식 설정값 상태 기계 대비 우리 단위만 표현할 수 있는 단계 비율 (2) 추출 정확도 + 사람 검수 비용 (3) 실기기 완료 판정 정확도·오진행률 (4) 같은 단계에서 자유형 VLM 판정 대비 유형화 조건의 이득 (5) 앵커 mm 오차 (6) 근거 ablation (7) 여러 제품 일반화 (8) 사람 대상 사용자 연구.</p>
+</section>
+
+<section id="cues"><h2>2. 실행 블록 · 관찰 가능성</h2>
+<p>EP1220 작업 5개(추출, 추출 그룹, 세척·윤활, AquaClean, 석회 제거; 27단계)에 <code>machine_cues</code> · <code>user_cues</code> · <code>transitions</code>를 채웠습니다.</p>
+<table><tr><th>항목</th><th>결과</th></tr>
+<tr><td>기계 신호</td><td>31개 (색·켜짐/깜빡임/천천히/맥동/순차, 물리 표시, 소리)</td></tr>
+<tr><td>기대 동작 · 금지 위반</td><td>42개 · 14개</td></tr>
+<tr><td>원문 인용</td><td>152개 — <b>152/152</b>가 해당 PDF 쪽에 그대로 있음 (검토자 전수 확인)</td></tr>
+<tr><td>검토에서 찾은 의미 오류</td><td>신호 6개 + 행동·이벤트 4개 (소리에 "pulse" 사용, 30분 전체 절차 시간을 1단계 신호에 넣음, 공용 문장의 "display"를 EP1220에 그대로 씀, 파생 금지 표시 누락 등)</td></tr>
+<tr><td>구분 불가 신호</td><td>첫 사용 AquaClean과 필터 소진이 같은 패턴(주황 깜빡임) → 맥락으로만 구분</td></tr>
+</table>
+<h3>단계 관찰 가능성 (자동 추출 117단계)</h3>
+<table><tr><th>지표</th><th>규칙 라벨 (117)</th><th>검토자 보정 (표본 30)</th></tr>
+<tr><td>무엇이든 관찰 가능</td><td><b>83.8%</b></td><td>—</td></tr>
+<tr><td>기계 출력(M) 포함</td><td>26.5%</td><td><b>36.7%</b> (규칙이 M을 놓치는 쪽)</td></tr>
+<tr><td>손 동작(U) 포함</td><td>78.6%</td><td>76.7%</td></tr>
+<tr><td>물체 변화(O) 포함</td><td>33.3%</td><td>33.3%</td></tr>
+<tr><td>관찰 불가(N)</td><td>16.2%</td><td>—</td></tr></table>
+<p class="small">작업별: 추출 96%, 석회 제거 89%(M 39%), 추출 그룹 관리 63%(기계 밖 작업이 많음). 규칙 라벨 오류 3/30(10%, 95% CI 3.5–25.6%). Qwen3-VL 두 번째 의견 일치 18/30(U를 체계적으로 놓침) → 보조로만.</p>
+</section>
+
+<section id="panel"><h2>3. 조작부 평면 마커 정합 (웹 이미지만)</h2>
+<p>매뉴얼 사양 폭 246 mm로 공식 정면 사진에 축척(0.509 mm/px)을 주고, 조작부를 mm 템플릿으로 만든 뒤 다른 웹 이미지에서 호모그래피 → PnP.</p>
+<table><tr><th>항목</th><th>결과</th></tr>
+<tr><td>템플릿과 무관한 렌더 3장, 패널 위 오차 중앙값</td><td>SIFT 1.99 · AKAZE 2.23 · Qwen3-VL 2.08 · 결합 2.04 mm (최악 약 3.6 mm, n = 3)</td></tr>
+<tr><td>처음 보고값 1.1–1.3 mm</td><td><b>철회</b>: 테스트 세트에 템플릿 원본 축소 사본 2장이 섞임 (검토자 발견)</td></tr>
+<tr><td>라벨 노이즈</td><td>1.4–3 px (최대 5 px) → 방법 간 차이(0.2 mm)로 순위를 매길 수 없음</td></tr>
+<tr><td>합성 열화 (낙관적 상한)</td><td>기울기 60°까지, 패널 폭 80 px 이상, JPEG 품질 8까지 성공. <b>반사광 1.0에서 SIFT/AKAZE 실패</b>, 흐림 σ 3에서 실패</td></tr>
+<tr><td>EP5447 전이</td><td>버튼 단위 0/12, 게이트 없으면 8/12가 틀린 포즈 → 모양 검증 게이트 필수</td></tr>
+<tr><td>패널 밖 앵커</td><td>그림 기반 좌표라 15–43 mm 차이 → 주장하지 않음</td></tr></table>
+<div class="callout"><b>"매뉴얼 사이즈 + 웹 사진으로 전면을 맞출 수 있나"에 대한 답:</b> 전면 mm 틀은 이미 만들 수 있고, 앵커 위치의 기준도 그림보다 이 틀이 맞음. 다만 실행 중 헤드셋 화면에서 그 전면을 <b>찾는</b> 대응점은 검은 광택 몸체·둥근 모서리에서는 약하고, 인쇄된 조작부가 가장 확실함 → <b>전면 틀 = 앵커 좌표계, 조작부 = 검출 기준점</b>.</div>
+</section>
+
+<section id="regcues"><h2>4. 정합 단서 확장 · 다중 단서 R1</h2>
+<table><tr><th>#</th><th>단서</th><th>출처</th><th>도구 (라이선스 주의)</th><th>검은 광택 가전</th><th>우선</th></tr>
+<tr><td>C1</td><td>중력 + 작업대 평면 (6→4자유도)</td><td>사양 상자, Quest 중력·MRUK 평면</td><td>MRUK, up2p 최소해, PoseLib</td><td>높음 (표면을 안 봄)</td><td>최상</td></tr>
+<tr><td>C2</td><td>조작부 템플릿 호모그래피</td><td>웹 정면 사진 + 사양 폭</td><td>OpenCV SIFT/AKAZE, XFeat, LightGlue, ECC</td><td>중간 (반사·크기 약점)</td><td>최상</td></tr>
+<tr><td>C3</td><td>학습형 평면 추적</td><td>C2 템플릿</td><td>WOFT·WOFTSAM(비상업), HDN</td><td>중간~높음 (미검증)</td><td>높음</td></tr>
+<tr><td>C4</td><td>글자 대응 (OCR)</td><td>매뉴얼 글자 목록 + 사진 OCR</td><td>PP-OCRv5/6, Florence-2, Qwen3-VL</td><td>EP5447 화면에 유리</td><td>높음/중간</td></tr>
+<tr><td>C5–C6</td><td>아이콘 검출, VLM 포인팅</td><td>매뉴얼 아이콘·부품 사전</td><td>OWLv2, Molmo, Qwen3-VL</td><td>cm 수준, 기준점으로는 부적합</td><td>중간/높음</td></tr>
+<tr><td>C7</td><td>본체 실루엣</td><td>웹 사진 마스크, 사양 상자</td><td>CNOS, Grounding DINO + SAM 2</td><td>배경에 좌우</td><td>높음 (거친 정합)</td></tr>
+<tr><td>C8</td><td>render-and-compare 6D</td><td>웹 사진 → 메시</td><td>GigaPose(MIT), MegaPose(Apache), FoundationPose(비상업, 깊이)</td><td>메시 품질에 좌우</td><td>중간</td></tr>
+<tr><td>C9</td><td>윤곽·에지 추적</td><td>프록시 메시</td><td>DLR 3DObjectTracking(M3T), OpenCV rapid</td><td>중간 (하이라이트가 가짜 에지)</td><td>높음 (보정)</td></tr>
+<tr><td>C10</td><td>깊이 점군</td><td>Depth API</td><td>ICP</td><td><b>낮음</b></td><td>낮음</td></tr>
+<tr><td>C11–C12</td><td>매뉴얼 그림↔사진 대응, 다시점 metric 형상</td><td>매뉴얼 그림, 웹 다시점 사진</td><td>RoMa, MatchAnything, VGGT, MoGe-2</td><td>오프라인 앵커·메시 교정용</td><td>높음</td></tr>
+<tr><td>C13–C14</td><td>모서리 터치, 확인된 버튼 접촉</td><td>사양 모서리, 단계별로 누를 버튼 + 기계 반응</td><td>Horn/Kabsch, 손 추적</td><td>표면 무관, 점당 1–2 cm</td><td>fallback / 사용 중 보정</td></tr>
+</table>
+<pre>R1a 거친 정합 : Spatial Anchor 복원 → 중력 + 작업대 평면 → 실루엣·VLM 포인팅 (2점 + 중력)
+R1b 정밀 정합 : 조작부 호모그래피 (반사광·표시등 영역 마스크) → ECC → 글자·아이콘 대응 → 게이트
+R1c 보정·유지 : 윤곽 추적 → 확인된 버튼 접촉 누적 → 실패 시 터치 2점
+R1m 감시     : 표시등 예측 불일치, 누름 위치 편향, 패널 재검증 실패, 기계 이동, 사용자 보고
+등급         : 앵커별 예측 오차 95% — A ≤ 10 mm 점 하이라이트·자동 전환 / B ≤ 20 mm 영역·확인 제안 / C 2D 패널</pre>
+<p class="small">스키마는 그대로 두고, <code>spatial.registration_features</code>(단서 목록·앵커 관측·오차 예산)와 <code>registration_methods</code>·<code>fallback</code>(등급·재정합 트리거)에 값을 채우는 방식입니다. 상업적으로 안전한 조합: PoseLib + OpenCV + XFeat/LightGlue(ALIKED) + PaddleOCR + CNOS/Grounding DINO + SAM 2 + GigaPose/MegaPose + DLR 3DObjectTracking. Hunyuan3D는 라이선스 적용 지역에서 한국이 빠져 있어 제외.</p>
+</section>
+
+<section id="modules"><h2>5. 모듈 다듬기 (출력 5블록 고정)</h2>
+<table><tr><th>순위</th><th>모듈</th><th>다듬을 점</th></tr>
+<tr><td>1</td><td>P6 앵커 출처</td><td>조작부 버튼은 웹 템플릿 기준으로(그림은 순서 검증에만), 물받이·찌꺼기통 같은 좌표, 면적형 부품은 영역 중심, 물탱크 높이 신뢰도 하향, 기준면 확정</td></tr>
+<tr><td>2</td><td>P8 단일 조립 + 교차 검증</td><td>다른 단계가 패키지를 직접 쓰지 않게, 출처 간 15 mm 넘는 차이는 충돌로 기록, 쪽 번호 체계 통일</td></tr>
+<tr><td>3</td><td>P3/P6 그림 카메라</td><td>4점 정확해(잔차 0) → 5–6점 + leave-one-out, 가려진 면 선택 버그. 기존 "교차 검증 11/14"는 깊이 오류를 보지 못함</td></tr>
+<tr><td>4</td><td>R1 런타임 코드</td><td>콘텐츠를 기계 루트의 자식으로, 터치 점 규약 통일, 자동 정합 결과를 게이트·공분산 없이 덮어쓰지 않게, exporter가 버리는 필드 복구</td></tr>
+<tr><td>5–6</td><td>R1 신규 단계</td><td>중력·평면 거친 정합, 조작부 정밀 단계 강화 (영역 마스크, ECC)</td></tr>
+<tr><td>7</td><td>P5 3D 형상</td><td>축별 늘리기 → 상사 변환 + 다시점 metric 복원. 메시는 가림막·윤곽 추적 전용</td></tr>
+<tr><td>8</td><td>P1/P2</td><td>Docling은 어긋난 단계만 교체, 이중 추출 출처 태그, LangExtract는 근거 정렬기로만, 정답 세트를 생산 경로에서 분리</td></tr>
+<tr><td>9–10</td><td>P0, 사람 입력</td><td>입력 해시·정확한 모델 번호 매칭, "8 clicks" 밖의 숨은 사람 입력(조작부 2점, r34 모서리 4점, 상수들)을 목록화해 0-Click 주장 범위 확정</td></tr></table>
+<p class="small">기존 수치 정정: TripoSR "버튼 5–7 cm 안쪽"은 기준면 차이와 형상 오류가 섞인 값, 정면 IoU 0.957은 정렬에 쓴 시점의 값(다른 시점 0.714).</p>
+</section>
+
+<section id="next"><h2>6. 다음 실험 · 남은 일</h2>
+<p>웹 이미지 + PC만으로 하는 실험(E1–E9)을 시작했다가 오늘 마감 때문에 중단했습니다. 완료된 실험은 없고, 이어서 실행할 수 있습니다.</p>
+<table><tr><th>ID</th><th>실험</th><th>판단 기준</th></tr>
+<tr><td>E1</td><td>평가 세트 재구축: 실사 사진 포함 20장 이상, 다른 기종 음성 표본, 중복 자동 검사, 라벨 2회</td><td>실사 ≥ 8장, 개발/보류 분할</td></tr>
+<tr><td>E2</td><td>조작부 매처 비교 (SIFT·AKAZE·XFeat·LightGlue ± ECC ± 마스크)</td><td>보류 집합 오수락 0, 중앙값 ≤ 3 mm</td></tr>
+<tr><td>E3</td><td>반사광 현실화 + 마스크 + 여러 프레임 투표</td><td>강도 1.0에서 성공 ≥ 50%</td></tr>
+<tr><td>E4</td><td>중력·평면 + 2점 거친 정합</td><td>패널 영역 적중 ≥ 95%</td></tr>
+<tr><td>E5</td><td>오프라인 앵커 출처 대조 + 매뉴얼 그림↔사진 자동 대응</td><td>조작부 출처 간 차이 ≤ 5 mm</td></tr>
+<tr><td>E6</td><td>웹 다시점 metric 형상 (VGGT 등 vs TripoSR)</td><td>비율 오차 절반 이하</td></tr>
+<tr><td>E7–E9</td><td>render-and-compare, 융합·오차 예산 모의, 윤곽 정제</td><td>조작부 A등급 조건</td></tr></table>
+<p>헤드셋이 생기면: 손끝 터치 오차 분포, 실제 패스스루 프레임의 반사·거리 곡선, Spatial Anchor 복원 오차.</p>
+</section>
+
+<section id="papers"><h2>7. 논문 목록 (DOI)</h2>
+<p>정합 단서 조사 134편(우선순위 높음 36, 중간 59, 낮음 39; 검증된 DOI 130) + 관련 연구 31편. 모두 원문 확인을 거쳤습니다.</p>
+<ul><li><a href="week2/papers_doi.csv">papers_doi.csv</a> — 정합 단서·오픈소스 관련 논문 (우선순위, DOI, 공개 PDF, 읽을 이유)</li>
+<li><a href="week2/related_work_doi.csv">related_work_doi.csv</a> — 차별점 비교용 관련 연구 (R번호, 위협도)</li></ul>
+</section>
+<p class="small">작성 2026-12-13 · 근거: experiments/week2/{related_work, cues, panel_marker}, reports/week2_research/ (각 summary.md + 독립 review.md)</p>
+</main></div>
+</body></html>
